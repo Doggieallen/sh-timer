@@ -151,16 +151,17 @@ function ui(){
 
 /* ---------- 3D ---------- */
 const T=window.THREE;
-let R,scene,cam,inner,outer,sandB,sandR,particles=[],propsS,propsP,glassOK=false,flipZ=0,spin=0;
-const NECK=0.07,LEN=1.45,CAPD=NECK+LEN,FLOOR=-1.86;
+const capSides=[];let R,scene,cam,inner,outer,sandB,sandR,particles=[],propsS,propsP,glassOK=false,flipZ=0,spin=0;
+const NECK=0.07,LEN=1.45,CAPD=NECK+LEN,FLOOR=-1.96;
 const rad=d=>{const u=Math.min(1,Math.max(0,(d-NECK)/LEN));return 0.07+0.82*Math.pow(Math.sin(u*Math.PI/2),0.85)*(1-0.2*Math.pow(u,10))};
 const lin=c=>new T.Color(c).convertSRGBToLinear();
 const mat=(c,o)=>{o=Object.assign({},o||{});if(o.emissive!==undefined)o.emissive=lin(o.emissive);return new T.MeshStandardMaterial(Object.assign({color:lin(c),roughness:.55,metalness:0},o))};
 function mesh(g,m,x,y,z,p){const k=new T.Mesh(g,m);k.position.set(x||0,y||0,z||0);k.castShadow=true;k.receiveShadow=true;(p||scene).add(k);return k}
 const texDraws=[];
-function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;
+function canvasTex(w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');fn(g);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=R?R.capabilities.getMaxAnisotropy():1;
   texDraws.push(()=>{fn(g);t.needsUpdate=true});return t}
-const labelTex=(txt,bg)=>canvasTex(1024,96,g=>{g.fillStyle=bg;g.fillRect(0,0,1024,96);g.fillStyle='#fff';g.font='58px "ZCOOL KuaiLe", sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<4;i++)g.fillText(txt,128+i*256,52)});
+const labelTex=(txt,bg,flip)=>canvasTex(4096,160,g=>{g.setTransform(1,0,0,1,0,0);g.fillStyle=bg;g.fillRect(0,0,4096,160);if(flip){g.translate(4096,160);g.rotate(Math.PI)}
+  g.fillStyle='#fff';g.font='112px "ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB",sans-serif';g.textAlign='center';g.textBaseline='middle';for(let i=0;i<=3;i++)g.fillText(txt,i*4096/3,flip?74:86)});
 const letterTex=(ch,bg)=>canvasTex(256,256,g=>{g.fillStyle=bg;g.fillRect(0,0,256,256);g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=14;g.strokeRect(14,14,228,228);g.fillStyle='#fff';g.font='170px "ZCOOL KuaiLe", sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ch,128,140)});
 
 function sandGeo(f,anchor,sign){
@@ -257,9 +258,10 @@ function init3d(){
   outer=new T.Group();scene.add(outer);inner=new T.Group();outer.add(inner);
   const wood=mat(0xa86b35,{roughness:.45});
   [[1,0x2f6df6,'学 习','#2f6df6'],[-1,0xef3b3b,'玩 · 看电视','#ef3b3b']].forEach(([s,c,t,hex])=>{
-    const side=new T.MeshStandardMaterial({map:labelTex(t,hex),roughness:.35});const top=mat(c,{roughness:.35});
-    const cap=mesh(new T.CylinderGeometry(1.08,1.08,.16,64),[side,top,top],0,s*1.66,0,inner);
-    mesh(new T.TorusGeometry(1.08,.04,10,64),mat(0xffe08a,{metalness:.5,roughness:.3}),0,s*1.66+s*.08,0,inner).rotation.x=Math.PI/2;
+    const side=new T.MeshStandardMaterial({map:labelTex(t,hex,false),roughness:.35});side.userData.maps=[side.map,labelTex(t,hex,true)];capSides.push(side);const top=mat(c,{roughness:.35});
+    const cap=mesh(new T.CylinderGeometry(1.08,1.08,.26,96,1),[side,top,top],0,s*1.70,0,inner);
+    mesh(new T.TorusGeometry(1.08,.035,10,96),mat(0xffe08a,{metalness:.5,roughness:.3}),0,s*1.70+s*.13,0,inner).rotation.x=Math.PI/2;
+    mesh(new T.TorusGeometry(1.08,.035,10,96),mat(0xffe08a,{metalness:.5,roughness:.3}),0,s*1.70-s*.13,0,inner).rotation.x=Math.PI/2;
     mesh(new T.CylinderGeometry(.95,1.0,.06,48),wood,0,s*1.55,0,inner)});
   for(let i=0;i<3;i++){const a=i*Math.PI*2/3+.5;const p=mesh(new T.CylinderGeometry(.065,.065,3.2,16),wood,Math.cos(a)*.98,0,Math.sin(a)*.98,inner);
     [-1,1].forEach(s=>mesh(new T.SphereGeometry(.09,16,8),wood,Math.cos(a)*.98,s*.75,Math.sin(a)*.98,inner))}
@@ -278,7 +280,7 @@ function init3d(){
 function size(){
   if(!R)return;const c=$('cv'),w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;
   R.setSize(w,h,false);cam.aspect=w/h;
-  const vf=T.MathUtils.degToRad(cam.fov)/2,needH=4.1,needW=4.5;
+  const vf=T.MathUtils.degToRad(cam.fov)/2,needH=4.3,needW=4.5;
   const dist=Math.max(needH/2/Math.tan(vf),needW/2/(Math.tan(vf)*cam.aspect))+.4;
   cam.position.set(0,.9,dist);cam.lookAt(0,-.15,0);cam.updateProjectionMatrix();
 }
@@ -296,6 +298,7 @@ function draw3d(dt,t){
   if(ses&&ses.mode==='study'){bV=ses.rem;rV=ses.total-ses.rem}else if(ses){rV=ses.rem;bV=Math.max(B,0)}else{bV=Math.max(B,0);rV=Math.max(-B,0)}
   const cap=Math.max(10,ses?ses.total:0,Math.abs(B));
   const nb=Math.pow(Math.min(1,bV/cap),.7),nr=Math.pow(Math.min(1,rV/cap),.7);
+  if(anchorKey!==visUp)capSides.forEach(m=>{m.map=m.userData.maps[visUp==='red'?1:0];m.needsUpdate=true});
   if(Math.abs(nb-fB)>.002||Math.abs(nr-fR)>.002||anchorKey!==visUp){
     fB=nb;fR=nr;anchorKey=visUp;
     const gb=sandGeo(nb,visUp==='blue'?'neck':'cap',1);surfB=sandGeo.surf||CAPD;
