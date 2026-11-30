@@ -83,6 +83,23 @@ body.tv .keys{display:flex}
 body.tv.idle,body.tv.idle *{cursor:none!important}
 body.app #ctl,body.app #plate .nm{backdrop-filter:none;-webkit-backdrop-filter:none}
 body.app #ctl{background:rgba(255,255,255,.88)}body.app.play #ctl{background:rgba(30,18,64,.9)}body.app.play #plate .nm{background:rgba(30,18,64,.85)}body.app #plate .nm{background:rgba(255,255,255,.9)}
+#cd{--s:200px;--p:1;--c:var(--blue);position:absolute;width:var(--s);height:var(--s);z-index:3;border-radius:50%;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.12),0 18px 40px rgba(20,40,90,.25);transition:transform .3s}
+#cd.play{--c:var(--red)}
+#cd .pie{position:absolute;inset:calc(var(--s)*.05);border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1turn),#e9eef7 0)}
+#cd .face{position:absolute;inset:calc(var(--s)*.17);border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#21345c;line-height:1}
+#cd .face b{font-weight:400;font-size:calc(var(--s)*.24);font-variant-numeric:tabular-nums;margin:calc(var(--s)*.02) 0}
+#cd .face small{font-size:calc(var(--s)*.085);opacity:.7}
+#cd.paused{transform:scale(.92)}#cd.paused .pie{filter:grayscale(.6)}
+#cd.hurry{animation:hop .5s ease-in-out infinite alternate}
+@keyframes hop{to{transform:scale(1.08) rotate(-3deg)}}
+body.ses #plate,body.ses .keys{display:none}
+body.ses #big{font-size:clamp(24px,4vw,40px)}
+body.ses #ctl{background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;padding:4px;display:flex;justify-content:center;max-width:none}
+body.ses #ctl>.row:last-child{display:none}
+body.ses .act{min-height:44px;font-size:16px;padding:0 18px;background:rgba(33,52,92,.55);color:#fff}
+body.ses.play .act{background:rgba(255,245,220,.25);color:#fff5dc}
+body.tv.ses .act{min-height:52px;font-size:20px}
+@media(prefers-reduced-motion:reduce){#cd.hurry{animation:none}}
 #nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
 </style>
 </head>
@@ -92,6 +109,7 @@ body.app #ctl{background:rgba(255,255,255,.88)}body.app.play #ctl{background:rgb
   <header id="hud"><p id="big">…</p><p id="hint"></p></header>
   <div class="wrap">
     <canvas id="cv"></canvas><div id="nogl" hidden>这个浏览器不支持 3D 显示</div>
+    <div id="cd" hidden><div class="pie"></div><div class="face"><small id="cdL">还剩</small><b id="cdT">0:00</b><small id="cdU">分 : 秒</small></div></div>
     <div id="plate">
       <button class="arw" id="prev" aria-label="上一个沙漏">‹</button>
       <div class="nm"><b id="nmD">10 分钟</b><small id="nmN">木头沙漏</small><div id="dots"></div></div>
@@ -122,13 +140,13 @@ body.app #ctl{background:rgba(255,255,255,.88)}body.app.play #ctl{background:rgb
 {
 const $=id=>document.getElementById(id);
 const HG=[
- {d:1, name:'闪电沙漏',s:.62,fat:.85,post:'metal', n:3,trim:0xffd84d},
- {d:3, name:'糖果沙漏',s:.70,fat:1.1,post:'candy', n:3,trim:0xffffff},
- {d:5, name:'竹子沙漏',s:.78,fat:.95,post:'bamboo',n:3,trim:0x9be564},
- {d:10,name:'木头沙漏',s:.85,fat:1,  post:'wood',  n:3,trim:0xffe08a},
- {d:20,name:'海盗沙漏',s:.92,fat:1.05,post:'pirate',n:4,trim:0xd4a017},
- {d:30,name:'城堡沙漏',s:.96,fat:1.05,post:'stone', n:4,trim:0xc4c9d0},
- {d:60,name:'国王沙漏',s:1,  fat:1.1,post:'gold',  n:4,trim:0xffd84d}
+ {d:.5,name:'闪电沙漏',s:.62,fat:.85,post:'metal', n:3,trim:0xffd84d},
+ {d:1, name:'糖果沙漏',s:.70,fat:1.1,post:'candy', n:3,trim:0xffffff},
+ {d:2, name:'竹子沙漏',s:.78,fat:.95,post:'bamboo',n:3,trim:0x9be564},
+ {d:3, name:'木头沙漏',s:.85,fat:1,  post:'wood',  n:3,trim:0xffe08a},
+ {d:5, name:'海盗沙漏',s:.92,fat:1.05,post:'pirate',n:4,trim:0xd4a017},
+ {d:10,name:'城堡沙漏',s:.96,fat:1.05,post:'stone', n:4,trim:0xc4c9d0},
+ {d:15,name:'国王沙漏',s:1,  fat:1.1,post:'gold',  n:4,trim:0xffd84d}
 ];
 const TV=false,APP0=false,LITE=TV;
 if(TV)document.body.classList.add('tv');if(LITE)document.body.classList.add('app');
@@ -140,6 +158,9 @@ const save=()=>{try{localStorage.setItem('hg-state',JSON.stringify({B,ses,sel}))
 
 const fmt=m=>{const s=Math.max(0,Math.ceil(m*60));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const owed=()=>Math.ceil(B-1e-6);
+const dur=d=>d<1?Math.round(d*60)+' 秒':d+' 分钟';
+const owedTxt=()=>B<1?Math.max(1,Math.ceil(B*60-1e-6))+' 秒':Math.ceil(B-1e-6)+' 分钟';
+const owedB=()=>B<1?`<b>${Math.max(1,Math.ceil(B*60-1e-6))}</b> 秒`:`<b>${Math.ceil(B-1e-6)}</b> 分钟`;
 let tt;
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2200)}
 function beep(win){try{const C=window.AudioContext||window.webkitAudioContext;const ac=beep.ac||(beep.ac=new C());
@@ -158,14 +179,14 @@ const flowing=()=>!!ses&&cur()===need(ses.mode);
 
 function start(){
   if(ses)return;const m=sideMode();
-  if(m==='play'&&owed()>0){toast('还要先学习 '+owed()+' 分钟哦');beep(false);return}
+  if(m==='play'&&owed()>0){toast('还要先学习 '+owedTxt()+' 哦');beep(false);return}
   const d=HG[sel].d;ses={mode:m,total:d,rem:d,idx:sel};
   if(!sensor)virt=need(m);
   beep(true);wake(true);save();ui();
 }
 function finish(done){
   const m=ses.mode;ses=null;wake(false);save();
-  if(done){beep(true);toast(m==='study'?(owed()>0?'学完一轮！还差 '+owed()+' 分钟':'学习完成！可以玩啦'):'时间到！该学习啦')}
+  if(done){beep(true);toast(m==='study'?(owed()>0?'学完一轮！还差 '+owedTxt():'学习完成！可以玩啦'):'时间到！该学习啦')}
   ui();
 }
 
@@ -178,31 +199,50 @@ function ui(){
   let big,hint;
   if(ses){
     const name=ses.mode==='study'?'学习中':'玩耍中';
-    if(fl){big=`${name} <b>${fmt(ses.rem)}</b>`;hint=ses.mode==='study'?'加油！沙子流完就好啦':'玩多久，就要学多久哦'}
-    else{big=`暂停 <b>${fmt(ses.rem)}</b>`;hint=sensor?(o==='flat'?'把沙漏立起来就继续':(ses.mode==='study'?'翻回蓝色继续学习':'翻回红色继续玩')):(TV?'按 OK 键继续':'点「继续」接着计时')}
+    if(fl){big=name;hint=ses.mode==='study'?'加油！沙子流完就好啦':'玩多久，就要学多久哦'}
+    else{big='暂停一下';hint=sensor?(o==='flat'?'把沙漏立起来就继续':(ses.mode==='study'?'翻回蓝色继续学习':'翻回红色继续玩')):(TV?'按 OK 键继续':'点「继续」接着计时')}
   }else if(sm==='study'){
-    big=owed()>0?`还要学习 <b>${owed()}</b> 分钟`:(B<-.5?`存了 <b>${Math.floor(-B+1e-6)}</b> 分钟`:'学习时间');
+    big=owed()>0?`还要学习 ${owedB()}`:(B<-.5?`存了 <b>${Math.floor(-B+1e-6)}</b> 分钟`:'学习时间');
     hint=(TV?'按 ← → 选沙漏 · 按 ↑ 切到玩':'左右滑动，选一个沙漏')+(sensor?' · 翻过来就是玩':'');
   }else{
-    if(owed()>0){big=`先学习 <b>${owed()}</b> 分钟才能玩`;hint=sensor?'把平板翻回蓝色去学习':(TV?'按 ↓ 切回学习':'切到「学习」先学完')}
+    if(owed()>0){big=`先学习 ${owedB()}才能玩`;hint=sensor?'把平板翻回蓝色去学习':(TV?'按 ↓ 切回学习':'切到「学习」先学完')}
     else{big='可以玩啦！';hint=(TV?'按 ← → 选沙漏 · 按 Enter 开始':'左右滑动，选一个沙漏')+(sensor?' · 翻过来就是学习':'')}
   }
   const h=big+'|'+hint;if(h!==lastHud){lastHud=h;$('big').innerHTML=big;$('hint').textContent=hint}
   document.body.classList.toggle('play',cm==='play');document.body.classList.toggle('ses',!!ses);
   const shown=ses?ses.idx:sel,c=HG[shown];
-  $('nmD').textContent=c.d+' 分钟';$('nmN').textContent=c.name;
+  $('nmD').textContent=dur(c.d);$('nmN').textContent=c.name;
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===shown));
   $('prev').disabled=!!ses||sel===0;$('next').disabled=!!ses||sel===HG.length-1;
   $('tabs').hidden=sensor||!!ses;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.m===sm));
   const go=$('go');go.hidden=!!ses;
   if(!ses){const lockd=sm==='play'&&owed()>0;go.disabled=lockd;go.classList.toggle('play',sm==='play');
-    const t=lockd?`还要先学习 ${owed()} 分钟`:(sm==='study'?'开始学习 · ':'开始玩 · ')+c.d+' 分钟';if(go.textContent!==t)go.textContent=t}
+    const t=lockd?`还要先学习 ${owedTxt()}`:(sm==='study'?'开始学习 · ':'开始玩 · ')+dur(c.d);if(go.textContent!==t)go.textContent=t}
+  const cd=$('cd');cd.hidden=!ses;
+  if(ses){
+    const secs=Math.max(0,Math.ceil(ses.rem*60-1e-6)),t=secs<60?String(secs):Math.floor(secs/60)+':'+String(secs%60).padStart(2,'0');
+    if(cd.dataset.t!==t){cd.dataset.t=t;$('cdT').textContent=t;$('cdU').textContent=secs<60?'秒':'分 : 秒'}
+    cd.style.setProperty('--p',(ses.rem/ses.total).toFixed(4));
+    cd.classList.toggle('play',ses.mode==='play');cd.classList.toggle('paused',!fl);cd.classList.toggle('hurry',fl&&secs<=10);
+    $('cdL').textContent=fl?'还剩':'暂停中';
+    placeBadge();
+  }
   $('sesRow').hidden=!ses;$('pauseBtn').hidden=sensor;$('pauseBtn').textContent=fl?'暂停':'继续';
   $('cv').style.cursor=ses?'default':'grab';
   layout();
 }
 
+let lastBadge='';
+function placeBadge(){
+  const w=$('cv').parentNode,W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;
+  const hw=H*.27,free=(W-2*hw)/2,k=W+'x'+H;if(k===lastBadge)return;lastBadge=k;
+  const cd=$('cd');let sz;
+  if(free>=140){sz=Math.min(free-24,H*.42,300);cd.style.left=(W/2+hw+(free-sz)/2)+'px';cd.style.top=(H/2-sz/2)+'px'}
+  else{sz=Math.min(W*.36,H*.22,220);cd.style.left=(W-sz-10)+'px';cd.style.top=(H-sz-10)+'px'}
+  cd.style.setProperty('--s',sz+'px');
+}
+addEventListener('resize',()=>{lastBadge=''});
 /* ---------- 3D ---------- */
 const T=window.THREE;
 let R,scene,cam,propsS,propsP,slots=[],particles=[],partHost=null,flipZ=0,spin=0,pos=sel;
@@ -341,6 +381,7 @@ function init3d(){
   for(let i=0;i<26;i++){const p=new T.Mesh(pg,sandMat.blue);p.visible=false;p.userData.o=Math.random();particles.push(p)}
   buildProps();
   addEventListener('resize',size);size();
+  try{const ro=new ResizeObserver(()=>{size();lastBadge=''});ro.observe($('cv'))}catch(e){}
   if(document.fonts&&document.fonts.load)document.fonts.load('80px "ZCOOL KuaiLe"','学习玩看电视Aあ字').then(()=>texDraws.forEach(f=>f())).catch(()=>{});
   return true;
 }
@@ -364,7 +405,7 @@ function draw3d(dt,t){
   const goal=ses?ses.idx:sel;if(!drag)pos+=(goal-pos)*Math.min(1,dt*7);
   const settled=Math.abs(flipZ-target)<.05;
   slots.forEach((h,i)=>{
-    const o=i-pos,ao=Math.abs(o);h.slot.visible=ao<(LITE?1.6:2.3);if(!h.slot.visible)return;
+    const o=i-pos,ao=Math.abs(o);h.slot.visible=ses?i===ses.idx:ao<(LITE?1.6:2.3);if(!h.slot.visible)return;
     const k=Math.min(ao,2),sc=h.cfg.s*(1-k*.2);
     h.slot.position.set(o*3.0,FLOOR,-k*1.7);h.slot.rotation.y=-o*.35+(i===goal?Math.sin(spin)*.3:0);h.slot.scale.setScalar(sc);
     h.flip.rotation.z=flipZ;
