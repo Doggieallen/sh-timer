@@ -81,6 +81,8 @@ body.tv .keys{display:flex}
 .keys{display:none;gap:18px;justify-content:center;font-size:clamp(14px,1.1vw,19px);opacity:.75;margin-top:8px;flex-wrap:wrap;position:relative;z-index:2}
 .keys kbd{font:inherit;border:2px solid currentColor;border-radius:8px;padding:0 8px;margin-right:4px}
 body.tv.idle,body.tv.idle *{cursor:none!important}
+body.app #ctl,body.app #plate .nm{backdrop-filter:none;-webkit-backdrop-filter:none}
+body.app #ctl{background:rgba(255,255,255,.88)}body.app.play #ctl{background:rgba(30,18,64,.9)}body.app.play #plate .nm{background:rgba(30,18,64,.85)}body.app #plate .nm{background:rgba(255,255,255,.9)}
 #nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
 </style>
 </head>
@@ -128,8 +130,8 @@ const HG=[
  {d:30,name:'城堡沙漏',s:.96,fat:1.05,post:'stone', n:4,trim:0xc4c9d0},
  {d:60,name:'国王沙漏',s:1,  fat:1.1,post:'gold',  n:4,trim:0xffd84d}
 ];
-const TV=true;
-if(TV)document.body.classList.add('tv');
+const TV=true,APP0=false,LITE=TV;
+if(TV)document.body.classList.add('tv');if(LITE)document.body.classList.add('app');
 const SPEED=location.hash==='#fast'?60:1;
 let B=0,ses=null,sel=3,sensor=false,gotEvt=false,orient='blueUp',lastUp='blue',virt='blueUp';
 try{const s=JSON.parse(localStorage.getItem('hg-state')||'{}');if(typeof s.B==='number')B=s.B;if(typeof s.sel==='number')sel=Math.max(0,Math.min(HG.length-1,s.sel));
@@ -226,7 +228,7 @@ function sandGeo(f,anchor,sign,fat){
   else{const D=CAPD-f*LEN,m=Math.min(.28,f*LEN*.5);pts.push(new T.Vector2(0,CAPD));
     for(let i=0;i<=N;i++){const d=CAPD-(CAPD-D)*i/N;pts.push(new T.Vector2(Math.max(.01,radF(d,fat)-.025),d))}pts.push(new T.Vector2(0,D-m));surf=D-m}
   if(sign<0)pts.forEach(p=>p.y=-p.y);
-  return[new T.LatheGeometry(pts,40),surf];
+  return[new T.LatheGeometry(pts,LITE?24:40),surf];
 }
 
 function buildHourglass(cfg,i){
@@ -266,7 +268,7 @@ function buildHourglass(cfg,i){
     if(cfg.post==='metal')[-1,1].forEach(s=>mesh(new T.SphereGeometry(.07,16,8),trimM,x,s*.4,z,flip));
   }
   const gp=[];for(let k=0;k<=60;k++){const d=-1.55+3.1*k/60;gp.push(new T.Vector2(radF(Math.abs(d),cfg.fat)+.02,d))}
-  const glass=new T.Mesh(new T.LatheGeometry(gp,56),new T.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.6,side:T.DoubleSide,depthWrite:false}));
+  const glass=new T.Mesh(new T.LatheGeometry(gp,LITE?32:56),LITE?new T.MeshStandardMaterial({color:0xffffff,roughness:.05,metalness:0,transparent:true,opacity:.22,envMapIntensity:1.6,side:T.DoubleSide,depthWrite:false}):new T.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,transparent:true,opacity:.22,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.6,side:T.DoubleSide,depthWrite:false}));
   glass.renderOrder=5;flip.add(glass);
   const sB=mesh(new T.BufferGeometry(),sandMat.blue,0,0,0,flip),sR=mesh(new T.BufferGeometry(),sandMat.blue,0,0,0,flip);
   return{cfg,slot,flip,sB,sR,key:'',surfB:CAPD,surfR:CAPD};
@@ -322,9 +324,9 @@ function buildProps(){
 
 function init3d(){
   if(!T)return false;
-  try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:true,alpha:true})}catch(e){return false}
-  R.setPixelRatio(Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
-  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  try{R=new T.WebGLRenderer({canvas:$('cv'),antialias:!LITE,alpha:true,powerPreference:'high-performance'})}catch(e){return false}
+  R.setPixelRatio(LITE?.75:Math.min(2,devicePixelRatio));R.outputEncoding=T.sRGBEncoding;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.95;
+  R.shadowMap.enabled=!LITE;R.shadowMap.type=T.PCFSoftShadowMap;
   scene=new T.Scene();cam=new T.PerspectiveCamera(32,1,.1,100);
   const es=new T.Scene();es.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({color:0x8ab8e8,side:T.BackSide})));
   [[0,6,2,0xffffff,6],[5,2,4,0xfff1d0,3],[-5,1,-3,0xd0e8ff,3]].forEach(([x,y,z,c,s])=>{const p=new T.Mesh(new T.PlaneGeometry(s,s),new T.MeshBasicMaterial({color:c,side:T.DoubleSide}));p.position.set(x,y,z);p.lookAt(0,0,0);es.add(p)});
@@ -362,7 +364,7 @@ function draw3d(dt,t){
   const goal=ses?ses.idx:sel;if(!drag)pos+=(goal-pos)*Math.min(1,dt*7);
   const settled=Math.abs(flipZ-target)<.05;
   slots.forEach((h,i)=>{
-    const o=i-pos,ao=Math.abs(o);h.slot.visible=ao<2.3;if(!h.slot.visible)return;
+    const o=i-pos,ao=Math.abs(o);h.slot.visible=ao<(LITE?1.6:2.3);if(!h.slot.visible)return;
     const k=Math.min(ao,2),sc=h.cfg.s*(1-k*.2);
     h.slot.position.set(o*3.0,FLOOR,-k*1.7);h.slot.rotation.y=-o*.35+(i===goal?Math.sin(spin)*.3:0);h.slot.scale.setScalar(sc);
     h.flip.rotation.z=flipZ;
@@ -392,6 +394,9 @@ function draw3d(dt,t){
     if(u.float){k.position.y+=Math.sin(t*1.6+u.float)*.0025;k.rotation.y+=dt*(u.spin?1.4:.4)}
     if(u.bounce)k.position.y=FLOOR+.3+Math.abs(Math.sin(t*2.6))*.35;
     if(u.tv)k.material.emissive.setHSL((t*.08)%1,.7,.55)})});
+  const busy=!!drag||Math.abs(goal-pos)>.002||!settled||fl||(propMix>.002&&propMix<.998);
+  draw3d.n=(draw3d.n||0)+1;
+  if(LITE&&!busy&&draw3d.n%3)return;
   R.render(scene,cam);
 }
 
@@ -466,6 +471,20 @@ async function enableGyro(){
 if(!TV&&'DeviceOrientationEvent' in window){$('gyroBtn').hidden=false;if(!DeviceOrientationEvent.requestPermission)addEventListener('deviceorientation',onOri)}
 $('gyroBtn').onclick=enableGyro;
 
+if(APP0){
+  $('fsBtn').hidden=true;$('resetBtn').hidden=true;$('gyroBtn').hidden=true;
+  $('keys').innerHTML='<span><kbd>← →</kbd>选沙漏</span><span><kbd>↑ ↓</kbd>学习 / 玩</span><span><kbd>OK</kbd>开始 / 暂停</span><span><kbd>返回</kbd>退出</span>';
+  window.tvPause=()=>save();
+  let backT=0;
+  window.tvKey=a=>{
+    if(a==='left')step(-1);else if(a==='right')step(1);
+    else if((a==='up'||a==='down')&&!ses){virt=lastUp==='blue'?'redUp':'blueUp';ui()}
+    else if(a==='ok'){if(!ses)start();else{virt=flowing()?'flat':need(ses.mode);ui()}}
+    else if(a==='back'){const now=Date.now();
+      if(ses){if(now-backT<2500){finish(false);toast('这一轮结束了')}else{backT=now;toast('再按一次返回键，结束这一轮')}}
+      else{save();try{TVApp.exit()}catch(e){}}}
+  };
+}
 if(ses){virt='flat';lastUp=ses.mode==='play'?'red':'blue';flipZ=lastUp==='red'?Math.PI:0}
 if(!init3d())$('nogl').hidden=false;
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
