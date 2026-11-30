@@ -112,7 +112,7 @@ body.tv.idle,body.tv.idle *{cursor:none!important}
       <button class="ghost" id="resetBtn">重置</button>
     </div>
   </section>
-  <div class="keys" id="keys"><span><kbd>← →</kbd>选沙漏</span><span><kbd>↑ ↓</kbd>学习 / 玩</span><span><kbd>Enter</kbd>开始</span><span><kbd>空格</kbd>暂停 / 继续</span><span><kbd>F</kbd>全屏</span></div>
+  <div class="keys" id="keys"><span><kbd>← →</kbd>选沙漏</span><span><kbd>↑ ↓</kbd>学习 / 玩</span><span><kbd>Enter</kbd>开始</span><span><kbd>OK / 空格</kbd>暂停 / 继续</span><span><kbd>F</kbd>全屏</span></div>
   <div id="toast"></div>
 </div>
 <script src="three.min.js"></script>
@@ -177,7 +177,7 @@ function ui(){
   if(ses){
     const name=ses.mode==='study'?'学习中':'玩耍中';
     if(fl){big=`${name} <b>${fmt(ses.rem)}</b>`;hint=ses.mode==='study'?'加油！沙子流完就好啦':'玩多久，就要学多久哦'}
-    else{big=`暂停 <b>${fmt(ses.rem)}</b>`;hint=sensor?(o==='flat'?'把沙漏立起来就继续':(ses.mode==='study'?'翻回蓝色继续学习':'翻回红色继续玩')):(TV?'按空格继续':'点「继续」接着计时')}
+    else{big=`暂停 <b>${fmt(ses.rem)}</b>`;hint=sensor?(o==='flat'?'把沙漏立起来就继续':(ses.mode==='study'?'翻回蓝色继续学习':'翻回红色继续玩')):(TV?'按 OK 键继续':'点「继续」接着计时')}
   }else if(sm==='study'){
     big=owed()>0?`还要学习 <b>${owed()}</b> 分钟`:(B<-.5?`存了 <b>${Math.floor(-B+1e-6)}</b> 分钟`:'学习时间');
     hint=(TV?'按 ← → 选沙漏 · 按 ↑ 切到玩':'左右滑动，选一个沙漏')+(sensor?' · 翻过来就是玩':'');
@@ -413,7 +413,7 @@ addEventListener('keydown',e=>{
   const k=e.key;
   if(k==='ArrowLeft')step(-1);else if(k==='ArrowRight')step(1);
   else if((k==='ArrowUp'||k==='ArrowDown')&&!ses&&!sensor){virt=lastUp==='blue'?'redUp':'blueUp';ui()}
-  else if(k==='Enter'){if(!ses)start()}
+  else if(k==='Enter'){if(!ses)start();else if(!sensor){virt=flowing()?'flat':need(ses.mode);ui()}}
   else if(k===' '){if(ses&&!sensor){virt=flowing()?'flat':need(ses.mode);ui()}}
   else if(k==='f'||k==='F')fullscreen();
   else return;
