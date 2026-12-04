@@ -44,7 +44,7 @@ html,body{margin:0;height:100%;background:#2b3a2b;overflow:hidden;font-family:Fr
 /* subtitle */
 #sub{height:var(--sub);width:100%;display:flex;align-items:center;justify-content:center;gap:16px;padding:0 18px}
 #who{flex:none;font-family:Silkscreen;font-size:18px;padding:8px 12px;border-radius:10px;background:#555;min-width:96px;text-align:center}
-#who.N{background:#5865c9}#who.B{background:#2e8b3c}#who.H{background:#d0568f}
+#who.N{background:#5865c9}#who.B{background:#2e8b3c}#who.H{background:#d0568f}#who.P{background:#e0782a}
 #line{flex:1;max-width:980px;background:#fffbe9;color:#2a2416;border-radius:18px;border-bottom:6px solid #d8cfa8;min-height:88px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;padding:10px 18px;gap:4px 12px;font-size:44px;font-weight:700;line-height:1.15}
 .w{padding:2px 6px;border-radius:10px;cursor:pointer;transition:background .15s}
 .w.lit{background:#ffe066}
@@ -53,10 +53,10 @@ html,body{margin:0;height:100%;background:#2b3a2b;overflow:hidden;font-family:Fr
 #replay.hide{visibility:hidden}
 /* overlays */
 .over{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px}
-#start{background:linear-gradient(rgba(10,30,10,.35),rgba(10,30,10,.65)),url(img/s01.webp) center/cover}
+#start{background:linear-gradient(rgba(10,30,10,.55),rgba(10,30,10,.8)),url(img/e2_04.webp) center/cover}
 h1{font-family:Silkscreen;font-weight:700;font-size:min(9vw,76px);margin:0;text-align:center;color:#fff;text-shadow:0 6px 0 #1f5c1f,0 10px 20px rgba(0,0,0,.5);line-height:1.05}
 h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
-.big{font-family:Silkscreen;font-weight:700;font-size:40px;padding:18px 44px;border-radius:18px;background:var(--green);border-bottom:8px solid #237a23;color:#fff;cursor:pointer;text-shadow:0 3px 0 rgba(0,0,0,.3);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.big{font-family:Silkscreen;font-weight:700;font-size:36px;padding:18px 40px;white-space:nowrap;border-radius:18px;background:var(--green);border-bottom:8px solid #237a23;color:#fff;cursor:pointer;text-shadow:0 3px 0 rgba(0,0,0,.3);box-shadow:0 10px 24px rgba(0,0,0,.35)}
 .big:active{transform:translateY(4px);border-bottom-width:4px}
 .big.gold{background:#ffb02e;border-bottom-color:#c47d00}
 #choice{position:absolute;left:50%;bottom:8%;transform:translateX(-50%);z-index:20}
@@ -70,6 +70,22 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 #count img.on{filter:drop-shadow(0 0 24px #8bff8b);transform:scale(1.2)}
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
 .hide{display:none!important}
+#menu{display:flex;gap:28px;flex-wrap:wrap;justify-content:center}
+.ep{width:min(40vw,380px);background:rgba(0,0,0,.45);border:4px solid rgba(255,255,255,.25);border-radius:22px;overflow:hidden;cursor:pointer;box-shadow:0 10px 0 rgba(0,0,0,.35);transition:transform .15s}
+.ep:active{transform:translateY(4px)}
+.ep img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.ep div{padding:12px 16px;font-family:Silkscreen;font-size:24px;display:flex;justify-content:space-between;align-items:center}
+.ep b{color:#c8ffb0}.ep .done{font-size:30px}
+.block{position:absolute;left:50%;top:44%;width:24%;transform:translate(-50%,-50%);cursor:pointer;touch-action:manipulation}
+.block img{width:100%;display:block;filter:drop-shadow(0 14px 0 rgba(0,0,0,.35))}
+.block svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.block.hit{animation:hitk .18s}
+@keyframes hitk{50%{transform:translate(-50%,-50%) scale(.93) rotate(-3deg)}}
+.block.hint{animation:hint2 1.2s ease-in-out infinite}
+@keyframes hint2{50%{filter:drop-shadow(0 0 26px #fff59d)}}
+.chip-p{position:fixed;width:16px;height:16px;z-index:25;pointer-events:none}
+.pick{position:absolute;width:13%;pointer-events:none;z-index:6;transform-origin:85% 85%}
+.slot img.it{opacity:.18}
 @media (orientation:portrait){:root{--sub:170px}#line{font-size:38px}}
 </style>
 </head>
@@ -94,8 +110,11 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 </div>
 
 <div class="over" id="start">
-  <h1>BLOCK VILLAGE<small>Bobo's Emeralds</small></h1>
-  <div class="big" id="go">▶ PLAY</div>
+  <h1>BLOCK VILLAGE</h1>
+  <div id="menu">
+    <div class="ep" data-ep="1"><img src="img/s01.webp" alt=""><div><span><b>1</b> Bobo's Emeralds</span><span class="done" id="done1"></span></div></div>
+    <div class="ep" data-ep="2"><img src="img/e2_01.webp" alt=""><div><span><b>2</b> Pip's Pickaxe</span><span class="done" id="done2"></span></div></div>
+  </div>
 </div>
 
 <div id="turn">
@@ -108,7 +127,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 
 <script>
 /* ---------------- data ---------------- */
-const NAMES={N:'✨',B:'BOBO',H:'HOPPY'};
+const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP'};
 const L={ // id: [speaker, text]
 n01:['N',"This is Bobo."],n01b:['N',"Tap Bobo!"],b01:['B',"Hi! I'm Bobo!"],
 b02:['B',"Oh no! My emeralds are gone!"],n02:['N',"Tap the chest."],n03:['N',"The chest is empty."],
@@ -124,10 +143,19 @@ c1:['N',"One emerald!"],c2:['N',"Two emeralds!"],c3:['N',"Three emeralds!"],c4:[
 n06:['N',"Look! Two long ears!"],h03:['H',"Oh no! You found me!"],y_hole:['B',"Yes! It's in the hole!"],
 h04:['H',"Sorry, Bobo."],b05:['B',"That's okay, Hoppy!"],n07:['N',"Let's count the emeralds! Tap them!"],
 k1:['N',"One!"],k2:['N',"Two!"],k3:['N',"Three!"],k4:['N',"Four!"],k5:['N',"Five!"],
-b06:['B',"Five emeralds! Thank you, my friend!"],n08:['N',"You did it! Great job!"]
+b06:['B',"Five emeralds! Thank you, my friend!"],n08:['N',"You did it! Great job!"],
+// ---- episode 2
+p_b1:['B',"This is Pip. Pip is new here."],p_n1:['N',"Tap Pip!"],p_p1:['P',"Hi! I'm Pip!"],p_p2:['P',"Nice to meet you!"],
+p_p3:['P',"What is this?"],p_n2:['N',"It's a pickaxe!"],p_p4:['P',"How do I use it?"],p_b2:['B',"Let's help Pip!"],
+p_n3:['N',"Where is the pickaxe? Tap it!"],p_rod:['N',"This is a fishing rod."],p_shovel:['N',"This is a shovel."],p_pick:['N',"Yes! This is a pickaxe!"],
+p_n4:['N',"Let's go to the mine!"],p_p5:['P',"Wow! So many blocks!"],
+h_stone:['N',"Hit the stone! Tap, tap, tap!"],h_coal:['N',"Hit the coal! Tap, tap, tap!"],h_iron:['N',"Hit the iron! Tap, tap, tap!"],h_gold:['N',"Hit the gold! Tap, tap, tap!"],h_diamond:['N',"Hit the diamond! Tap, tap, tap!"],
+g_stone:['P',"Crack! It's just stone."],g_coal:['P',"I got coal!"],g_iron:['P',"I got iron!"],g_gold:['P',"I got gold!"],
+p_p6:['P',"Wow! A diamond! Yay!"],p_p8:['P',"Thank you! I share my diamond with you!"],p_b3:['B',"Great job, friends!"],p_n5:['N',"Tap and say!"],
+v_coal:['N',"Coal."],v_iron:['N',"Iron."],v_gold:['N',"Gold."],v_diamond:['N',"Diamond."]
 };
-const HAVE=new Set(["b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "h01", "h02", "h03", "h04", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "turn", "y_bush", "y_cart", "y_hay", "y_hole", "y_pot", "yes"]);      // line clips that exist
-const HAVEW=new Set(["and", "are", "barrel", "bed", "bobo", "box", "bucket", "bush", "can", "cart", "catch", "chest", "count", "did", "ears", "emerald", "emeralds", "empty", "find", "five", "found", "four", "friend", "go", "gone", "great", "hay", "hee", "help", "hi", "hid", "hole", "hoppy", "i", "i_m", "if", "in", "is", "it", "it_s", "job", "let_s", "long", "look", "me", "my", "no", "nope", "not", "oh", "okay", "one", "pot", "pumpkin", "rocks", "say", "sorry", "tap", "thank", "that_s", "the", "them", "there", "this", "three", "turn", "two", "where", "yes", "you", "your"]);    // word clips that exist
+const HAVE=new Set(["b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "turn", "v_coal", "v_diamond", "v_gold", "v_iron", "y_bush", "y_cart", "y_hay", "y_hole", "y_pot", "yes"]);      // line clips that exist
+const HAVEW=new Set(["a", "and", "are", "barrel", "bed", "blocks", "bobo", "box", "bucket", "bush", "can", "cart", "catch", "chest", "coal", "count", "crack", "diamond", "did", "do", "ears", "emerald", "emeralds", "empty", "find", "fishing", "five", "found", "four", "friend", "friends", "go", "gold", "gone", "got", "great", "hay", "hee", "help", "here", "hi", "hid", "hit", "hole", "hoppy", "how", "i", "i_m", "if", "in", "iron", "is", "it", "it_s", "job", "just", "let_s", "long", "look", "many", "me", "meet", "mine", "my", "new", "nice", "no", "nope", "not", "oh", "okay", "one", "pickaxe", "pip", "pot", "pumpkin", "rocks", "rod", "say", "share", "shovel", "so", "sorry", "stone", "tap", "thank", "that_s", "the", "them", "there", "this", "three", "to", "turn", "two", "use", "what", "where", "with", "wow", "yay", "yes", "you", "your"]);    // word clips that exist
 // hotspot boxes in % of the picture: [left, top, right, bottom]
 const SEARCH=[
  {img:'s05',ans:'hay',  y:'y_hay', spots:{barrel:[9,36,33,76],hay:[41,33,61,74],chest:[69,39,93,74]}},
@@ -148,8 +176,9 @@ function layout(){
   stage.style.width=w+'px'; stage.style.height=h+'px';
 }
 addEventListener('resize',layout); layout();
-for(let i=0;i<5;i++){const d=document.createElement('div');d.className='slot';d.innerHTML='<img src="img/emerald.png">';$('#gems').append(d)}
-const slots=[...document.querySelectorAll('.slot')];
+let slots=[];
+function setSlots(icons){ $('#gems').innerHTML=''; slots=icons.map(ic=>{const d=document.createElement('div');d.className='slot';d.innerHTML=`<img src="${ic}">`;$('#gems').append(d);return d}); gems=0; }
+setSlots(Array(5).fill('img/emerald.png'));
 
 let cur=null;
 function stopAudio(){ if(cur){cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
@@ -190,9 +219,9 @@ function waitTap(spots,hintName,hintAfter=9000){ return new Promise(res=>{
     e.classList.add('tapped'); res(e); });
 }); }
 function center(el){ const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
-async function flyGem(fromEl){
+async function flyGem(fromEl,icon='img/emerald.png'){
   const [x,y]=center(fromEl), slot=slots[gems], [tx,ty]=center(slot);
-  const g=document.createElement('img'); g.src='img/emerald.png'; g.className='fly'; document.body.append(g);
+  const g=document.createElement('img'); g.src=icon; g.className='fly'; document.body.append(g);
   g.style.left=(x-55)+'px'; g.style.top=(y-60)+'px';
   await g.animate([{transform:'scale(.2) rotate(-20deg)'},{transform:'scale(1.6) rotate(10deg)',offset:.35},{transform:'scale(1.3)',offset:.6}],{duration:900,easing:'ease-out'}).finished;
   await g.animate([{transform:'scale(1.3)'},{transform:`translate(${tx-x}px,${ty-y}px) scale(.35)`}],{duration:700,easing:'ease-in'}).finished;
@@ -212,9 +241,9 @@ async function yourTurn(text){
 }
 
 /* ---------------- story ---------------- */
-async function story(){
+async function ep1(){
   const my=++runId; const alive=()=>my===runId;
-  gems=0; slots.forEach(s=>s.classList.remove('on'));
+  setSlots(Array(5).fill('img/emerald.png'));
   // 1. meet Bobo
   await show('s01'); await say('n01'); await say('n01b');
   await waitTap({bobo:[40,33,58,88]},null,6000); if(!alive())return; await say('b01');
@@ -254,7 +283,76 @@ async function story(){
     g.onpointerdown=async()=>{ if(g.classList.contains('on'))return; g.classList.add('on'); k++; ding(); await say('k'+k); if(k===5) res(); }; cnt.append(g); } });
   await sleep(400); cnt.style.display='none';
   await say('b06'); confetti(160); await say('n08');
-  await button('▶ PLAY AGAIN'); if(alive()) story();
+  markDone(1); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+/* ---------------- mining ---------------- */
+let actx2; function thunk(big){ try{ actx2=actx2||new (window.AudioContext||window.webkitAudioContext)(); const t=actx2.currentTime;
+  const n=actx2.createBufferSource(), b=actx2.createBuffer(1,actx2.sampleRate*.25,actx2.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<d.length;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,big?2:4);
+  n.buffer=b; const f=actx2.createBiquadFilter(); f.type='lowpass'; f.frequency.value=big?900:1600; const g=actx2.createGain(); g.gain.value=big?.9:.6;
+  n.connect(f).connect(g).connect(actx2.destination); n.start(t); }catch(e){} }
+const CRACKS=['','M50 50 L38 30 M50 50 L66 40','M50 50 L38 30 L28 18 M50 50 L66 40 L80 34 M50 50 L46 72 M50 50 L70 64',
+ 'M50 50 L38 30 L28 18 L20 8 M50 50 L66 40 L80 34 L92 26 M50 50 L46 72 L40 88 M50 50 L70 64 L82 80 M38 30 L24 36 M46 72 L30 70'];
+const COLORS={stone:['#8a8a8a','#6e6e6e'],coal:['#333','#8a8a8a'],iron:['#d8a77e','#8a8a8a'],gold:['#ffd23f','#8a8a8a'],diamond:['#7ff0ff','#8a8a8a']};
+function chips(x,y,cols,n){ for(let i=0;i<n;i++){ const c=document.createElement('div'); c.className='chip-p'; c.style.background=cols[i%cols.length];
+  c.style.left=x+'px'; c.style.top=y+'px'; document.body.append(c); const a=Math.random()*Math.PI*2, v=60+Math.random()*160;
+  c.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${Math.cos(a)*v}px,${Math.sin(a)*v+120}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:700+Math.random()*300,easing:'cubic-bezier(.2,.7,.4,1)'}).finished.then(()=>c.remove()); } }
+function mine(kind,alive){ return new Promise(res=>{
+  const b=document.createElement('div'); b.className='block'; b.innerHTML=`<img src="img/b_${kind}.png"><svg viewBox="0 0 100 100"><path d="" stroke="#111" stroke-width="3.2" fill="none" stroke-linecap="square"/></svg>`;
+  stage.append(b); b.animate([{transform:'translate(-50%,-160%)',opacity:0},{transform:'translate(-50%,-50%)',opacity:1}],{duration:450,easing:'cubic-bezier(.3,1.6,.5,1)'});
+  const pick=document.createElement('img'); pick.src='img/i_pick.png'; pick.className='pick hide'; stage.append(pick);
+  let hits=0, ht=setTimeout(()=>b.classList.add('hint'),8000);
+  b.onpointerdown=e=>{ if(!alive()) return; clearTimeout(ht); b.classList.remove('hint'); hits++;
+    const [x,y]=center(b); b.classList.remove('hit'); void b.offsetWidth; b.classList.add('hit');
+    // swing the pickaxe icon
+    const r=stage.getBoundingClientRect(), br=b.getBoundingClientRect(); pick.classList.remove('hide');
+    pick.style.left=(br.right-r.left-br.width*.15)+'px'; pick.style.top=(br.top-r.top-br.height*.25)+'px';
+    pick.animate([{transform:'rotate(35deg)'},{transform:'rotate(-25deg)'},{transform:'rotate(10deg)'}],{duration:220});
+    if(hits<4){ b.querySelector('path').setAttribute('d',CRACKS[Math.min(hits,3)]); thunk(false); chips(x,y,COLORS[kind],6); }
+    if(hits>=4){ b.onpointerdown=null; thunk(true); chips(x,y,COLORS[kind],26); pick.remove();
+      b.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate(-50%,-50%) scale(1.25)',opacity:0}],{duration:250}).finished.then(()=>{ b.remove(); res(b); }); }
+  };
+}); }
+async function dropItem(kind){
+  const it=document.createElement('img'); it.src=`img/i_${kind}.png`; it.className='block'; it.style.width='14%'; stage.append(it);
+  await it.animate([{transform:'translate(-50%,-50%) scale(.2)'},{transform:'translate(-50%,-90%) scale(1.3)',offset:.5},{transform:'translate(-50%,-50%) scale(1)'}],{duration:700,easing:'ease-out'}).finished;
+  ding(); await sleep(300); await flyGem(it,`img/i_${kind}.png`); it.remove();
+}
+async function ep2(){
+  const my=++runId; const alive=()=>my===runId;
+  setSlots(['img/i_coal.png','img/i_iron.png','img/i_gold.png','img/i_diamond.png']);
+  // 1. meet Pip
+  await show('e2_01'); await say('p_b1'); await say('p_n1');
+  await waitTap({pip:[44,22,66,90]},null,6000); if(!alive())return; await say('p_p1'); await say('p_p2');
+  // 2. confused
+  await show('e2_02'); await say('p_p3'); await say('p_n2'); await say('p_p4'); await say('p_b2');
+  // 3. find the pickaxe
+  await show('e2_03'); await say('p_n3');
+  const tools={rod:[5,38,36,72],pick:[38,38,62,74],shovel:[64,38,88,74]};
+  while(true){ const el=await waitTap(tools,'pick',10000); if(!alive())return; const n=el.dataset.name;
+    if(n==='pick'){ await say('p_pick'); await yourTurn("This is a pickaxe!"); break; }
+    await say(n==='rod'?'p_rod':'p_shovel'); nope(el,'?'); delete tools[n]; }
+  if(!alive())return;
+  // 4. the mine
+  await show('e2_04'); await say('p_n4'); await say('p_p5');
+  for(const k of ['stone','coal','iron','gold']){
+    if(!alive())return;
+    say('h_'+k); await mine(k,alive); if(!alive())return;
+    if(k==='stone'){ await say('g_stone'); continue; }
+    await dropItem(k); await say('g_'+k); await yourTurn(`Hit the ${k}!`);
+  }
+  if(!alive())return;
+  say('h_diamond'); await mine('diamond',alive); if(!alive())return; await dropItem('diamond');
+  await show('e2_05'); confetti(120); await say('p_p6'); await yourTurn("Hit the diamond!");
+  // 5. ending + review
+  await show('e2_06'); await say('p_p8'); await say('p_b3'); await say('p_n5');
+  const cnt=$('#count'); cnt.innerHTML=''; cnt.style.display='flex';
+  await new Promise(res=>{ let k=0; ['coal','iron','gold','diamond'].forEach(n=>{ const g=document.createElement('img'); g.src=`img/i_${n}.png`;
+    g.onpointerdown=async()=>{ if(g.classList.contains('on'))return; g.classList.add('on'); k++; ding(); await say('v_'+n); if(k===4) res(); }; cnt.append(g); }); });
+  await sleep(400); cnt.style.display='none';
+  confetti(160); await say('n08');
+  markDone(2); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
 }
 
 /* ---------------- confetti ---------------- */
@@ -266,10 +364,15 @@ function tick(){ cx.clearRect(0,0,cv.width,cv.height); parts.forEach(p=>{p.x+=p.
   parts=parts.filter(p=>p.life>0&&p.y<cv.height+40); if(parts.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height); }
 
 /* ---------------- start ---------------- */
-$('#go').onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); story(); };
-$('#home').onclick=()=>{ runId++; stopAudio(); $('#turn').style.display='none'; $('#choice').classList.add('hide'); $('#count').style.display='none'; $('#start').classList.remove('hide'); };
+document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); (c.dataset.ep==='2'?ep2:ep1)(); });
+function goHome(){ runId++; stopAudio(); $('#turn').style.display='none'; $('#choice').classList.add('hide'); $('#count').style.display='none';
+  stage.querySelectorAll('.block,.pick').forEach(e=>e.remove()); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
+$('#home').onclick=goHome;
+function markDone(n){ try{localStorage.setItem('bv-done-'+n,'1')}catch(e){} }
+function showDone(){ [1,2].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} $('#done'+n).textContent=d?'⭐':''; }); }
+showDone();
 // preload images
-['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11'].forEach(i=>{const im=new Image(); im.src=`img/${i}.webp`});
+['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','e2_01','e2_02','e2_03','e2_04','e2_05','e2_06'].forEach(i=>{const im=new Image(); im.src=`img/${i}.webp`});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
