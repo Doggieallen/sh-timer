@@ -146,6 +146,51 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 .big.red{background:#e0503a;border-bottom-color:#9c2d1d}
 #menu{max-width:1100px}#menu .ep{width:min(18vw,200px);border-width:3px}#menu .ep div{font-size:13px;padding:8px 10px}.ep .bk{font-size:20px}#start{gap:14px}
 @media (orientation:portrait){:root{--sub:170px}#line{font-size:38px}}
+
+/* ---------- adventure line ---------- */
+#tabs{display:flex;gap:10px;background:rgba(0,0,0,.45);border-radius:18px;padding:6px;border:3px solid rgba(255,255,255,.2)}
+#tabs span{font-family:Silkscreen;font-size:22px;padding:10px 22px;border-radius:13px;cursor:pointer;color:#ddd}
+#tabs span.on{background:var(--green);color:#fff}
+#tabs span.on[data-t="a"]{background:#e0503a}
+#start.adv{background:linear-gradient(rgba(30,5,0,.55),rgba(20,0,0,.85)),url(img/ad1_02.webp) center/cover}
+#start.adv h1{text-shadow:0 6px 0 #7a1a0a,0 10px 20px rgba(0,0,0,.6)}
+#amenu{display:flex;flex-direction:column;gap:14px;align-items:center;max-width:1100px}
+.boss{background:rgba(0,0,0,.5);border:3px solid rgba(255,120,60,.5);border-radius:20px;padding:10px 14px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.bh{font-family:Silkscreen;font-size:22px;color:#ffb27a}
+.boss .row{display:flex;gap:16px}
+#amenu .ep{width:min(22vw,230px);border-color:rgba(255,120,60,.6)}#amenu .ep div{font-size:13px;padding:8px 10px}
+#amenu .ep b{color:#ffb27a}
+.locks{display:flex;gap:14px}
+.lock{width:min(22vw,230px);border-radius:18px;overflow:hidden;border:3px solid rgba(255,255,255,.2);background:#1a1012;position:relative}
+.lock img,.lock .qm{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;filter:brightness(.55) saturate(.7)}
+.lock .qm{display:flex;align-items:center;justify-content:center;font-size:56px;background:radial-gradient(#3a2228,#120a0c);filter:none}
+.lock div.t{padding:7px 10px;font-family:Silkscreen;font-size:12px;color:#ccc;text-align:center}
+.lock .pad{position:absolute;top:8px;right:10px;font-size:24px}
+#who.T{background:#a3271a}#who.L{background:#e8833a}
+.bl .who.T{background:#a3271a}.bl .who.L{background:#e8833a}
+.hero{position:absolute;bottom:13%;width:11%;left:50%;transform:translateX(-50%);z-index:9;pointer-events:none;transition:left .35s ease-out;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+.hero img{width:100%;display:block}
+.rock{position:absolute;width:9%;z-index:10;pointer-events:none;filter:drop-shadow(0 0 18px #ff7a1a)}
+.danger{position:absolute;bottom:11%;width:14%;height:7%;border-radius:50%;background:radial-gradient(rgba(255,60,20,.85),rgba(255,60,20,0) 70%);transform:translateX(-50%);z-index:8;animation:dz .5s infinite alternate;pointer-events:none}
+@keyframes dz{to{opacity:.35;transform:translateX(-50%) scale(1.15)}}
+.boom{position:absolute;font-size:90px;transform:translate(-50%,-50%);z-index:11;pointer-events:none;animation:boom .6s forwards}
+@keyframes boom{from{transform:translate(-50%,-50%) scale(.3)}50%{transform:translate(-50%,-50%) scale(1.4)}to{opacity:0;transform:translate(-50%,-50%) scale(1.6)}}
+.dodgebar{position:absolute;left:0;right:0;bottom:50%;display:flex;justify-content:space-between;padding:0 3%;z-index:12;pointer-events:none}
+.dodgebar .big{pointer-events:auto;font-size:28px;padding:14px 22px;background:#3a3fb0;border-bottom-color:#20237a}
+.dodgebar .big[data-d="jump"]{background:#e0782a;border-bottom-color:#9c4d12}
+.charge{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px}
+.charge .bar{width:min(46vw,460px);height:34px;border-radius:17px;background:rgba(0,0,0,.6);border:4px solid #fff;overflow:hidden}
+.charge .fill{height:100%;width:0;background:linear-gradient(90deg,#ffb02e,#ff4a1a,#fff36b);transition:width .12s}
+.charge .big{font-size:40px;padding:20px 50px;background:#e0503a;border-bottom-color:#9c2d1d;animation:bob .6s infinite}
+.hp{position:absolute;top:3%;left:50%;transform:translateX(-50%);z-index:12;display:flex;gap:8px;align-items:center;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:14px;font-family:Silkscreen;font-size:18px;color:#ffb27a}
+.hp i{width:60px;height:20px;border-radius:6px;background:#ff4a1a;box-shadow:0 0 12px #ff4a1a;transition:all .4s}
+.hp i.off{background:#333;box-shadow:none}
+.spot.glow{animation:glw 1s ease-in-out infinite}
+@keyframes glw{50%{box-shadow:0 0 0 5px rgba(255,200,80,.9),0 0 40px 14px rgba(255,120,30,.8)}}
+.slash{position:absolute;font-size:120px;z-index:13;pointer-events:none;transform:translate(-50%,-50%);animation:slash .55s forwards}
+@keyframes slash{from{transform:translate(-50%,-50%) rotate(-60deg) scale(.4)}to{opacity:0;transform:translate(-50%,-50%) rotate(30deg) scale(1.5)}}
+.flashred{animation:fr .5s}
+@keyframes fr{30%{filter:brightness(2) sepia(1) hue-rotate(-30deg)}}
 </style>
 </head>
 <body>
@@ -174,6 +219,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 <div class="over" id="start">
   <h1>BLOCK VILLAGE</h1>
   <div id="mode"><span data-m="0">▶ 自动播放</span><span data-m="1">👆 逐句跟读</span></div>
+  <div id="tabs"><span data-t="v">🏡 VILLAGE</span><span data-t="a">⚔️ ADVENTURE</span></div>
   <div id="menu">
     <div class="ep" data-ep="1"><img src="img/s01.webp" alt=""><div><span><b>1</b> Bobo's Emeralds</span><span><span class="bk" data-bk="1">📖</span><span class="done" id="done1"></span></span></div></div>
     <div class="ep" data-ep="2"><img src="img/e2_01.webp" alt=""><div><span><b>2</b> Pip's Pickaxe</span><span><span class="bk" data-bk="2">📖</span><span class="done" id="done2"></span></span></div></div>
@@ -185,6 +231,18 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
     <div class="ep" data-ep="8"><img src="img/e8_end.webp" alt=""><div><span><b>8</b> Hoppy Can Jump</span><span><span class="bk" data-bk="8">📖</span><span class="done" id="done8"></span></span></div></div>
     <div class="ep" data-ep="9"><img src="img/e9_bg.webp" alt=""><div><span><b>9</b> Build a Tower</span><span><span class="bk" data-bk="9">📖</span><span class="done" id="done9"></span></span></div></div>
     <div class="ep" data-ep="10"><img src="img/e10_end.webp" alt=""><div><span><b>10</b> Happy Birthday</span><span><span class="bk" data-bk="10">📖</span><span class="done" id="done10"></span></span></div></div>
+  </div>
+  <div id="amenu" class="hide">
+    <div class="boss"><div class="bh">🔥 BOSS 1 · LAVA TITAN</div><div class="row">
+      <div class="ep" data-ep="a1"><img src="img/ad1_02.webp" alt=""><div><span><b>1</b> The Lava Titan</span><span><span class="bk" data-bk="a1">📖</span><span class="done" id="donea1"></span></span></div></div>
+      <div class="ep" data-ep="a2"><img src="img/ad2_bg.webp" alt=""><div><span><b>2</b> Run! Jump!</span><span><span class="bk" data-bk="a2">📖</span><span class="done" id="donea2"></span></span></div></div>
+      <div class="ep" data-ep="a3"><img src="img/ad3_bg.webp" alt=""><div><span><b>3</b> Hit It!</span><span><span class="bk" data-bk="a3">📖</span><span class="done" id="donea3"></span></span></div></div>
+    </div></div>
+    <div class="locks">
+      <div class="lock"><img src="img/adv_dragon.webp" alt=""><span class="pad">🔒</span><div class="t">⚡ BOSS 2 · THUNDER DRAGON</div></div>
+      <div class="lock"><div class="qm">❓</div><span class="pad">🔒</span><div class="t">BOSS 3 · ???</div></div>
+      <div class="lock"><div class="qm">❓</div><span class="pad">🔒</span><div class="t">BOSS 4 · ???</div></div>
+    </div>
   </div>
 </div>
 
@@ -202,7 +260,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 
 <script>
 /* ---------------- data ---------------- */
-const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP'};
+const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP',T:'TITAN',L:'LITTLE T'};
 const L={ // id: [speaker, text]
 n01:['N',"This is Bobo."],n01b:['N',"Tap Bobo!"],b01:['B',"Hi! I'm Bobo!"],
 b02:['B',"Oh no! My emeralds are gone!"],n02:['N',"Tap the chest."],n03:['N',"The chest is empty."],
@@ -397,11 +455,65 @@ y_no:["N", "Hmm, not that one!"],
 y_all:["P", "Happy birthday, Bobo!"],
 y_blow:["N", "Make a wish! Now blow out the candles! Blow!"],
 y_b1:["B", "Thank you, my friends! This is the best birthday ever!"],
-y_n3:["N", "Hooray! Let's party!"]
+y_n3:["N", "Hooray! Let's party!"],
+a1_n1:["N", "Boom! Boom! The ground is shaking!"],
+a1_h1:["H", "Oh no! I'm scared!"],
+a1_p1:["P", "Look! Something is coming!"],
+a1_t1:["T", "Roar! I am the Lava Titan!"],
+a1_t2:["T", "I am big! I am strong! This land is mine!"],
+a1_b1:["B", "He is so big! What can we do?"],
+a1_p2:["P", "I am not scared! I am brave!"],
+a1_b2:["B", "We need the Fire Sword! Let's go to the crystal cave!"],
+a1_n3:["N", "The sword needs three magic crystals."],
+a1_q_red:["N", "Find the red crystal! Tap it!"],
+a1_q_blue:["N", "Find the blue crystal! Tap it!"],
+a1_q_yellow:["N", "Find the yellow crystal! Tap it!"],
+a1_no:["N", "Not that one! Try again!"],
+a1_hit3:["N", "Hit it three times! Tap, tap, tap!"],
+a1_y_red:["P", "I found the red crystal!"],
+a1_y_blue:["P", "I found the blue crystal!"],
+a1_y_yellow:["P", "I found the yellow crystal!"],
+a1_n4:["N", "Bobo makes the Fire Sword! Bang! Bang! Bang!"],
+a1_n5:["N", "Tap fast! Give the sword power!"],
+a1_p3:["P", "Wow! The Fire Sword! It's so hot!"],
+a1_n6:["N", "Now we are ready! See you next time!"],
+a2_n1:["N", "The Lava Titan is on the volcano!"],
+a2_p1:["P", "Let's go! Follow me!"],
+a2_t1:["T", "Roar! Go away! Hot rocks! Hot rocks!"],
+a2_n2:["N", "Watch out! Listen and tap!"],
+a2_left:["N", "Run left!"],
+a2_right:["N", "Run right!"],
+a2_jump:["N", "Jump!"],
+a2_ok:["P", "Phew! I'm okay!"],
+a2_ouch:["P", "Ouch! Hot! Hot!"],
+a2_again:["N", "Listen again!"],
+a2_blk:["H", "Look! A black block!"],
+a2_b1:["B", "Five black blocks! Let's make a shield!"],
+a2_p2:["P", "I have a sword. I have a shield. I'm ready!"],
+a2_n3:["N", "Next time, the big fight!"],
+a3_t1:["T", "Roar! You came back? I will win!"],
+a3_p1:["P", "No! We will win!"],
+a3_n1:["N", "Look! His head, his hands and his feet are glowing!"],
+a3_n2:["N", "Tap fast! Power up the sword!"],
+a3_q_hand:["N", "Hit his hand!"],
+a3_q_foot:["N", "Hit his foot!"],
+a3_q_head:["N", "Hit his head!"],
+a3_no:["N", "Not that one! Try again!"],
+a3_t_hand:["T", "Ouch! My hand!"],
+a3_t_foot:["T", "Ouch! My foot!"],
+a3_t_head:["T", "Ouch! My head!"],
+a3_t_att:["T", "Roar! Hot rocks!"],
+a3_n3:["N", "Crash! The Lava Titan falls down!"],
+a3_n4:["N", "Look! He is small now!"],
+a3_l1:["L", "Sorry. I was angry. Can we be friends?"],
+a3_p2:["P", "Yes! Let's be friends!"],
+a3_n5:["N", "We did it! The Lava Titan is our friend!"],
+a3_n6:["N", "But wait! What is that in the sky?"],
+a3_n7:["N", "The Thunder Dragon is coming! See you next time!"]
 };
-const HAVE=new Set(["b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "c_end", "c_h1", "c_m_dance", "c_m_jump", "c_m_run", "c_m_spin", "c_n1", "c_no_fly", "c_q_fly", "c_wrong", "c_y_dance", "c_y_jump", "c_y_run", "c_y_spin", "c_yes_fly", "c_you1", "c_you2", "d_b1", "d_h1", "d_h_boots", "d_h_coat", "d_h_hat", "d_h_mitt", "d_n1", "d_n2", "d_n3", "d_no", "d_p1", "d_p2", "d_sun", "d_y_boots", "d_y_coat", "d_y_hat", "d_y_mitt", "f_a_chick", "f_a_cow", "f_a_pig", "f_a_sheep", "f_again", "f_b1", "f_b2", "f_b3", "f_hop", "f_n1", "f_n2", "f_q_chick", "f_q_cow", "f_q_pig", "f_q_sheep", "f_s_chick", "f_s_cow", "f_s_pig", "f_s_sheep", "f_y_chick", "f_y_cow", "f_y_pig", "f_y_sheep", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "k6", "m_again", "m_b1", "m_b2", "m_fix", "m_look", "m_n1", "m_n2", "m_ndoor", "m_nroof", "m_nwin", "m_open", "m_p1", "m_ycoal", "m_ydoor", "m_yemerald", "m_ypick", "m_yroof", "m_ywin", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "s_b1", "s_cake", "s_drag", "s_end", "s_h1", "s_h2", "s_laugh", "s_n1", "s_n2", "s_no", "s_nobrush", "s_p1", "s_thankb", "s_thankp", "s_thanks", "s_yapple", "s_ycake", "s_ycarrot", "s_ycookie", "s_yesbrush", "s_yesno", "t_b1", "t_b2", "t_b3", "t_go", "t_grass", "t_h1", "t_h2", "t_n1", "t_n2", "t_ng", "t_nr", "t_nw", "t_p1", "t_qboat", "t_qcart", "t_qhorse", "t_rails", "t_water", "t_yboat", "t_ycart", "t_yhorse", "turn", "v_apple", "v_boat", "v_boots", "v_cake", "v_carrot", "v_chicken", "v_coal", "v_coat", "v_cookie", "v_cow", "v_dance", "v_diamond", "v_gold", "v_hat", "v_horse", "v_iron", "v_jump", "v_minecart", "v_mittens", "v_pig", "v_run", "v_sheep", "v_spin", "w_c1", "w_c2", "w_c3", "w_c4", "w_c5", "w_c6", "w_h1", "w_n1", "w_n2", "w_no", "w_p1", "w_p2", "w_q_blue", "w_q_green", "w_q_orange", "w_q_red", "w_q_white", "w_q_yellow", "y_all", "y_b1", "y_blow", "y_bush", "y_cart", "y_for", "y_h1", "y_hay", "y_hole", "y_like_ap", "y_like_di", "y_like_em", "y_n1", "y_n3", "y_no", "y_p1", "y_pot", "y_thx", "yes"]);      // line clips that exist
-const SAYS=new Set(["s_happy_birthday", "s_hit_the_coal", "s_hit_the_diamond", "s_hit_the_gold", "s_hit_the_iron", "s_i_can_dance", "s_i_can_jump", "s_i_can_run", "s_i_can_spin", "s_i_don_t_share_my_toothbrush", "s_i_put_on_my_boots", "s_i_put_on_my_coat", "s_i_put_on_my_hat", "s_i_put_on_my_mittens", "s_i_see_a_chicken", "s_i_see_a_cow", "s_i_see_a_pig", "s_i_see_a_sheep", "s_i_share_my_apple", "s_i_share_my_cake", "s_i_share_my_carrot", "s_i_share_my_cookie", "s_i_want_a_blue_block", "s_i_want_a_red_block", "s_i_want_a_yellow_block", "s_i_will_take_my_boat", "s_i_will_take_my_horse", "s_i_will_take_my_minecart", "s_it_s_in_the_bush", "s_it_s_in_the_cart", "s_it_s_in_the_hay", "s_it_s_in_the_hole", "s_it_s_in_the_pot", "s_the_coal_is_missing", "s_the_door_is_missing", "s_the_emerald_is_missing", "s_the_pickaxe_is_missing", "s_the_roof_is_missing", "s_the_window_is_missing", "s_this_is_a_pickaxe", "s_this_is_for_you"]);
-const HAVEW=new Set(["a", "again", "all", "an", "and", "animal", "animals", "apple", "apples", "are", "around", "at", "away", "baa", "bang", "barrel", "bed", "best", "birthday", "block", "blocks", "blow", "blue", "boat", "bobo", "bobo_s", "body", "boots", "box", "brrr", "bucket", "build", "bunny", "bush", "cake", "can", "can_t", "candles", "carrot", "cart", "catch", "chest", "chicken", "climb", "close", "cluck", "coal", "coat", "cold", "cookie", "count", "cow", "crack", "dance", "diamond", "diamonds", "did", "do", "does", "don_t", "door", "dressed", "ears", "emerald", "emeralds", "empty", "ever", "everyone", "ewww", "eyes", "far", "farm", "feet", "find", "fishing", "five", "fixed", "flowers", "fly", "for", "found", "four", "friend", "friends", "fun", "game", "get", "give", "go", "gold", "gone", "got", "grass", "great", "green", "ha", "hands", "happy", "hat", "have", "hay", "he", "head", "hee", "help", "here", "hi", "hid", "hiding", "high", "him", "hit", "hmm", "hole", "home", "hooray", "hoppy", "horse", "house", "how", "i", "i_m", "if", "in", "iron", "is", "it", "it_s", "job", "jump", "just", "kidding", "let_s", "likes", "listen", "long", "look", "lost", "lots", "love", "make", "many", "me", "meet", "mine", "minecart", "missing", "mittens", "moo", "my", "need", "needs", "new", "nice", "night", "no", "nope", "not", "now", "of", "oh", "oink", "okay", "on", "one", "oops", "open", "orange", "out", "party", "pickaxe", "picking", "picnic", "pig", "pip", "play", "pot", "pumpkin", "put", "rails", "red", "rocks", "rod", "roof", "run", "say", "says", "see", "share", "sharing", "sheep", "shh", "shovel", "six", "snow", "snowing", "so", "sorry", "spin", "stone", "strong", "sunglasses", "take", "tall", "tap", "thank", "that", "that_s", "the", "them", "there", "things", "this", "three", "time", "to", "today", "toothbrush", "top", "tower", "training", "turn", "two", "up", "use", "want", "warm", "water", "welcome", "what", "wheee", "where", "white", "who", "whoosh", "will", "wind", "window", "wish", "with", "wow", "yay", "yellow", "yes", "you", "your", "yum"]);    // word clips that exist
+const HAVE=new Set(["a1_b1", "a1_b2", "a1_h1", "a1_hit3", "a1_n1", "a1_n3", "a1_n4", "a1_n5", "a1_n6", "a1_no", "a1_p1", "a1_p2", "a1_p3", "a1_q_blue", "a1_q_red", "a1_q_yellow", "a1_t1", "a1_t2", "a1_y_blue", "a1_y_red", "a1_y_yellow", "a2_again", "a2_b1", "a2_blk", "a2_jump", "a2_left", "a2_n1", "a2_n2", "a2_n3", "a2_ok", "a2_ouch", "a2_p1", "a2_p2", "a2_right", "a2_t1", "a3_l1", "a3_n1", "a3_n2", "a3_n3", "a3_n4", "a3_n5", "a3_n6", "a3_n7", "a3_no", "a3_p1", "a3_p2", "a3_q_foot", "a3_q_hand", "a3_q_head", "a3_t1", "a3_t_att", "a3_t_foot", "a3_t_hand", "a3_t_head", "b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "c_end", "c_h1", "c_m_dance", "c_m_jump", "c_m_run", "c_m_spin", "c_n1", "c_no_fly", "c_q_fly", "c_wrong", "c_y_dance", "c_y_jump", "c_y_run", "c_y_spin", "c_yes_fly", "c_you1", "c_you2", "d_b1", "d_h1", "d_h_boots", "d_h_coat", "d_h_hat", "d_h_mitt", "d_n1", "d_n2", "d_n3", "d_no", "d_p1", "d_p2", "d_sun", "d_y_boots", "d_y_coat", "d_y_hat", "d_y_mitt", "f_a_chick", "f_a_cow", "f_a_pig", "f_a_sheep", "f_again", "f_b1", "f_b2", "f_b3", "f_hop", "f_n1", "f_n2", "f_q_chick", "f_q_cow", "f_q_pig", "f_q_sheep", "f_s_chick", "f_s_cow", "f_s_pig", "f_s_sheep", "f_y_chick", "f_y_cow", "f_y_pig", "f_y_sheep", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "k6", "m_again", "m_b1", "m_b2", "m_fix", "m_look", "m_n1", "m_n2", "m_ndoor", "m_nroof", "m_nwin", "m_open", "m_p1", "m_ycoal", "m_ydoor", "m_yemerald", "m_ypick", "m_yroof", "m_ywin", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "s_b1", "s_cake", "s_drag", "s_end", "s_h1", "s_h2", "s_laugh", "s_n1", "s_n2", "s_no", "s_nobrush", "s_p1", "s_thankb", "s_thankp", "s_thanks", "s_yapple", "s_ycake", "s_ycarrot", "s_ycookie", "s_yesbrush", "s_yesno", "t_b1", "t_b2", "t_b3", "t_go", "t_grass", "t_h1", "t_h2", "t_n1", "t_n2", "t_ng", "t_nr", "t_nw", "t_p1", "t_qboat", "t_qcart", "t_qhorse", "t_rails", "t_water", "t_yboat", "t_ycart", "t_yhorse", "turn", "v_apple", "v_boat", "v_boots", "v_cake", "v_carrot", "v_chicken", "v_coal", "v_coat", "v_cookie", "v_cow", "v_dance", "v_diamond", "v_gold", "v_hat", "v_horse", "v_iron", "v_jump", "v_minecart", "v_mittens", "v_pig", "v_run", "v_sheep", "v_spin", "w_c1", "w_c2", "w_c3", "w_c4", "w_c5", "w_c6", "w_h1", "w_n1", "w_n2", "w_no", "w_p1", "w_p2", "w_q_blue", "w_q_green", "w_q_orange", "w_q_red", "w_q_white", "w_q_yellow", "y_all", "y_b1", "y_blow", "y_bush", "y_cart", "y_for", "y_h1", "y_hay", "y_hole", "y_like_ap", "y_like_di", "y_like_em", "y_n1", "y_n3", "y_no", "y_p1", "y_pot", "y_thx", "yes"]);      // line clips that exist
+const SAYS=new Set(["s_happy_birthday", "s_he_is_so_big", "s_hit_his_hand", "s_hit_the_coal", "s_hit_the_diamond", "s_hit_the_gold", "s_hit_the_iron", "s_i_am_brave", "s_i_can_dance", "s_i_can_jump", "s_i_can_run", "s_i_can_spin", "s_i_don_t_share_my_toothbrush", "s_i_found_the_red_crystal", "s_i_m_ready", "s_i_put_on_my_boots", "s_i_put_on_my_coat", "s_i_put_on_my_hat", "s_i_put_on_my_mittens", "s_i_see_a_chicken", "s_i_see_a_cow", "s_i_see_a_pig", "s_i_see_a_sheep", "s_i_share_my_apple", "s_i_share_my_cake", "s_i_share_my_carrot", "s_i_share_my_cookie", "s_i_want_a_blue_block", "s_i_want_a_red_block", "s_i_want_a_yellow_block", "s_i_will_take_my_boat", "s_i_will_take_my_horse", "s_i_will_take_my_minecart", "s_it_s_in_the_bush", "s_it_s_in_the_cart", "s_it_s_in_the_hay", "s_it_s_in_the_hole", "s_it_s_in_the_pot", "s_let_s_be_friends", "s_run_left", "s_the_coal_is_missing", "s_the_door_is_missing", "s_the_emerald_is_missing", "s_the_pickaxe_is_missing", "s_the_roof_is_missing", "s_the_window_is_missing", "s_this_is_a_pickaxe", "s_this_is_for_you", "s_we_did_it"]);
+const HAVEW=new Set(["a", "again", "all", "am", "an", "and", "angry", "animal", "animals", "apple", "apples", "are", "around", "at", "away", "baa", "back", "bang", "barrel", "be", "bed", "best", "big", "birthday", "black", "block", "blocks", "blow", "blue", "boat", "bobo", "bobo_s", "body", "boom", "boots", "box", "brave", "brrr", "bucket", "build", "bunny", "bush", "but", "cake", "came", "can", "can_t", "candles", "carrot", "cart", "catch", "cave", "chest", "chicken", "climb", "close", "cluck", "coal", "coat", "cold", "coming", "cookie", "count", "cow", "crack", "crash", "crystal", "crystals", "dance", "diamond", "diamonds", "did", "do", "does", "don_t", "door", "down", "dragon", "dressed", "ears", "emerald", "emeralds", "empty", "ever", "everyone", "ewww", "eyes", "falls", "far", "farm", "fast", "feet", "fight", "find", "fire", "fishing", "five", "fixed", "flowers", "fly", "follow", "foot", "for", "found", "four", "friend", "friends", "fun", "game", "get", "give", "glowing", "go", "gold", "gone", "got", "grass", "great", "green", "ground", "ha", "hand", "hands", "happy", "hat", "have", "hay", "he", "head", "hee", "help", "here", "hi", "hid", "hiding", "high", "him", "his", "hit", "hmm", "hole", "home", "hooray", "hoppy", "horse", "hot", "house", "how", "i", "i_m", "if", "in", "iron", "is", "it", "it_s", "job", "jump", "just", "kidding", "land", "lava", "left", "let_s", "likes", "listen", "long", "look", "lost", "lots", "love", "magic", "make", "makes", "many", "me", "meet", "mine", "minecart", "missing", "mittens", "moo", "my", "need", "needs", "new", "next", "nice", "night", "no", "nope", "not", "now", "of", "oh", "oink", "okay", "on", "one", "oops", "open", "orange", "ouch", "our", "out", "party", "phew", "pickaxe", "picking", "picnic", "pig", "pip", "play", "pot", "power", "pumpkin", "put", "rails", "ready", "red", "right", "roar", "rocks", "rod", "roof", "run", "say", "says", "scared", "see", "shaking", "share", "sharing", "sheep", "shh", "shield", "shovel", "six", "sky", "small", "snow", "snowing", "so", "something", "sorry", "spin", "stone", "strong", "sunglasses", "sword", "take", "tall", "tap", "thank", "that", "that_s", "the", "them", "there", "things", "this", "three", "thunder", "time", "times", "titan", "to", "today", "toothbrush", "top", "tower", "training", "try", "turn", "two", "up", "use", "volcano", "wait", "want", "warm", "was", "watch", "water", "we", "welcome", "what", "wheee", "where", "white", "who", "whoosh", "will", "win", "wind", "window", "wish", "with", "wow", "yay", "yellow", "yes", "you", "your", "yum"]);    // word clips that exist
 // hotspot boxes in % of the picture: [left, top, right, bottom]
 const SEARCH=[
  {img:'s05',ans:'hay',  y:'y_hay', spots:{barrel:[9,36,33,76],hay:[41,33,61,74],chest:[69,39,93,74]}},
@@ -938,10 +1050,126 @@ async function ep10(){
   markDone(10); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
 }
 
+
+/* ================= ADVENTURE LINE ================= */
+function setTab(v){ const a=v==='a'; $('#menu').classList.toggle('hide',a); $('#amenu').classList.toggle('hide',!a); $('#start').classList.toggle('adv',a);
+  document.querySelectorAll('#tabs span').forEach(s=>s.classList.toggle('on',s.dataset.t===v)); try{localStorage.setItem('bv-tab',v)}catch(e){} }
+document.querySelectorAll('#tabs span').forEach(s=>s.onclick=()=>setTab(s.dataset.t));
+{ let v='v'; try{v=localStorage.getItem('bv-tab')||'v'}catch(e){} setTab(v); }
+const CRYS={red:'img/cr_red.png',blue:'img/cr_blue.png',yellow:'img/cr_yellow.png'};
+function boomAt(xPct,yPct,ch='💥'){ const b=document.createElement('div'); b.className='boom'; b.textContent=ch; b.style.left=xPct+'%'; b.style.top=yPct+'%'; stage.append(b); setTimeout(()=>b.remove(),700); }
+function stageShake(){ stage.animate([{transform:'translate(0,0)'},{transform:'translate(-10px,6px)'},{transform:'translate(9px,-5px)'},{transform:'translate(-6px,3px)'},{transform:'translate(0,0)'}],{duration:450}); }
+// tap-fast power meter
+function charge(n=10){ return new Promise(res=>{ const c=document.createElement('div'); c.className='charge';
+  c.innerHTML='<div class="bar"><div class="fill"></div></div><div class="big">⚡ TAP TAP!</div>'; stage.append(c); let k=0;
+  c.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); k++; c.querySelector('.fill').style.width=Math.min(100,k/n*100)+'%'; thunk(false);
+    if(k===n){ c.querySelector('.big').onpointerdown=null; ding(); confetti(30); setTimeout(()=>{c.remove(); res()},350); } }; }); }
+// the hero seen from behind, with three dodge buttons
+function heroSetup(){ let h=stage.querySelector('.hero'); if(!h){ h=document.createElement('div'); h.className='hero'; h.innerHTML='<img src="img/pip_back.png">'; stage.append(h); } h.style.left='50%'; return h; }
+function dodgeButtons(){ return new Promise(res=>{ stage.querySelectorAll('.dodgebar').forEach(e=>e.remove()); const d=document.createElement('div'); d.className='dodgebar';
+  d.innerHTML='<div class="big" data-d="left">⬅ LEFT</div><div class="big" data-d="jump">⬆ JUMP</div><div class="big" data-d="right">RIGHT ➡</div>'; stage.append(d);
+  d.querySelectorAll('.big').forEach(b=>b.onclick=()=>{ d.remove(); res(b.dataset.d); }); }); }
+async function dodge(cmd,alive){
+  const h=heroSetup();
+  while(true){ if(!alive()) return;
+    h.style.left='50%'; let pend=dodgeButtons();
+    let dz=null; if(cmd!=='jump'){ dz=document.createElement('div'); dz.className='danger'; dz.style.left='50%'; stage.append(dz); }
+    await say('a2_'+cmd,{free:true}); const r=await pend; if(!alive()) return; if(dz) dz.remove();
+    const rock=document.createElement('img'); rock.src='img/lava_rock.png'; rock.className='rock'; stage.append(rock);
+    const ok=r===cmd;
+    if(r==='left') h.style.left='22%'; else if(r==='right') h.style.left='78%';
+    if(cmd==='jump'){ // a lava rock rolls along the ground; jump over it
+      rock.style.bottom='14%'; rock.style.left='100%';
+      if(r==='jump') h.animate([{transform:'translateX(-50%)'},{transform:`translate(-50%,-${stage.clientHeight*.32}px)`,offset:.5},{transform:'translateX(-50%)'}],{duration:900,easing:'ease-out'});
+      await rock.animate([{left:'100%',transform:'rotate(0)'},{left:'-12%',transform:'rotate(-720deg)'}],{duration:1000,easing:'linear'}).finished;
+    } else { // a rock falls where the hero stood
+      const lane=ok?50:(r==='left'?22:r==='right'?78:50); // a wrong move gets hit where the hero ends up
+      rock.style.left=(lane-4.5)+'%'; rock.style.bottom='14%';
+      await rock.animate([{transform:`translateY(-${stage.clientHeight}px) rotate(0)`},{transform:'translateY(0) rotate(200deg)'}],{duration:620,easing:'ease-in'}).finished;
+      boomAt(lane,78); thunk(true); stageShake();
+    }
+    rock.remove(); if(!alive()) return;
+    if(ok){ h.style.left='50%'; return true; }
+    h.querySelector('img').animate([{filter:'none'},{filter:'brightness(2) sepia(1) hue-rotate(-30deg)'},{filter:'none'}],{duration:500});
+    await say('a2_ouch',{free:true}); await say('a2_again',{free:true});
+  }
+}
+
+/* ---- Lava Titan 1: find three crystals, forge the Fire Sword ---- */
+const CAVE={red:[7,32,37,88],blue:[39,32,60,84],yellow:[62,30,85,88]};
+async function epA1(){
+  const my=++runId; const alive=()=>my===runId; recStart('a1');
+  setSlots([CRYS.red,CRYS.blue,CRYS.yellow]);
+  await show('ad1_01'); stageShake(); await say('a1_n1'); await say('a1_h1'); await say('a1_p1'); if(!alive())return;
+  await show('ad1_02'); stageShake(); thunk(true); await say('a1_t1'); await say('a1_t2'); await say('a1_b1'); if(!alive())return;
+  await yourTurn('He is so big!'); await say('a1_p2'); await yourTurn('I am brave!'); await say('a1_b2'); if(!alive())return;
+  await show('ad1_03'); await say('a1_n3');
+  for(const c of ['red','blue','yellow']){
+    if(!alive())return; let pend=waitTap(CAVE,c); await say('a1_q_'+c);
+    while(true){ const el=await pend; if(!alive())return;
+      if(el.dataset.name===c){ spotsEl.innerHTML=''; const s=addSpot(c,CAVE[c]); s.classList.add('glow');
+        const hit3=new Promise(res=>{ let k=0; s.onpointerdown=async()=>{ if(k>=3) return; k++; thunk(k===3); stageShake(); s.classList.add('tapped'); setTimeout(()=>s.classList.remove('tapped'),300); await say('k'+k,{free:true}); if(k===3) res(); }; });
+        say('a1_hit3',{free:true}); await hit3;
+        s.classList.remove('glow'); await flyGem(s,CRYS[c]); await say('a1_y_'+c); if(c==='red') await yourTurn('I found the red crystal!'); break; }
+      nope(el); pend=waitTap(CAVE,c); await say('a1_no'); await say('a1_q_'+c); }
+  }
+  if(!alive())return; spotsEl.innerHTML='';
+  await show('ad1_04'); thunk(true); await say('a1_n4'); await say('a1_n5'); await charge(10); if(!alive())return;
+  confetti(120); await say('a1_p3'); await say('a1_n6');
+  markDone('a1'); await button('⚔️ NEXT: RUN! JUMP!'); if(alive()) goHome();
+}
+
+/* ---- Lava Titan 2: dodge the hot rocks, collect five black blocks ---- */
+async function epA2(){
+  const my=++runId; const alive=()=>my===runId; recStart('a2');
+  setSlots(Array(5).fill('img/obsidian.png'));
+  await show('ad2_bg'); await say('a2_n1'); await say('a2_p1'); stageShake(); thunk(true); await say('a2_t1'); await say('a2_n2'); if(!alive())return;
+  const seq=['left','right','jump','left','jump'];
+  for(const [i,cmd] of seq.entries()){
+    if(!alive())return; await dodge(cmd,alive); if(!alive())return;
+    await say('a2_ok',{free:true});
+    if(i===0) await yourTurn('Run left!'); if(i===2) await yourTurn('I can jump!');
+    const ob=document.createElement('img'); ob.src='img/obsidian.png'; ob.className='pop'; ob.style.width='8%'; ob.style.left='62%'; ob.style.top='78%'; stage.append(ob);
+    if(i===0) await say('a2_blk'); await flyGem(ob,'img/obsidian.png'); ob.remove(); await say('k'+(i+1),{free:true});
+  }
+  if(!alive())return; stage.querySelectorAll('.hero').forEach(e=>e.remove());
+  await say('a2_b1'); await show('ad2_end'); confetti(100); await say('a2_p2'); await yourTurn("I'm ready!"); await say('a2_n3');
+  markDone('a2'); await button('🔥 NEXT: HIT IT!'); if(alive()) goHome();
+}
+
+/* ---- Lava Titan 3: the boss fight (head / hand / foot) ---- */
+const TITAN={head:[40,12,60,38],hand1:[7,36,28,63],hand2:[71,36,92,63],foot1:[29,76,47,97],foot2:[52,76,70,97]};
+async function epA3(){
+  const my=++runId; const alive=()=>my===runId; recStart('a3');
+  setSlots([CRYS.red,CRYS.blue,CRYS.yellow]);
+  await show('ad3_bg'); stageShake(); thunk(true);
+  const hp=document.createElement('div'); hp.className='hp'; hp.innerHTML='🔥 TITAN <i></i><i></i><i></i>'; stage.append(hp);
+  await say('a3_t1'); await say('a3_p1'); await say('a3_n1'); if(!alive())return;
+  const order=['hand','foot','head'];
+  for(const [i,part] of order.entries()){
+    if(!alive())return;
+    if(i>0){ await say('a3_t_att'); stageShake(); await dodge(i===1?'jump':'right',alive); if(!alive())return; stage.querySelectorAll('.hero').forEach(e=>e.remove()); await say('a2_ok',{free:true}); }
+    await say('a3_n2'); await charge(8); if(!alive())return;
+    let pend=waitTap(TITAN,null,7000); spotsEl.querySelectorAll('.spot').forEach(s=>s.classList.add('glow')); await say('a3_q_'+part);
+    while(true){ const el=await pend; if(!alive())return;
+      if(el.dataset.name.startsWith(part)){ spotsEl.innerHTML=''; const [l,t,r,b]=TITAN[el.dataset.name];
+        const sl=document.createElement('div'); sl.className='slash'; sl.textContent='⚔️'; sl.style.left=(l+r)/2+'%'; sl.style.top=(t+b)/2+'%'; stage.append(sl); setTimeout(()=>sl.remove(),600);
+        boomAt((l+r)/2,(t+b)/2,'🔥'); thunk(true); stageShake(); scene.classList.add('flashred'); setTimeout(()=>scene.classList.remove('flashred'),500);
+        hp.querySelectorAll('i')[2-i].classList.add('off'); slots[gems].classList.add('on'); gems++;
+        await say('a3_t_'+part); if(i===0) await yourTurn('Hit his hand!'); break; }
+      nope(el); pend=waitTap(TITAN,null,4000); spotsEl.querySelectorAll('.spot').forEach(s=>s.classList.add('glow')); await say('a3_no'); await say('a3_q_'+part); }
+  }
+  if(!alive())return; hp.remove(); stageShake(); thunk(true); boomAt(50,45,'💥'); await say('a3_n3');
+  await show('ad3_end'); confetti(160); await say('a3_n4'); await say('a3_l1'); await say('a3_p2'); await yourTurn("Let's be friends!");
+  await say('a3_n5'); await yourTurn('We did it!'); if(!alive())return;
+  await show('adv_dragon'); thunk(true); stageShake(); await say('a3_n6'); await say('a3_n7');
+  markDone('a3'); await button('🏠 HOME'); if(alive()) goHome();
+}
+
 /* ---------------- review book ---------------- */
 let BOOK=null, bkEp=0, bkPage=0, bkRun=0;
 fetch('book.json').then(r=>r.json()).then(j=>BOOK=j).catch(()=>{ document.querySelectorAll('.ep .bk').forEach(e=>e.remove()); });
-const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday'};
+const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday',a1:'The Lava Titan',a2:'Run! Jump!',a3:'Hit It!'};
 function openBook(n){ if(!BOOK||!BOOK[n]) return; bkEp=n; bkPage=0; $('#book').style.display='flex'; $('#bkTitle').textContent=TITLES[n]; renderPage(); }
 function renderPage(){ bkRun++; stopAudio(); const pages=BOOK[bkEp], pg=pages[bkPage];
   $('#bkImg').src=`img/${pg.img}.webp`; $('#bkPg').textContent=`${bkPage+1} / ${pages.length}`;
@@ -971,15 +1199,15 @@ function tick(){ cx.clearRect(0,0,cv.width,cv.height); parts.forEach(p=>{p.x+=p.
   parts=parts.filter(p=>p.life>0&&p.y<cv.height+40); if(parts.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height); }
 
 /* ---------------- start ---------------- */
-document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); ({1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10})[c.dataset.ep](); });
+document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); ({1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10,a1:epA1,a2:epA2,a3:epA3})[c.dataset.ep](); });
 function goHome(){ runId++; stopAudio(); $('#turn').style.display='none'; $('#choice').classList.add('hide'); $('#count').style.display='none';
-  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
+  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop,.hero,.rock,.danger,.boom,.dodgebar,.charge,.hp,.slash').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
 $('#home').onclick=goHome;
 function markDone(n){ try{localStorage.setItem('bv-done-'+n,'1')}catch(e){} }
-function showDone(){ [1,2,3,4,5,6,7,8,9,10].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} $('#done'+n).textContent=d?'⭐':''; }); }
+function showDone(){ [1,2,3,4,5,6,7,8,9,10,'a1','a2','a3'].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} $('#done'+n).textContent=d?'⭐':''; }); }
 showDone();
 // preload images
-['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','e2_01','e2_02','e2_03','e2_04','e2_05','e2_06','e3_01','e3_02','e3_03','e3_04','e3_05','e3_06','e4_01','house','h_nodoor','h_nowin','h_noroof','e4_09','e5_01','e5_02','e6_0','e6_1','e6_2','e6_3','e6_4','e6_end','e7_bg','e7_end','e8_bg','e8_end','e9_bg','e10_bg','e10_end'].forEach(i=>{const im=new Image(); im.src=`img/${i}.webp`});
+['s01','s02','s03','s04','s05','s06','s07','s08','s09','s10','s11','e2_01','e2_02','e2_03','e2_04','e2_05','e2_06','e3_01','e3_02','e3_03','e3_04','e3_05','e3_06','e4_01','house','h_nodoor','h_nowin','h_noroof','e4_09','e5_01','e5_02','e6_0','e6_1','e6_2','e6_3','e6_4','e6_end','e7_bg','e7_end','e8_bg','e8_end','e9_bg','e10_bg','e10_end','ad1_01','ad1_02','ad1_03','ad1_04','ad2_bg','ad2_end','ad3_bg','ad3_end','adv_dragon'].forEach(i=>{const im=new Image(); im.src=`img/${i}.webp`});
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
