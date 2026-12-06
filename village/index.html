@@ -788,7 +788,7 @@ function waitTap(spots,hintName,hintAfter=9000){ return new Promise(res=>{
   spotsEl.innerHTML='';
   const els=Object.entries(spots).map(([n,box])=>addSpot(n,box));
   let ht=setTimeout(()=>els.forEach(e=>{ if(!hintName||e.dataset.name===hintName) e.classList.add('hint') }),hintAfter);
-  els.forEach(e=>e.onpointerdown=()=>{ clearTimeout(ht); els.forEach(x=>{x.onpointerdown=null;x.classList.remove('hint')});
+  els.forEach(e=>e.onpointerdown=()=>{ clearTimeout(ht); els.forEach(x=>{x.onpointerdown=null;x.classList.remove('hint');x.style.pointerEvents='none'});  // used spots never block later taps
     e.classList.add('tapped'); res(e); });
 }); }
 function center(el){ const r=el.getBoundingClientRect(); return [r.left+r.width/2, r.top+r.height/2]; }
@@ -1277,7 +1277,7 @@ async function epL2(){
   await show('t2_01');
   const fishes={}; for(const f of FISH){ const im=document.createElement('img'); im.src=`img/fish_${f}.png`; im.className='fishy'; im.dataset.name=f; im.style.left=T2FISH[f][0]+'%'; im.style.top=T2FISH[f][1]+'%'; stage.append(im); fishes[f]=im; }
   await say('l2_n1'); await say('l2_h1'); await say('l2_p1'); if(!alive())return;
-  const w=waitTap({water:T2WATER},'water',3000); spotsEl.querySelectorAll('.spot').forEach(s=>s.style.zIndex=10); await say('l2_n2'); await w; if(!alive())return;
+  const w=waitTap({water:T2WATER},'water',3000); spotsEl.querySelectorAll('.spot').forEach(s=>s.style.zIndex=10); await say('l2_n2'); await w; if(!alive())return; spotsEl.innerHTML='';
   const st=document.createElement('div'); st.className='steam'; st.textContent='♨️'; st.style.left=(T2WATER[0]+T2WATER[2])/2+'%'; st.style.top=(T2WATER[1]+T2WATER[3])/2+'%'; stage.append(st); setTimeout(()=>st.remove(),1300);
   await say('l2_h2'); await yourTurn('The water is hot!'); await say('l2_b1');
   const pickFish=()=>new Promise(res=>{ Object.values(fishes).forEach(im=>im.onpointerdown=()=>{ Object.values(fishes).forEach(x=>x.onpointerdown=null); res(im); }); });
