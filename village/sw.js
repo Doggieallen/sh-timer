@@ -1,4 +1,4 @@
-const C='bv-v15';
+const C='bv-v16';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 // Audio is never touched here: Safari on iPad plays media reliably only when it loads it itself.
