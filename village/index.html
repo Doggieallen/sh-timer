@@ -897,21 +897,14 @@ function setSlots(icons){ $('#gems').innerHTML=''; slots=icons.map(ic=>{const d=
 setSlots(Array(5).fill('img/emerald.png'));
 
 let cur=null;
-function stopAudio(){ if(cur){ if(cur._kill) cur._kill(); cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
-// Audio with a safety net: play from the offline pack if it was downloaded; if a clip cannot start on a bad network,
-// the iPad's own voice reads the line instead; if it stalls halfway, the story moves on anyway. Nothing waits forever.
+function stopAudio(){ if(cur){ cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
+// Plays from the offline pack when it was downloaded, otherwise from the network.
 const OFF='bv-offline'; let playTok=0;
 async function offlineURL(src){ try{ if(!window.caches) return null; const r=await caches.match(new URL(src,location.href).href,{cacheName:OFF}); return r?URL.createObjectURL(await r.blob()):null; }catch(e){ return null; } }
-function playSrc(src,fallbackText){ return new Promise(async res=>{ stopAudio(); if(!soundOn) return setTimeout(res,900);
+function playSrc(src){ return new Promise(async res=>{ stopAudio(); if(!soundOn) return setTimeout(res,900);
   const tok=++playTok; const blob=await offlineURL(src); if(tok!==playTok){ if(blob) URL.revokeObjectURL(blob); return; }
-  let done=false, t1=null, t2=null; const clear=()=>{ clearTimeout(t1); clearTimeout(t2); };
-  const fin=()=>{ if(done)return; done=true; clear(); if(blob) URL.revokeObjectURL(blob); res(); };
-  const a=new Audio(blob||src); cur=a; a._kill=()=>{ done=true; clear(); };
-  const fallback=()=>{ if(done)return; done=true; clear(); try{a.pause()}catch(e){} if(cur===a) cur=null;
-    if(fallbackText) speakTTS(fallbackText).then(res); else res(); };
-  t1=setTimeout(fallback,6000);
-  a.onplaying=()=>{ clearTimeout(t1); clearTimeout(t2); const d=isFinite(a.duration)&&a.duration>0?a.duration:8; t2=setTimeout(fin,(d+3)*1000); };
-  a.onended=fin; a.onerror=fallback; a.play().catch(fallback); }); }
+  const fin=()=>{ if(blob) URL.revokeObjectURL(blob); res(); };
+  const a=new Audio(blob||src); cur=a; a.onended=fin; a.onerror=fin; a.play().catch(fin); }); }
 function speakTTS(text,rate=.85){ return new Promise(res=>{ stopAudio(); if(!soundOn||!window.speechSynthesis) return setTimeout(res,900);
   const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate; u.pitch=1.1;
   const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang)&&/Samantha|Google US|Female/i.test(v.name)); if(v) u.voice=v;
@@ -964,7 +957,7 @@ updStep();
 $('#snd').onclick=()=>{soundOn=!soundOn; $('#snd').textContent=soundOn?'🔊':'🔇'; if(!soundOn) stopAudio()};
 
 async function show(img){ curImg=img; if(REC[curEp]) REC[curEp].push({img,lines:[]}); scene.classList.add('fade'); await sleep(250); scene.src=`img/${img}.webp`;
-  await new Promise(r=>{ if(scene.complete) r(); else { scene.onload=r; scene.onerror=r; setTimeout(r,8000); } }); scene.classList.remove('fade'); spotsEl.innerHTML=''; await sleep(200); }
+  await new Promise(r=>{ if(scene.complete) r(); else { scene.onload=r; scene.onerror=r; } }); scene.classList.remove('fade'); spotsEl.innerHTML=''; await sleep(200); }
 function addSpot(name,[l,t,r,b]){ const d=document.createElement('div'); d.className='spot'; d.dataset.name=name;
   Object.assign(d.style,{left:l+'%',top:t+'%',width:(r-l)+'%',height:(b-t)+'%'}); spotsEl.append(d); return d; }
 // wait for a tap on one of the spots; hintName pulses after a while
