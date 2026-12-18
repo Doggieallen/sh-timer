@@ -253,6 +253,10 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 .rbrow{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;gap:8px;z-index:12;background:rgba(255,255,255,.55);padding:8px 14px;border-radius:16px;min-height:60px}
 .rbrow img{width:52px}
 .dayn{position:absolute;inset:0;z-index:12;pointer-events:none;background:#0a1240;opacity:0}
+#offline{position:fixed;right:14px;top:12px;z-index:5;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.25);border-radius:14px;padding:8px 14px;color:#fff;font:600 15px Fredoka,sans-serif;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:stretch;min-width:150px}
+#offline.ok{background:rgba(40,120,60,.7)}#offline.busy{cursor:default}
+#offline .obar{height:8px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden;display:none}#offline.busy .obar{display:block}
+#offline .obar i{display:block;height:100%;width:0;background:#7dff7d;transition:width .3s}
 </style>
 </head>
 <body>
@@ -282,6 +286,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
   <h1>BLOCK VILLAGE</h1>
   <div id="mode"><span data-m="0">▶ 自动播放</span><span data-m="1">👆 逐句跟读</span></div>
   <div id="tabs"><span data-t="v">🏡 VILLAGE</span><span data-t="a">⚔️ ADVENTURE</span></div>
+  <div id="offline"><span class="ot">⬇️ 下载到本机</span><div class="obar"><i></i></div></div>
   <div id="menu">
     <div class="ep" data-ep="1"><img src="img/th/s01.webp" alt=""><div><span><b>1</b> Bobo's Emeralds</span><span><span class="bk" data-bk="1">📖</span><span class="done" id="done1"></span></span></div></div>
     <div class="ep" data-ep="2"><img src="img/th/e2_01.webp" alt=""><div><span><b>2</b> Pip's Pickaxe</span><span><span class="bk" data-bk="2">📖</span><span class="done" id="done2"></span></span></div></div>
@@ -892,15 +897,27 @@ function setSlots(icons){ $('#gems').innerHTML=''; slots=icons.map(ic=>{const d=
 setSlots(Array(5).fill('img/emerald.png'));
 
 let cur=null;
-function stopAudio(){ if(cur){cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
-function playSrc(src){ return new Promise(res=>{ stopAudio(); if(!soundOn) return setTimeout(res,900);
-  const a=new Audio(src); cur=a; a.onended=()=>res(); a.onerror=()=>res(); a.play().catch(()=>res()); }); }
+function stopAudio(){ if(cur){ if(cur._kill) cur._kill(); cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
+// Audio with a safety net: play from the offline pack if it was downloaded; if a clip cannot start on a bad network,
+// the iPad's own voice reads the line instead; if it stalls halfway, the story moves on anyway. Nothing waits forever.
+const OFF='bv-offline'; let playTok=0;
+async function offlineURL(src){ try{ if(!window.caches) return null; const r=await caches.match(new URL(src,location.href).href,{cacheName:OFF}); return r?URL.createObjectURL(await r.blob()):null; }catch(e){ return null; } }
+function playSrc(src,fallbackText){ return new Promise(async res=>{ stopAudio(); if(!soundOn) return setTimeout(res,900);
+  const tok=++playTok; const blob=await offlineURL(src); if(tok!==playTok){ if(blob) URL.revokeObjectURL(blob); return; }
+  let done=false, t1=null, t2=null; const clear=()=>{ clearTimeout(t1); clearTimeout(t2); };
+  const fin=()=>{ if(done)return; done=true; clear(); if(blob) URL.revokeObjectURL(blob); res(); };
+  const a=new Audio(blob||src); cur=a; a._kill=()=>{ done=true; clear(); };
+  const fallback=()=>{ if(done)return; done=true; clear(); try{a.pause()}catch(e){} if(cur===a) cur=null;
+    if(fallbackText) speakTTS(fallbackText).then(res); else res(); };
+  t1=setTimeout(fallback,6000);
+  a.onplaying=()=>{ clearTimeout(t1); clearTimeout(t2); const d=isFinite(a.duration)&&a.duration>0?a.duration:8; t2=setTimeout(fin,(d+3)*1000); };
+  a.onended=fin; a.onerror=fallback; a.play().catch(fallback); }); }
 function speakTTS(text,rate=.85){ return new Promise(res=>{ stopAudio(); if(!soundOn||!window.speechSynthesis) return setTimeout(res,900);
   const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate; u.pitch=1.1;
   const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang)&&/Samantha|Google US|Female/i.test(v.name)); if(v) u.voice=v;
   u.onend=res; u.onerror=res; speechSynthesis.speak(u); setTimeout(res,6000); }); }
 function wordKey(w){return w.toLowerCase().replace(/[^a-z']/g,'').replace("'",'_')}
-function sayWord(w){ const k=wordKey(w); return HAVEW.has(k)?playSrc(`audio/w/${k}.mp3`):speakTTS(w.replace(/[^A-Za-z']/g,''),.75); }
+function sayWord(w){ const k=wordKey(w), clean=w.replace(/[^A-Za-z']/g,''); return HAVEW.has(k)?playSrc(`audio/w/${k}.mp3`,clean):speakTTS(clean,.75); }
 function renderLine(text, el=lineEl){
   el.innerHTML='';
   text.split(' ').forEach(t=>{const s=document.createElement('span');s.className='w';s.textContent=t;
@@ -913,7 +930,7 @@ function recStart(n){ curEp=n; REC[n]=[]; hist=[]; }
 let hist=[], hpos=0, curImg='';
 function recLine(id){ const pg=(REC[curEp]||[]).at(-1); if(!pg||id==='turn'||/^k\d$/.test(id)) return; if(!pg.lines.includes(id)) pg.lines.push(id); }
 let stepMode=false; try{ stepMode=localStorage.getItem('bv-step')==='1' }catch(e){}
-function playLine(id){ const t=L[id][1]; return HAVE.has(id)?playSrc(`audio/${id}.mp3`):speakTTS(t); }
+function playLine(id){ const t=L[id][1]; return HAVE.has(id)?playSrc(`audio/${id}.mp3`,t):speakTTS(t); }
 let stepRes=null;
 async function say(id,opt={}){
   const [sp,text]=L[id]; lastLine=id; recLine(id); hist.push({id,img:curImg});
@@ -947,7 +964,7 @@ updStep();
 $('#snd').onclick=()=>{soundOn=!soundOn; $('#snd').textContent=soundOn?'🔊':'🔇'; if(!soundOn) stopAudio()};
 
 async function show(img){ curImg=img; if(REC[curEp]) REC[curEp].push({img,lines:[]}); scene.classList.add('fade'); await sleep(250); scene.src=`img/${img}.webp`;
-  await new Promise(r=>{ if(scene.complete) r(); else { scene.onload=r; scene.onerror=r; } }); scene.classList.remove('fade'); spotsEl.innerHTML=''; await sleep(200); }
+  await new Promise(r=>{ if(scene.complete) r(); else { scene.onload=r; scene.onerror=r; setTimeout(r,8000); } }); scene.classList.remove('fade'); spotsEl.innerHTML=''; await sleep(200); }
 function addSpot(name,[l,t,r,b]){ const d=document.createElement('div'); d.className='spot'; d.dataset.name=name;
   Object.assign(d.style,{left:l+'%',top:t+'%',width:(r-l)+'%',height:(b-t)+'%'}); spotsEl.append(d); return d; }
 // wait for a tap on one of the spots; hintName pulses after a while
@@ -979,7 +996,7 @@ async function yourTurn(text){
   const clicked=new Promise(res=>$('#turnOk').onclick=res);
   let open=true; const key='s_'+text.toLowerCase().replace(/[^a-z]+/g,'_').replace(/^_|_$/g,'');
   const model=async()=>{ const ws=[...$('#turnLine').children]; ws.forEach(w=>w.classList.add('lit'));
-    if(SAYS.has(key)) await playSrc(`audio/s/${key}.mp3`); else { console.warn('nosay',key); await speakTTS(text); } ws.forEach(w=>w.classList.remove('lit')); };
+    if(SAYS.has(key)) await playSrc(`audio/s/${key}.mp3`,text); else { console.warn('nosay',key); await speakTTS(text); } ws.forEach(w=>w.classList.remove('lit')); };
   $('#turnPlay').onclick=()=>model();
   (async()=>{ await say('turn',{free:true}); if(open) await model(); })();
   await clicked; open=false; $('#turnOk').onclick=null; stopAudio(); [...lineEl.children].forEach(w=>w.classList.remove('lit')); t.style.display='none'; ding(); confetti(40);
@@ -2073,6 +2090,33 @@ const _pre=new Set();
 function preloadFor(fn){ const s=fn.toString();
   for(const m of s.matchAll(/show\('([\w]+)'\)/g)) if(!_pre.has(m[1])){ _pre.add(m[1]); const im=new Image(); im.src=`img/${m[1]}.webp`; }
   for(const m of s.matchAll(/img\/([\w]+)\.png/g)) if(!_pre.has(m[1])){ _pre.add(m[1]); const im=new Image(); im.src=`img/${m[1]}.png`; } }
+
+/* ---------------- offline pack: download every picture and voice into the iPad once ---------------- */
+const offEl=$('#offline'), offTxt=offEl.querySelector('.ot'), offBar=offEl.querySelector('.obar i');
+function offStore(){ try{ return JSON.parse(localStorage.getItem('bv-off')||'{}'); }catch(e){ return {}; } }
+let offPlan=null;
+async function offCheck(){ if(!window.caches){ offEl.style.display='none'; return; }
+  try{ const m=await (await fetch('offline.json',{cache:'no-store'})).json(); const st=offStore();
+    const need=m.files.filter(f=>st[f[0]]!==f[2]); const mb=need.reduce((s,f)=>s+f[1],0)/1048576;
+    offPlan={m,need};
+    if(!need.length){ offEl.className='ok'; offTxt.textContent='✅ 已可离线'; }
+    else if(Object.keys(st).length){ offEl.className=''; offTxt.textContent=`⬇️ 更新离线包 (${need.length} 个 · ${mb.toFixed(1)}MB)`; }
+    else { offEl.className=''; offTxt.textContent=`⬇️ 下载到本机 (${mb.toFixed(0)}MB)`; }
+  }catch(e){ if(Object.keys(offStore()).length){ offEl.className='ok'; offTxt.textContent='✅ 离线模式'; } else offTxt.textContent='⬇️ 下载到本机'; } }
+offEl.onclick=async()=>{ if(offEl.classList.contains('busy')||!offPlan||!offPlan.need.length) return;
+  try{ navigator.storage&&navigator.storage.persist&&navigator.storage.persist(); }catch(e){}
+  offEl.className='busy'; const c=await caches.open(OFF); const st=offStore(); const list=[...offPlan.need];
+  const total=list.reduce((s,f)=>s+f[1],0)||1; let got=0, fails=0, n=0;
+  const save=()=>{ try{ localStorage.setItem('bv-off',JSON.stringify(st)); }catch(e){} };
+  const one=async([path,size,hash])=>{ for(let tr=0;tr<3;tr++){ try{ const r=await fetch(path,{cache:'no-cache'}); if(!r.ok) throw 0;
+        await c.put(new URL(path,location.href).href,r.clone()); if(path==='index.html') await c.put(new URL('./',location.href).href,r);
+        st[path]=hash; got+=size; if(++n%25===0) save(); return; }catch(e){ await sleep(800); } } fails++; };
+  const worker=async()=>{ while(list.length){ const f=list.shift(); await one(f); offBar.style.width=Math.round(got/total*100)+'%'; offTxt.textContent=`下载中 ${Math.round(got/total*100)}%`; } };
+  await Promise.all(Array.from({length:6},worker)); save();
+  if(fails){ offEl.className=''; offTxt.textContent=`⚠️ ${fails} 个没下好，点我继续`; await offCheck(); if(offPlan.need.length) offTxt.textContent=`⚠️ 还差 ${offPlan.need.length} 个，点我继续`; }
+  else { offEl.className='ok'; offTxt.textContent='✅ 已可离线'; ding(); offPlan.need=[]; } };
+offCheck();
+
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
