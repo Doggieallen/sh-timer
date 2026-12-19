@@ -265,6 +265,14 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 .slbar .big[data-d="go"]{background:#3fae4f;border-bottom-color:#1f7a2c}.slbar .big[data-d="stop"]{background:#d6453a;border-bottom-color:#8e2a22}
 .mcart{position:absolute;width:15%;top:44%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.3))}
 .benchp{position:absolute;transform:translate(-50%,-50%);z-index:9;pointer-events:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3))}
+
+/* ---------- school 21-30 ---------- */
+#who.I{background:#8f7fd1}.bl .who.I{background:#8f7fd1}#who.M{background:#e86f9a}.bl .who.M{background:#e86f9a}#who.E{background:#9a6a3a}.bl .who.E{background:#9a6a3a}
+.heartfly{position:absolute;font-size:56px;transform:translate(-50%,-50%);z-index:13;pointer-events:none}
+.stackb{position:absolute;width:7%;transform:translate(-50%,-50%);z-index:9;pointer-events:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
+.actbar{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:center;gap:10px;z-index:12;pointer-events:none}
+.actbar .big{pointer-events:auto;font-size:21px;padding:12px 14px}
+.sheepj{position:absolute;width:10%;top:60%;transform:translate(-50%,-50%);z-index:14;pointer-events:none}
 </style>
 </head>
 <body>
@@ -316,6 +324,16 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
     <div class="ep" data-ep="18"><img src="img/th/v18_end.webp" alt=""><div><span><b>18</b> Craft a Table</span><span><span class="bk" data-bk="18">📖</span><span class="done" id="done18"></span></span></div></div>
     <div class="ep" data-ep="19"><img src="img/th/v19_01.webp" alt=""><div><span><b>19</b> Hoppy Is Sick</span><span><span class="bk" data-bk="19">📖</span><span class="done" id="done19"></span></span></div></div>
     <div class="ep" data-ep="20"><img src="img/th/v20_end.webp" alt=""><div><span><b>20</b> A New Neighbor</span><span><span class="bk" data-bk="20">📖</span><span class="done" id="done20"></span></span></div></div>
+    <div class="ep" data-ep="21"><img src="img/th/v21_end.webp" alt=""><div><span><b>21</b> First Day</span><span><span class="bk" data-bk="21">📖</span><span class="done" id="done21"></span></span></div></div>
+    <div class="ep" data-ep="22"><img src="img/th/v22_01.webp" alt=""><div><span><b>22</b> Shoes Off!</span><span><span class="bk" data-bk="22">📖</span><span class="done" id="done22"></span></span></div></div>
+    <div class="ep" data-ep="23"><img src="img/th/v23_end.webp" alt=""><div><span><b>23</b> Can I Play?</span><span><span class="bk" data-bk="23">📖</span><span class="done" id="done23"></span></span></div></div>
+    <div class="ep" data-ep="24"><img src="img/th/v24_s2.webp" alt=""><div><span><b>24</b> Clean Up Time</span><span><span class="bk" data-bk="24">📖</span><span class="done" id="done24"></span></span></div></div>
+    <div class="ep" data-ep="25"><img src="img/th/v25_02.webp" alt=""><div><span><b>25</b> Teacher Says</span><span><span class="bk" data-bk="25">📖</span><span class="done" id="done25"></span></span></div></div>
+    <div class="ep" data-ep="26"><img src="img/th/v26_end.webp" alt=""><div><span><b>26</b> Sing Together</span><span><span class="bk" data-bk="26">📖</span><span class="done" id="done26"></span></span></div></div>
+    <div class="ep" data-ep="27"><img src="img/th/v27_01.webp" alt=""><div><span><b>27</b> Walk to the Park</span><span><span class="bk" data-bk="27">📖</span><span class="done" id="done27"></span></span></div></div>
+    <div class="ep" data-ep="28"><img src="img/th/v28_02.webp" alt=""><div><span><b>28</b> Lunch Time</span><span><span class="bk" data-bk="28">📖</span><span class="done" id="done28"></span></span></div></div>
+    <div class="ep" data-ep="29"><img src="img/th/v29_02.webp" alt=""><div><span><b>29</b> Nap Time</span><span><span class="bk" data-bk="29">📖</span><span class="done" id="done29"></span></span></div></div>
+    <div class="ep" data-ep="30"><img src="img/th/v30_end.webp" alt=""><div><span><b>30</b> See You Tomorrow</span><span><span class="bk" data-bk="30">📖</span><span class="done" id="done30"></span></span></div></div>
   </div>
   <div id="amenu" class="hide">
     <div class="boss"><div class="bh">🔥 BOSS 1 · LAVA TITAN</div><div class="row">
@@ -356,7 +374,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 
 <script>
 /* ---------------- data ---------------- */
-const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP',T:'TITAN',L:'LITTLE T',R:'REX',S:'SLIME',G:'GERMS',C:'COCO'};
+const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP',T:'TITAN',L:'LITTLE T',R:'REX',S:'SLIME',G:'GERMS',C:'COCO',I:'💭 HOPPY',M:'MISS LILY',E:'BEN'};
 const L={ // id: [speaker, text]
 n01:['N',"This is Bobo."],n01b:['N',"Tap Bobo!"],b01:['B',"Hi! I'm Bobo!"],
 b02:['B',"Oh no! My emeralds are gone!"],n02:['N',"Tap the chest."],n03:['N',"The chest is empty."],
@@ -969,11 +987,175 @@ e20_c4:["C", "I'm so happy. You are my friends!"],
 v_log:["N", "Log."],
 v_plank:["N", "Plank."],
 v_stick:["N", "Stick."],
-v_hammer:["N", "Hammer."]
+v_hammer:["N", "Hammer."],
+e21_n1:["N", "Today is a big day. Hoppy goes to school!"],
+e21_b1:["B", "Let's pack your bag, Hoppy!"],
+e21_i1:["I", "School? What is school like? I'm a little scared."],
+e21_q_lunch:["N", "Put in your lunch box!"],
+e21_q_towel:["N", "Put in your towel!"],
+e21_q_water:["N", "Put in your water bottle!"],
+e21_no:["N", "Hmm, not for school!"],
+e21_n2:["N", "Here is the school. Look at all the children!"],
+e21_i2:["I", "So many children I don't know. I want to go home."],
+e21_m1:["M", "Good morning! You must be Hoppy. I'm Miss Lily."],
+e21_h1:["H", "Good... good morning."],
+e21_b2:["B", "I will come back later, Hoppy. See you soon!"],
+e21_i3:["I", "Don't go, Bobo! I'm scared!"],
+e21_n3:["N", "Hoppy feels scared. That's okay. Let's help him be brave! Tap the heart!"],
+e21_m2:["M", "It's okay, Hoppy. I'm here with you."],
+e21_i4:["I", "Miss Lily is kind. Maybe I can try."],
+e21_h2:["H", "Bye-bye, Bobo! See you later!"],
+e21_n4:["N", "Hoppy is brave! His first day at school begins!"],
+e22_n1:["N", "At school, we take off our shoes."],
+e22_m1:["M", "Hoppy, find your shoe box. Look for your mark!"],
+e22_i1:["I", "My mark? Which one is mine?"],
+e22_m2:["M", "Your mark is a carrot!"],
+e22_no:["N", "That's not Hoppy's mark. Look again!"],
+e22_y:["H", "Here it is! A carrot! That's my mark!"],
+e22_q_shoes:["N", "Take off your shoes. Tap them!"],
+e22_q_slip:["N", "Now put on your indoor shoes!"],
+e22_no2:["N", "Hmm, not those!"],
+e22_i2:["I", "I did it all by myself!"],
+e22_m3:["M", "Good morning, everyone!"],
+e22_n2:["N", "Say good morning to your teacher!"],
+e22_c1:["C", "Good morning, Hoppy!"],
+e22_e1:["E", "Hi, Hoppy!"],
+e22_i3:["I", "They said hello to me! Maybe school is fun."],
+e23_n1:["N", "It's play time. Coco and Ben are building a tower."],
+e23_i1:["I", "That looks fun. I want to play too. But what do I say?"],
+e23_q:["N", "What can Hoppy do?"],
+e23_grab:["N", "Oh no! Taking toys is not nice. Let's ask!"],
+e23_away:["N", "Hoppy feels sad alone. Let's try to ask!"],
+e23_h1:["H", "Can I play with you?"],
+e23_c1:["C", "Sure! Here you are!"],
+e23_i2:["I", "She said yes! My heart is jumping!"],
+e23_q2:["N", "Let's build a tall tower together! Tap!"],
+e23_e1:["E", "Wow! A big castle!"],
+e23_h2:["H", "Thank you, Coco! Thank you, Ben!"],
+e23_c2:["C", "You're my friend, Hoppy!"],
+e23_i3:["I", "A friend! I have a friend at school!"],
+e24_m1:["M", "Clean up time! Clean up, clean up, everybody clean up!"],
+e24_n1:["N", "Some toys are hiding. Can you find them?"],
+e24_where:["N", "Where is it? Look carefully!"],
+e24_no1:["N", "Not there!"],
+e24_no2:["N", "Look again!"],
+e24_q_piano:["N", "Is it behind the piano?"],
+e24_q_table:["N", "Is it under the table?"],
+e24_q_curtain:["N", "Is it behind the curtain?"],
+e24_q_basket:["N", "Is it in the basket?"],
+e24_q_shelf:["N", "Is it on the bookshelf?"],
+e24_q_cushion:["N", "Is it behind the cushion?"],
+e24_q_kitchen:["N", "Is it in the toy kitchen?"],
+e24_q_tent:["N", "Is it in the tent?"],
+e24_q_slide:["N", "Is it under the slide?"],
+e24_q_box:["N", "Is it in the toy box?"],
+e24_q_chair:["N", "Is it under the chair?"],
+e24_q_plant:["N", "Is it behind the plant?"],
+e24_y_table:["H", "Yes! The crayons are under the table!"],
+e24_y_cushion:["H", "Yes! The teddy is behind the cushion!"],
+e24_y_box:["H", "Yes! The car is in the toy box!"],
+e24_m2:["M", "Wow! The room is clean! Thank you, everyone!"],
+e24_i1:["I", "Miss Lily said thank you to me!"],
+e25_m1:["M", "Let's play a game! Listen to me!"],
+e25_i1:["I", "A game! I like games!"],
+e25_c_hands:["M", "Hands up!"],
+e25_c_clap:["M", "Clap your hands!"],
+e25_c_nose:["M", "Touch your nose!"],
+e25_c_jump:["M", "Jump!"],
+e25_c_turn:["M", "Turn around!"],
+e25_ok:["M", "Good listening!"],
+e25_no:["M", "Oops! Listen again!"],
+e25_m3:["M", "Now faster!"],
+e25_m2:["M", "Great listening, everyone!"],
+e25_i2:["I", "I'm a good listener!"],
+e25_n1:["N", "Listen to your teacher. It's fun!"],
+e26_n1:["N", "It's music time!"],
+e26_m1:["M", "Let's sing a song together!"],
+e26_i1:["I", "Everyone is singing. But I'm shy. What if I sing wrong?"],
+e26_c1:["C", "Come on, Hoppy! Sing with us!"],
+e26_i2:["I", "Okay. I'll try."],
+e26_m0:["M", "Touch it when you sing it!"],
+e26_s_head:["M", "Head!"],
+e26_s_shoulders:["M", "Shoulders!"],
+e26_s_knees:["M", "Knees!"],
+e26_s_toes:["M", "And toes!"],
+e26_no:["N", "Oops! Where is it?"],
+e26_m2:["M", "Now faster!"],
+e26_song:["M", "Head, shoulders, knees and toes, knees and toes!"],
+e26_i3:["I", "I sang! Singing is fun!"],
+e26_m3:["M", "Beautiful singing, Hoppy!"],
+e27_m1:["M", "Let's go to the park! Put on your yellow hats!"],
+e27_m2:["M", "Find a partner and hold hands!"],
+e27_q:["N", "Who is Hoppy's partner? Tap!"],
+e27_no:["N", "Ben is with Miss Lily. Try again!"],
+e27_c1:["C", "Let's hold hands, Hoppy!"],
+e27_i1:["I", "Walking with my friend. I'm so happy!"],
+e27_m3:["M", "Look carefully. Little animals are hiding!"],
+e27_where:["N", "Where is it? Look carefully!"],
+e27_q_leaf:["N", "Is it under the leaf?"],
+e27_q_tulip:["N", "Is it in the tulips?"],
+e27_q_rock:["N", "Is it behind the rock?"],
+e27_q_fence:["N", "Is it behind the fence?"],
+e27_q_stump:["N", "Is it on the tree stump?"],
+e27_q_leaves:["N", "Is it under the leaves?"],
+e27_q_bench:["N", "Is it under the bench?"],
+e27_q_lily:["N", "Is it on the lily pad?"],
+e27_q_grass:["N", "Is it in the grass?"],
+e27_q_bridge:["N", "Is it under the bridge?"],
+e27_q_bush:["N", "Is it in the bush?"],
+e27_y_leaf:["H", "A ladybug! It's under the leaf!"],
+e27_y_rock:["H", "A snail! It's behind the rock!"],
+e27_y_grass:["H", "A frog! It's in the grass!"],
+e27_n1:["N", "At the park, they play and play!"],
+e27_i2:["I", "The park is fun with friends!"],
+e27_m4:["M", "Time to go back. Line up, please!"],
+e28_n1:["N", "It's lunch time!"],
+e28_m1:["M", "Put your hands together. Let's eat!"],
+e28_i1:["I", "Yum! Rice ball, egg, carrots, fish... and broccoli. Hmm. I don't like broccoli."],
+e28_q_rice:["N", "Eat the rice ball! Tap it!"],
+e28_q_egg:["N", "Eat the egg! Tap it!"],
+e28_q_carrot:["N", "Eat the carrots! Tap them!"],
+e28_q_fish:["N", "Eat the fish! Tap it!"],
+e28_no:["N", "Not that one yet!"],
+e28_yum:["H", "Yummy!"],
+e28_i2:["I", "Broccoli is green. I don't want it."],
+e28_c1:["C", "Just one bite, Hoppy! You can do it! Tap the heart!"],
+e28_h1:["H", "Okay. One bite."],
+e28_h2:["H", "Hey! It's not bad!"],
+e28_e1:["E", "Yay, Hoppy!"],
+e28_m2:["M", "Great job! Now, thank you for the food!"],
+e29_n1:["N", "After lunch, it's nap time."],
+e29_m1:["M", "Lie down and close your eyes."],
+e29_i1:["I", "I can't sleep. I miss Bobo. I miss my bed."],
+e29_n2:["N", "Hoppy feels lonely. Let's help him sleep."],
+e29_q1:["N", "Give Hoppy his blanket. Tap it!"],
+e29_q2:["N", "Let's count sheep! Tap, tap!"],
+e29_m2:["M", "Shh. It's okay, Hoppy. Bobo will come soon."],
+e29_i2:["I", "Bobo will come. I feel warm."],
+e29_n3:["N", "Hoppy is sleeping. Sweet dreams!"],
+e30_n1:["N", "Oh no! Ben fell down!"],
+e30_e1:["E", "Waah! My knee hurts!"],
+e30_i1:["I", "Ben is crying. On my first day, I cried too."],
+e30_q:["N", "Let's help Ben! What can Hoppy do?"],
+e30_no:["N", "Hmm, that's not kind. Let's help!"],
+e30_h1:["H", "Are you okay, Ben?"],
+e30_q2:["N", "Give Ben a bandage!"],
+e30_no2:["N", "Not that! Ben needs a bandage."],
+e30_e2:["E", "Thank you, Hoppy! You're kind."],
+e30_i2:["I", "I helped my friend. I feel big and strong!"],
+e30_n2:["N", "In the evening, Bobo comes."],
+e30_b1:["B", "Hoppy! How was school?"],
+e30_h2:["H", "Bobo! I made friends! I sang songs! I ate broccoli!"],
+e30_b2:["B", "Wow! I'm so proud of you!"],
+e30_h3:["H", "I love school!"],
+e30_c1:["C", "Bye-bye, Hoppy!"],
+e30_m1:["M", "See you tomorrow, Hoppy!"],
+e30_h4:["H", "See you tomorrow!"],
+e30_n3:["N", "Hoppy loves school. See you tomorrow!"]
 };
-const HAVE=new Set(["a1_b1", "a1_b2", "a1_h1", "a1_hit3", "a1_n1", "a1_n3", "a1_n4", "a1_n5", "a1_n6", "a1_no", "a1_p1", "a1_p2", "a1_p3", "a1_q_blue", "a1_q_red", "a1_q_yellow", "a1_t1", "a1_t2", "a1_y_blue", "a1_y_red", "a1_y_yellow", "a2_again", "a2_b1", "a2_blk", "a2_jump", "a2_left", "a2_n1", "a2_n2", "a2_n3", "a2_ok", "a2_ouch", "a2_p1", "a2_p2", "a2_right", "a2_t1", "a3_l1", "a3_n1", "a3_n2", "a3_n3", "a3_n4", "a3_n5", "a3_n6", "a3_n7", "a3_no", "a3_p1", "a3_p2", "a3_q_foot", "a3_q_hand", "a3_q_head", "a3_t1", "a3_t_att", "a3_t_foot", "a3_t_hand", "a3_t_head", "b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "c_end", "c_h1", "c_m_dance", "c_m_jump", "c_m_run", "c_m_spin", "c_n1", "c_no_fly", "c_q_fly", "c_wrong", "c_y_dance", "c_y_jump", "c_y_run", "c_y_spin", "c_yes_fly", "c_you1", "c_you2", "d_b1", "d_h1", "d_h_boots", "d_h_coat", "d_h_hat", "d_h_mitt", "d_n1", "d_n2", "d_n3", "d_no", "d_p1", "d_p2", "d_sun", "d_y_boots", "d_y_coat", "d_y_hat", "d_y_mitt", "e11_b1", "e11_b2", "e11_b3", "e11_g1", "e11_g2", "e11_h1", "e11_n1", "e11_n2", "e11_n3", "e11_n4", "e11_n6", "e11_n7", "e11_n8", "e11_no", "e11_p1", "e11_p2", "e11_p3", "e11_p4", "e12_b1", "e12_b2", "e12_h1", "e12_h2", "e12_h_apple", "e12_h_ok", "e12_h_three", "e12_h_two", "e12_h_yw", "e12_n1", "e12_n2", "e12_n3", "e12_n4", "e12_no", "e12_nothx", "e12_p1", "e12_p_bread", "e12_p_milk", "e12_p_ty", "e12_pay", "e12_q_bread", "e12_q_milk", "e12_yes", "e13_b1", "e13_b2", "e13_b3", "e13_n1", "e13_n2", "e13_n3", "e13_n4", "e13_n5", "e13_n6", "e13_n7", "e13_no", "e13_p1", "e13_p2", "e13_p3", "e13_q", "e14_b1", "e14_first", "e14_h1", "e14_n1", "e14_n2", "e14_n3", "e14_next", "e14_no", "e14_no2", "e14_p1", "e14_p2", "e14_p3", "e14_q_boots", "e14_q_coat", "e14_q_umbrella", "e15_b1", "e15_b2", "e15_b3", "e15_b4", "e15_h1", "e15_n1", "e15_n2", "e15_n3", "e15_n4", "e15_n5", "e15_p1", "e16_b1", "e16_b2", "e16_h1", "e16_h2", "e16_h3", "e16_n1", "e16_n2", "e16_no", "e16_p1", "e16_p2", "e16_q_barrow", "e16_q_box", "e16_q_chair", "e16_q_closet", "e16_q_curtain", "e16_q_doghouse", "e16_q_hoppy", "e16_q_pillow", "e16_q_pip", "e16_q_plant", "e16_q_pot", "e16_q_rug", "e16_q_sofa", "e16_q_tree", "e16_where", "e16_y_barrow", "e16_y_curtain", "e16_y_pillow", "e17_b1", "e17_b2", "e17_cart", "e17_clear", "e17_h1", "e17_n1", "e17_n2", "e17_no", "e17_p1", "e17_q_go", "e17_q_left", "e17_q_listen", "e17_q_right", "e17_q_stop", "e17_quiet", "e18_b1", "e18_b2", "e18_b3", "e18_b5", "e18_b6", "e18_b7", "e18_n1", "e18_n2", "e18_p1", "e18_p2", "e19_b1", "e19_b2", "e19_b3", "e19_h1", "e19_h2", "e19_h_head", "e19_h_tummy", "e19_n1", "e19_n2", "e19_n3", "e19_n4", "e19_no", "e19_no2", "e19_p1", "e19_q_head", "e19_q_soup", "e19_q_tummy", "e19_q_water", "e20_b1", "e20_c1", "e20_c2", "e20_c3", "e20_c4", "e20_h1", "e20_n1", "e20_n2", "e20_n3", "e20_p1", "e20_p2", "e20_q", "e20_q1", "e20_q2", "f_a_chick", "f_a_cow", "f_a_pig", "f_a_sheep", "f_again", "f_b1", "f_b2", "f_b3", "f_hop", "f_n1", "f_n2", "f_q_chick", "f_q_cow", "f_q_pig", "f_q_sheep", "f_s_chick", "f_s_cow", "f_s_pig", "f_s_sheep", "f_y_chick", "f_y_cow", "f_y_pig", "f_y_sheep", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "k6", "l10_b1", "l10_cool", "l10_n1", "l10_n2", "l10_n3", "l10_no", "l10_open", "l10_p1", "l10_q_big", "l10_q_circle", "l10_q_small", "l10_q_square", "l10_q_triangle", "l10_r1", "l10_r2", "l10_s1", "l11_a_jump", "l11_a_sword", "l11_a_water", "l11_b1", "l11_h1", "l11_n1", "l11_n2", "l11_no", "l11_p1", "l11_q_jump", "l11_q_sword", "l11_q_water", "l11_r1", "l11_r2", "l11_r3", "l11_t1", "l12_h1", "l12_l1", "l12_n1", "l12_n2", "l12_n3", "l12_p1", "l12_p2", "l12_q1", "l12_q2", "l12_q3", "l12_q4", "l12_r1", "l12_t1", "l12_t2", "l12_t3", "l1_b1", "l1_h1", "l1_h_boots", "l1_h_coat", "l1_h_hat", "l1_h_mitt", "l1_hot", "l1_look", "l1_n1", "l1_n2", "l1_n3", "l1_n4", "l1_n5", "l1_n6", "l1_n7", "l1_n8", "l1_no", "l1_ok", "l1_p1", "l1_p2", "l1_p3", "l1_p4", "l1_q", "l2_b1", "l2_b2", "l2_h1", "l2_h2", "l2_h3", "l2_n1", "l2_n2", "l2_n3", "l2_n4", "l2_n5", "l2_no", "l2_p1", "l2_p2", "l2_q_blue", "l2_q_green", "l2_q_orange", "l2_q_pink", "l2_q_yellow", "l2_swim", "l3_b1", "l3_h1", "l3_in", "l3_n1", "l3_n2", "l3_no", "l3_p1", "l3_q_forest", "l3_q_map", "l3_q_river", "l3_q_torch", "l3_q_village", "l3_q_volcano", "l3_q_water", "l3_r1", "l3_r2", "l3_r3", "l3_r4", "l3_r5", "l3_r6", "l3_silly", "l3_y_forest", "l3_y_river", "l3_y_village", "l3_y_volcano", "l4_b1", "l4_h1", "l4_h2", "l4_n1", "l4_n2", "l4_n3", "l4_n4", "l4_n5", "l4_no", "l4_p1", "l4_p2", "l4_p3", "l4_q", "l4_r1", "l4_r2", "l4_r3", "l4_y", "l5_b1", "l5_h1", "l5_h2", "l5_hmm", "l5_n1", "l5_n2", "l5_n3", "l5_n4", "l5_n5", "l5_ok", "l5_oops", "l5_p1", "l5_p2", "l5_p3", "l5_pshh", "l5_r1", "l5_r2", "l5_snore", "l5_stop", "l5_t1", "l5_tip", "l6_b1", "l6_h1", "l6_hide", "l6_n1", "l6_n2", "l6_n3", "l6_n4", "l6_n5", "l6_r1", "l6_t1", "l6_t2", "l7_b1", "l7_b2", "l7_barn", "l7_n1", "l7_n2", "l7_n3", "l7_n4", "l7_n5", "l7_n6", "l7_p1", "l7_p2", "l7_q_chick", "l7_q_cow", "l7_q_pig", "l7_q_sheep", "l7_q_sword", "l7_r1", "l7_r2", "l7_r3", "l8_n1", "l8_n2", "l8_p1", "l8_r1", "l8_r2", "l8_r3", "l9_n0", "l9_n2", "l9_r1", "m_again", "m_b1", "m_b2", "m_fix", "m_look", "m_n1", "m_n2", "m_ndoor", "m_nroof", "m_nwin", "m_open", "m_p1", "m_ycoal", "m_ydoor", "m_yemerald", "m_ypick", "m_yroof", "m_ywin", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "s_b1", "s_cake", "s_drag", "s_end", "s_h1", "s_h2", "s_laugh", "s_n1", "s_n2", "s_no", "s_nobrush", "s_p1", "s_thankb", "s_thankp", "s_thanks", "s_yapple", "s_ycake", "s_ycarrot", "s_ycookie", "s_yesbrush", "s_yesno", "t_b1", "t_b2", "t_b3", "t_go", "t_grass", "t_h1", "t_h2", "t_n1", "t_n2", "t_ng", "t_nr", "t_nw", "t_p1", "t_qboat", "t_qcart", "t_qhorse", "t_rails", "t_water", "t_yboat", "t_ycart", "t_yhorse", "turn", "v_apple", "v_boat", "v_boots", "v_bread", "v_cake", "v_carrot", "v_chicken", "v_coal", "v_coat", "v_cookie", "v_cow", "v_dance", "v_diamond", "v_gold", "v_hammer", "v_hat", "v_horse", "v_iron", "v_jump", "v_log", "v_milk", "v_minecart", "v_mittens", "v_pig", "v_plank", "v_run", "v_sheep", "v_spin", "v_stick", "w_c1", "w_c2", "w_c3", "w_c4", "w_c5", "w_c6", "w_h1", "w_n1", "w_n2", "w_no", "w_p1", "w_p2", "w_q_blue", "w_q_green", "w_q_orange", "w_q_red", "w_q_white", "w_q_yellow", "y_all", "y_b1", "y_blow", "y_bush", "y_cart", "y_for", "y_h1", "y_hay", "y_hole", "y_like_ap", "y_like_di", "y_like_em", "y_n1", "y_n3", "y_no", "y_p1", "y_pot", "y_thx", "yes"]);      // line clips that exist
-const SAYS=new Set(["s_can_i_have_bread_please", "s_four_big_footprints", "s_good_night", "s_happy_birthday", "s_he_is_sleeping", "s_he_is_so_big", "s_here_is_the_volcano", "s_hit_his_hand", "s_hit_the_coal", "s_hit_the_diamond", "s_hit_the_gold", "s_hit_the_iron", "s_i_am_brave", "s_i_can_dance", "s_i_can_help", "s_i_can_jump", "s_i_can_run", "s_i_can_spin", "s_i_don_t_share_my_toothbrush", "s_i_feel_better", "s_i_found_the_red_crystal", "s_i_like_the_rain", "s_i_m_ready", "s_i_m_sleepy", "s_i_put_on_my_boots", "s_i_put_on_my_coat", "s_i_put_on_my_hat", "s_i_put_on_my_mittens", "s_i_see_a_chicken", "s_i_see_a_cow", "s_i_see_a_pig", "s_i_see_a_rainbow", "s_i_see_a_sheep", "s_i_share_my_apple", "s_i_share_my_cake", "s_i_share_my_carrot", "s_i_share_my_cookie", "s_i_want_a_blue_block", "s_i_want_a_red_block", "s_i_want_a_yellow_block", "s_i_will_take_my_boat", "s_i_will_take_my_horse", "s_i_will_take_my_minecart", "s_it_s_behind_the_curtain", "s_it_s_behind_the_pillow", "s_it_s_in_the_bush", "s_it_s_in_the_cart", "s_it_s_in_the_hay", "s_it_s_in_the_hole", "s_it_s_in_the_pot", "s_it_s_okay", "s_it_s_raining", "s_it_s_snowing", "s_it_s_so_hot", "s_it_s_under_the_wheelbarrow", "s_let_s_be_friends", "s_let_s_find_the_crystals", "s_let_s_play_together", "s_let_s_take_turns", "s_look_left_look_right", "s_my_hands_are_clean", "s_my_hands_are_dirty", "s_my_head_hurts", "s_nice_to_meet_you", "s_now_i_can_see", "s_one_two_three_four_five", "s_plants_need_water_and_sun", "s_run_left", "s_run_run_run", "s_save_the_cow", "s_shh_be_quiet", "s_stop_look_listen", "s_swim_little_fish", "s_take_off_my_coat", "s_thank_you", "s_the_carrots_are_big", "s_the_coal_is_missing", "s_the_door_is_missing", "s_the_emerald_is_missing", "s_the_fish_are_happy", "s_the_gate_is_open", "s_the_pickaxe_is_missing", "s_the_roof_is_missing", "s_the_water_is_hot", "s_the_window_is_missing", "s_this_is_a_pickaxe", "s_this_is_for_you", "s_throw_the_water", "s_wash_your_hands", "s_we_are_friends", "s_we_can_win_together", "s_we_did_it", "s_we_made_a_table", "s_we_made_a_wall", "s_we_need_a_torch", "s_welcome", "s_what_is_that", "s_what_s_your_name", "s_where_is_the_snow", "s_you_re_welcome"]);
-const HAVEW=new Set(["a", "achoo", "again", "ah", "ahh", "all", "always", "am", "an", "and", "angry", "animal", "animals", "apple", "apples", "are", "around", "at", "awake", "away", "baa", "back", "bag", "ball", "bang", "barn", "barrel", "battle", "be", "bed", "bedtime", "before", "behind", "best", "better", "big", "bigger", "birthday", "black", "block", "blocks", "blow", "blub", "blue", "boat", "bobo", "bobo_s", "body", "book", "boom", "boots", "box", "brave", "bread", "broken", "brrr", "brush", "bubbles", "bucket", "buckets", "build", "bunny", "bush", "busy", "but", "buy", "bye", "cake", "came", "can", "can_t", "candles", "careful", "carefully", "carrot", "carrots", "cart", "catch", "cave", "chair", "check", "chest", "chick", "chicken", "chop", "circle", "clean", "click", "climb", "close", "closet", "clothes", "cluck", "coal", "coat", "coco", "cold", "color", "come", "comes", "coming", "cookie", "cool", "count", "cow", "crack", "crash", "cross", "cry", "crystal", "crystals", "curtain", "dance", "dark", "day", "diamond", "diamonds", "did", "dig", "dinner", "dirty", "do", "does", "dog", "don_t", "door", "down", "dragon", "dreams", "dressed", "drink", "dry", "ears", "eat", "eek", "emerald", "emeralds", "empty", "enough", "even", "ever", "everyone", "ewww", "explorer", "eye", "eyes", "falls", "far", "farm", "fast", "favorite", "feel", "feet", "fever", "fight", "final", "find", "fire", "first", "fish", "fishing", "five", "fixed", "flew", "flower", "flowers", "fly", "follow", "food", "foot", "footprint", "footprints", "for", "forest", "found", "four", "friend", "friends", "fun", "game", "garden", "gate", "germs", "get", "giant", "give", "glowing", "go", "goes", "gold", "gone", "good", "got", "grandpa_s", "grass", "great", "green", "ground", "grow", "guard", "ha", "hammer", "hand", "hands", "happening", "happy", "has", "hat", "have", "hay", "he", "head", "hee", "hello", "help", "her", "here", "hey", "hi", "hid", "hide", "hiding", "high", "him", "his", "hit", "hits", "hmm", "hole", "holes", "home", "hooray", "hoppy", "hoppy_s", "horse", "hot", "hotter", "house", "how", "hurt", "hurts", "i", "i_m", "if", "in", "into", "iron", "is", "it", "it_s", "job", "jump", "jumped", "jumping", "jumps", "just", "kidding", "lamp", "land", "last", "lava", "left", "legs", "let_s", "light", "like", "likes", "line", "listen", "little", "lives", "log", "logs", "long", "look", "lost", "lots", "loud", "love", "made", "magic", "make", "makes", "many", "map", "me", "meet", "milk", "mine", "minecart", "minecarts", "missing", "mittens", "moo", "moon", "more", "morning", "move", "mud", "must", "my", "name", "need", "needs", "new", "next", "nice", "night", "no", "nope", "not", "nothing", "now", "of", "off", "oh", "oink", "okay", "old", "on", "once", "one", "oops", "open", "opens", "or", "orange", "ouch", "our", "out", "outside", "over", "pack", "pajamas", "party", "pay", "phew", "pick", "pickaxe", "picking", "picnic", "pig", "pillow", "pink", "pip", "pip_s", "plank", "planks", "plant", "plants", "play", "played", "playground", "playing", "please", "pond", "pot", "power", "puddles", "pull", "pumpkin", "put", "puts", "quick", "quiet", "quietly", "rails", "rain", "rainbow", "raincoat", "raining", "reads", "ready", "red", "remember", "rest", "rex", "right", "river", "roar", "rock", "rocks", "rod", "roof", "rub", "rug", "run", "safe", "same", "save", "say", "says", "scared", "see", "seeds", "seek", "shaking", "share", "sharing", "sheep", "shh", "shield", "shop", "shovel", "shy", "sick", "silly", "six", "sky", "sleep", "sleeping", "sleepy", "slime", "slimes", "small", "smoke", "smoking", "snow", "snowing", "snowman", "so", "soap", "sofa", "soil", "someone", "something", "sorry", "soup", "spin", "splash", "square", "starts", "stick", "sticks", "still", "stone", "stones", "stop", "stops", "story", "strong", "sun", "sunglasses", "sweet", "swim", "sword", "table", "take", "tall", "tap", "teamwork", "teeth", "thank", "that", "that_s", "the", "them", "then", "there", "thermometer", "they", "things", "think", "this", "three", "throw", "throws", "thunder", "time", "times", "tiptoe", "titan", "to", "today", "together", "too", "took", "toothbrush", "top", "torch", "torches", "touch", "towel", "tower", "toy", "track", "training", "tree", "triangle", "try", "tummy", "turn", "turns", "two", "umbrella", "under", "up", "upon", "use", "very", "village", "volcano", "wait", "walk", "wall", "walls", "want", "wants", "warm", "was", "wash", "watch", "water", "we", "welcome", "well", "what", "what_s", "wheee", "wheelbarrow", "when", "where", "which", "white", "who", "whoosh", "why", "will", "win", "wind", "window", "winter", "wish", "with", "wood", "wow", "wrong", "yawn", "yay", "yellow", "yes", "yet", "you", "you_re", "your", "yum", "yummy", "zzz"]);    // word clips that exist
+const HAVE=new Set(["a1_b1", "a1_b2", "a1_h1", "a1_hit3", "a1_n1", "a1_n3", "a1_n4", "a1_n5", "a1_n6", "a1_no", "a1_p1", "a1_p2", "a1_p3", "a1_q_blue", "a1_q_red", "a1_q_yellow", "a1_t1", "a1_t2", "a1_y_blue", "a1_y_red", "a1_y_yellow", "a2_again", "a2_b1", "a2_blk", "a2_jump", "a2_left", "a2_n1", "a2_n2", "a2_n3", "a2_ok", "a2_ouch", "a2_p1", "a2_p2", "a2_right", "a2_t1", "a3_l1", "a3_n1", "a3_n2", "a3_n3", "a3_n4", "a3_n5", "a3_n6", "a3_n7", "a3_no", "a3_p1", "a3_p2", "a3_q_foot", "a3_q_hand", "a3_q_head", "a3_t1", "a3_t_att", "a3_t_foot", "a3_t_hand", "a3_t_head", "b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "c_end", "c_h1", "c_m_dance", "c_m_jump", "c_m_run", "c_m_spin", "c_n1", "c_no_fly", "c_q_fly", "c_wrong", "c_y_dance", "c_y_jump", "c_y_run", "c_y_spin", "c_yes_fly", "c_you1", "c_you2", "d_b1", "d_h1", "d_h_boots", "d_h_coat", "d_h_hat", "d_h_mitt", "d_n1", "d_n2", "d_n3", "d_no", "d_p1", "d_p2", "d_sun", "d_y_boots", "d_y_coat", "d_y_hat", "d_y_mitt", "e11_b1", "e11_b2", "e11_b3", "e11_g1", "e11_g2", "e11_h1", "e11_n1", "e11_n2", "e11_n3", "e11_n4", "e11_n6", "e11_n7", "e11_n8", "e11_no", "e11_p1", "e11_p2", "e11_p3", "e11_p4", "e12_b1", "e12_b2", "e12_h1", "e12_h2", "e12_h_apple", "e12_h_ok", "e12_h_three", "e12_h_two", "e12_h_yw", "e12_n1", "e12_n2", "e12_n3", "e12_n4", "e12_no", "e12_nothx", "e12_p1", "e12_p_bread", "e12_p_milk", "e12_p_ty", "e12_pay", "e12_q_bread", "e12_q_milk", "e12_yes", "e13_b1", "e13_b2", "e13_b3", "e13_n1", "e13_n2", "e13_n3", "e13_n4", "e13_n5", "e13_n6", "e13_n7", "e13_no", "e13_p1", "e13_p2", "e13_p3", "e13_q", "e14_b1", "e14_first", "e14_h1", "e14_n1", "e14_n2", "e14_n3", "e14_next", "e14_no", "e14_no2", "e14_p1", "e14_p2", "e14_p3", "e14_q_boots", "e14_q_coat", "e14_q_umbrella", "e15_b1", "e15_b2", "e15_b3", "e15_b4", "e15_h1", "e15_n1", "e15_n2", "e15_n3", "e15_n4", "e15_n5", "e15_p1", "e16_b1", "e16_b2", "e16_h1", "e16_h2", "e16_h3", "e16_n1", "e16_n2", "e16_no", "e16_p1", "e16_p2", "e16_q_barrow", "e16_q_box", "e16_q_chair", "e16_q_closet", "e16_q_curtain", "e16_q_doghouse", "e16_q_hoppy", "e16_q_pillow", "e16_q_pip", "e16_q_plant", "e16_q_pot", "e16_q_rug", "e16_q_sofa", "e16_q_tree", "e16_where", "e16_y_barrow", "e16_y_curtain", "e16_y_pillow", "e17_b1", "e17_b2", "e17_cart", "e17_clear", "e17_h1", "e17_n1", "e17_n2", "e17_no", "e17_p1", "e17_q_go", "e17_q_left", "e17_q_listen", "e17_q_right", "e17_q_stop", "e17_quiet", "e18_b1", "e18_b2", "e18_b3", "e18_b5", "e18_b6", "e18_b7", "e18_n1", "e18_n2", "e18_p1", "e18_p2", "e19_b1", "e19_b2", "e19_b3", "e19_h1", "e19_h2", "e19_h_head", "e19_h_tummy", "e19_n1", "e19_n2", "e19_n3", "e19_n4", "e19_no", "e19_no2", "e19_p1", "e19_q_head", "e19_q_soup", "e19_q_tummy", "e19_q_water", "e20_b1", "e20_c1", "e20_c2", "e20_c3", "e20_c4", "e20_h1", "e20_n1", "e20_n2", "e20_n3", "e20_p1", "e20_p2", "e20_q", "e20_q1", "e20_q2", "e21_b1", "e21_b2", "e21_h1", "e21_h2", "e21_i1", "e21_i2", "e21_i3", "e21_i4", "e21_m1", "e21_m2", "e21_n1", "e21_n2", "e21_n3", "e21_n4", "e21_no", "e21_q_lunch", "e21_q_towel", "e21_q_water", "e22_c1", "e22_e1", "e22_i1", "e22_i2", "e22_i3", "e22_m1", "e22_m2", "e22_m3", "e22_n1", "e22_n2", "e22_no", "e22_no2", "e22_q_shoes", "e22_q_slip", "e22_y", "e23_away", "e23_c1", "e23_c2", "e23_e1", "e23_grab", "e23_h1", "e23_h2", "e23_i1", "e23_i2", "e23_i3", "e23_n1", "e23_q", "e23_q2", "e24_i1", "e24_m1", "e24_m2", "e24_n1", "e24_no1", "e24_no2", "e24_q_basket", "e24_q_box", "e24_q_chair", "e24_q_curtain", "e24_q_cushion", "e24_q_kitchen", "e24_q_piano", "e24_q_plant", "e24_q_shelf", "e24_q_slide", "e24_q_table", "e24_q_tent", "e24_where", "e24_y_box", "e24_y_cushion", "e24_y_table", "e25_c_clap", "e25_c_hands", "e25_c_jump", "e25_c_nose", "e25_c_turn", "e25_i1", "e25_i2", "e25_m1", "e25_m2", "e25_m3", "e25_n1", "e25_no", "e25_ok", "e26_c1", "e26_i1", "e26_i2", "e26_i3", "e26_m0", "e26_m1", "e26_m2", "e26_m3", "e26_n1", "e26_no", "e26_s_head", "e26_s_knees", "e26_s_shoulders", "e26_s_toes", "e26_song", "e27_c1", "e27_i1", "e27_i2", "e27_m1", "e27_m2", "e27_m3", "e27_m4", "e27_n1", "e27_no", "e27_q", "e27_q_bench", "e27_q_bridge", "e27_q_bush", "e27_q_fence", "e27_q_grass", "e27_q_leaf", "e27_q_leaves", "e27_q_lily", "e27_q_rock", "e27_q_stump", "e27_q_tulip", "e27_where", "e27_y_grass", "e27_y_leaf", "e27_y_rock", "e28_c1", "e28_e1", "e28_h1", "e28_h2", "e28_i1", "e28_i2", "e28_m1", "e28_m2", "e28_n1", "e28_no", "e28_q_carrot", "e28_q_egg", "e28_q_fish", "e28_q_rice", "e28_yum", "e29_i1", "e29_i2", "e29_m1", "e29_m2", "e29_n1", "e29_n2", "e29_n3", "e29_q1", "e29_q2", "e30_b1", "e30_b2", "e30_c1", "e30_e1", "e30_e2", "e30_h1", "e30_h2", "e30_h3", "e30_h4", "e30_i1", "e30_i2", "e30_m1", "e30_n1", "e30_n2", "e30_n3", "e30_no", "e30_no2", "e30_q", "e30_q2", "f_a_chick", "f_a_cow", "f_a_pig", "f_a_sheep", "f_again", "f_b1", "f_b2", "f_b3", "f_hop", "f_n1", "f_n2", "f_q_chick", "f_q_cow", "f_q_pig", "f_q_sheep", "f_s_chick", "f_s_cow", "f_s_pig", "f_s_sheep", "f_y_chick", "f_y_cow", "f_y_pig", "f_y_sheep", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "k6", "l10_b1", "l10_cool", "l10_n1", "l10_n2", "l10_n3", "l10_no", "l10_open", "l10_p1", "l10_q_big", "l10_q_circle", "l10_q_small", "l10_q_square", "l10_q_triangle", "l10_r1", "l10_r2", "l10_s1", "l11_a_jump", "l11_a_sword", "l11_a_water", "l11_b1", "l11_h1", "l11_n1", "l11_n2", "l11_no", "l11_p1", "l11_q_jump", "l11_q_sword", "l11_q_water", "l11_r1", "l11_r2", "l11_r3", "l11_t1", "l12_h1", "l12_l1", "l12_n1", "l12_n2", "l12_n3", "l12_p1", "l12_p2", "l12_q1", "l12_q2", "l12_q3", "l12_q4", "l12_r1", "l12_t1", "l12_t2", "l12_t3", "l1_b1", "l1_h1", "l1_h_boots", "l1_h_coat", "l1_h_hat", "l1_h_mitt", "l1_hot", "l1_look", "l1_n1", "l1_n2", "l1_n3", "l1_n4", "l1_n5", "l1_n6", "l1_n7", "l1_n8", "l1_no", "l1_ok", "l1_p1", "l1_p2", "l1_p3", "l1_p4", "l1_q", "l2_b1", "l2_b2", "l2_h1", "l2_h2", "l2_h3", "l2_n1", "l2_n2", "l2_n3", "l2_n4", "l2_n5", "l2_no", "l2_p1", "l2_p2", "l2_q_blue", "l2_q_green", "l2_q_orange", "l2_q_pink", "l2_q_yellow", "l2_swim", "l3_b1", "l3_h1", "l3_in", "l3_n1", "l3_n2", "l3_no", "l3_p1", "l3_q_forest", "l3_q_map", "l3_q_river", "l3_q_torch", "l3_q_village", "l3_q_volcano", "l3_q_water", "l3_r1", "l3_r2", "l3_r3", "l3_r4", "l3_r5", "l3_r6", "l3_silly", "l3_y_forest", "l3_y_river", "l3_y_village", "l3_y_volcano", "l4_b1", "l4_h1", "l4_h2", "l4_n1", "l4_n2", "l4_n3", "l4_n4", "l4_n5", "l4_no", "l4_p1", "l4_p2", "l4_p3", "l4_q", "l4_r1", "l4_r2", "l4_r3", "l4_y", "l5_b1", "l5_h1", "l5_h2", "l5_hmm", "l5_n1", "l5_n2", "l5_n3", "l5_n4", "l5_n5", "l5_ok", "l5_oops", "l5_p1", "l5_p2", "l5_p3", "l5_pshh", "l5_r1", "l5_r2", "l5_snore", "l5_stop", "l5_t1", "l5_tip", "l6_b1", "l6_h1", "l6_hide", "l6_n1", "l6_n2", "l6_n3", "l6_n4", "l6_n5", "l6_r1", "l6_t1", "l6_t2", "l7_b1", "l7_b2", "l7_barn", "l7_n1", "l7_n2", "l7_n3", "l7_n4", "l7_n5", "l7_n6", "l7_p1", "l7_p2", "l7_q_chick", "l7_q_cow", "l7_q_pig", "l7_q_sheep", "l7_q_sword", "l7_r1", "l7_r2", "l7_r3", "l8_n1", "l8_n2", "l8_p1", "l8_r1", "l8_r2", "l8_r3", "l9_n0", "l9_n2", "l9_r1", "m_again", "m_b1", "m_b2", "m_fix", "m_look", "m_n1", "m_n2", "m_ndoor", "m_nroof", "m_nwin", "m_open", "m_p1", "m_ycoal", "m_ydoor", "m_yemerald", "m_ypick", "m_yroof", "m_ywin", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "s_b1", "s_cake", "s_drag", "s_end", "s_h1", "s_h2", "s_laugh", "s_n1", "s_n2", "s_no", "s_nobrush", "s_p1", "s_thankb", "s_thankp", "s_thanks", "s_yapple", "s_ycake", "s_ycarrot", "s_ycookie", "s_yesbrush", "s_yesno", "t_b1", "t_b2", "t_b3", "t_go", "t_grass", "t_h1", "t_h2", "t_n1", "t_n2", "t_ng", "t_nr", "t_nw", "t_p1", "t_qboat", "t_qcart", "t_qhorse", "t_rails", "t_water", "t_yboat", "t_ycart", "t_yhorse", "turn", "v_apple", "v_boat", "v_boots", "v_bread", "v_cake", "v_carrot", "v_chicken", "v_coal", "v_coat", "v_cookie", "v_cow", "v_dance", "v_diamond", "v_gold", "v_hammer", "v_hat", "v_horse", "v_iron", "v_jump", "v_log", "v_milk", "v_minecart", "v_mittens", "v_pig", "v_plank", "v_run", "v_sheep", "v_spin", "v_stick", "w_c1", "w_c2", "w_c3", "w_c4", "w_c5", "w_c6", "w_h1", "w_n1", "w_n2", "w_no", "w_p1", "w_p2", "w_q_blue", "w_q_green", "w_q_orange", "w_q_red", "w_q_white", "w_q_yellow", "y_all", "y_b1", "y_blow", "y_bush", "y_cart", "y_for", "y_h1", "y_hay", "y_hole", "y_like_ap", "y_like_di", "y_like_em", "y_n1", "y_n3", "y_no", "y_p1", "y_pot", "y_thx", "yes"]);      // line clips that exist
+const SAYS=new Set(["s_are_you_okay", "s_can_i_have_bread_please", "s_can_i_play_with_you", "s_four_big_footprints", "s_good_morning", "s_good_morning_miss_lily", "s_good_night", "s_happy_birthday", "s_he_is_sleeping", "s_he_is_so_big", "s_here_is_the_volcano", "s_hit_his_hand", "s_hit_the_coal", "s_hit_the_diamond", "s_hit_the_gold", "s_hit_the_iron", "s_i_am_brave", "s_i_can_dance", "s_i_can_help", "s_i_can_jump", "s_i_can_run", "s_i_can_spin", "s_i_can_try", "s_i_don_t_share_my_toothbrush", "s_i_feel_better", "s_i_found_the_red_crystal", "s_i_like_the_rain", "s_i_love_school", "s_i_m_a_good_listener", "s_i_m_ready", "s_i_m_sleepy", "s_i_put_on_my_boots", "s_i_put_on_my_coat", "s_i_put_on_my_hat", "s_i_put_on_my_mittens", "s_i_see_a_chicken", "s_i_see_a_cow", "s_i_see_a_pig", "s_i_see_a_rainbow", "s_i_see_a_sheep", "s_i_share_my_apple", "s_i_share_my_cake", "s_i_share_my_carrot", "s_i_share_my_cookie", "s_i_want_a_blue_block", "s_i_want_a_red_block", "s_i_want_a_yellow_block", "s_i_will_take_my_boat", "s_i_will_take_my_horse", "s_i_will_take_my_minecart", "s_it_s_behind_the_curtain", "s_it_s_behind_the_pillow", "s_it_s_behind_the_rock", "s_it_s_in_the_bush", "s_it_s_in_the_cart", "s_it_s_in_the_grass", "s_it_s_in_the_hay", "s_it_s_in_the_hole", "s_it_s_in_the_pot", "s_it_s_okay", "s_it_s_raining", "s_it_s_snowing", "s_it_s_so_hot", "s_it_s_under_the_leaf", "s_it_s_under_the_wheelbarrow", "s_let_s_be_friends", "s_let_s_eat", "s_let_s_find_the_crystals", "s_let_s_hold_hands", "s_let_s_play_together", "s_let_s_take_turns", "s_look_left_look_right", "s_my_hands_are_clean", "s_my_hands_are_dirty", "s_my_head_hurts", "s_nice_to_meet_you", "s_now_i_can_see", "s_one_two_three_four_five", "s_plants_need_water_and_sun", "s_run_left", "s_run_run_run", "s_save_the_cow", "s_see_you_later", "s_see_you_tomorrow", "s_shh_be_quiet", "s_singing_is_fun", "s_stop_look_listen", "s_sweet_dreams", "s_swim_little_fish", "s_take_off_my_coat", "s_thank_you", "s_thank_you_for_the_food", "s_that_s_my_mark", "s_the_car_is_in_the_toy_box", "s_the_carrots_are_big", "s_the_coal_is_missing", "s_the_crayons_are_under_the_table", "s_the_door_is_missing", "s_the_emerald_is_missing", "s_the_fish_are_happy", "s_the_gate_is_open", "s_the_pickaxe_is_missing", "s_the_roof_is_missing", "s_the_teddy_is_behind_the_cushion", "s_the_water_is_hot", "s_the_window_is_missing", "s_this_is_a_pickaxe", "s_this_is_for_you", "s_throw_the_water", "s_wash_your_hands", "s_we_are_friends", "s_we_can_win_together", "s_we_did_it", "s_we_made_a_table", "s_we_made_a_wall", "s_we_need_a_torch", "s_welcome", "s_what_is_that", "s_what_s_your_name", "s_where_is_the_snow", "s_you_re_my_friend", "s_you_re_welcome"]);
+const HAVEW=new Set(["a", "achoo", "after", "again", "ah", "ahh", "all", "alone", "always", "am", "an", "and", "angry", "animal", "animals", "apple", "apples", "are", "around", "ask", "at", "ate", "awake", "away", "baa", "back", "bad", "bag", "ball", "bandage", "bang", "barn", "barrel", "basket", "battle", "be", "beautiful", "bed", "bedtime", "before", "begins", "behind", "ben", "bench", "best", "better", "big", "bigger", "birthday", "bite", "black", "blanket", "block", "blocks", "blow", "blub", "blue", "boat", "bobo", "bobo_s", "body", "book", "bookshelf", "boom", "boots", "bottle", "box", "brave", "bread", "bridge", "broccoli", "broken", "brrr", "brush", "bubbles", "bucket", "buckets", "build", "building", "bunny", "bush", "busy", "but", "buy", "by", "bye", "cake", "came", "can", "can_t", "candles", "car", "careful", "carefully", "carrot", "carrots", "cart", "castle", "catch", "cave", "chair", "check", "chest", "chick", "chicken", "children", "chop", "circle", "clap", "clean", "click", "climb", "close", "closet", "clothes", "cluck", "coal", "coat", "coco", "cold", "color", "come", "comes", "coming", "cookie", "cool", "count", "cow", "crack", "crash", "crayons", "cried", "cross", "cry", "crying", "crystal", "crystals", "curtain", "cushion", "dance", "dark", "day", "diamond", "diamonds", "did", "dig", "dinner", "dirty", "do", "does", "dog", "don_t", "door", "down", "dragon", "dreams", "dressed", "drink", "dry", "ears", "eat", "eek", "egg", "emerald", "emeralds", "empty", "enough", "even", "evening", "ever", "everybody", "everyone", "ewww", "explorer", "eye", "eyes", "falls", "far", "farm", "fast", "faster", "favorite", "feel", "feels", "feet", "fell", "fence", "fever", "fight", "final", "find", "fire", "first", "fish", "fishing", "five", "fixed", "flew", "flower", "flowers", "fly", "follow", "food", "foot", "footprint", "footprints", "for", "forest", "found", "four", "friend", "friends", "frog", "fun", "game", "games", "garden", "gate", "germs", "get", "giant", "give", "glowing", "go", "goes", "gold", "gone", "good", "got", "grandpa_s", "grass", "great", "green", "ground", "grow", "guard", "ha", "hammer", "hand", "hands", "happening", "happy", "has", "hat", "hats", "have", "hay", "he", "head", "heart", "hee", "hello", "help", "helped", "her", "here", "hey", "hi", "hid", "hide", "hiding", "high", "him", "his", "hit", "hits", "hmm", "hold", "hole", "holes", "home", "hooray", "hoppy", "hoppy_s", "horse", "hot", "hotter", "house", "how", "hurt", "hurts", "i", "i_ll", "i_m", "if", "in", "indoor", "into", "iron", "is", "it", "it_s", "job", "jump", "jumped", "jumping", "jumps", "just", "kidding", "kind", "kitchen", "knee", "knees", "know", "ladybug", "lamp", "land", "last", "later", "lava", "leaf", "leaves", "left", "legs", "let_s", "lie", "light", "like", "likes", "lily", "line", "listen", "listener", "listening", "little", "lives", "log", "logs", "lonely", "long", "look", "looks", "lost", "lots", "loud", "love", "loves", "lunch", "made", "magic", "make", "makes", "many", "map", "mark", "maybe", "me", "meet", "milk", "mine", "minecart", "minecarts", "miss", "missing", "mittens", "moo", "moon", "more", "morning", "move", "mud", "music", "must", "my", "myself", "name", "nap", "need", "needs", "new", "next", "nice", "night", "no", "nope", "nose", "not", "nothing", "now", "of", "off", "oh", "oink", "okay", "old", "on", "once", "one", "oops", "open", "opens", "or", "orange", "ouch", "our", "out", "outside", "over", "pack", "pad", "pajamas", "park", "partner", "party", "pay", "phew", "piano", "pick", "pickaxe", "picking", "picnic", "pig", "pillow", "pink", "pip", "pip_s", "plank", "planks", "plant", "plants", "play", "played", "playground", "playing", "please", "pond", "pot", "power", "proud", "puddles", "pull", "pumpkin", "put", "puts", "quick", "quiet", "quietly", "rails", "rain", "rainbow", "raincoat", "raining", "reads", "ready", "red", "remember", "rest", "rex", "rice", "right", "river", "roar", "rock", "rocks", "rod", "roof", "room", "rub", "rug", "run", "sad", "safe", "said", "same", "sang", "save", "say", "says", "scared", "school", "see", "seeds", "seek", "shaking", "share", "sharing", "she", "sheep", "shh", "shield", "shoe", "shoes", "shop", "shoulders", "shovel", "shy", "sick", "silly", "sing", "singing", "six", "sky", "sleep", "sleeping", "sleepy", "slide", "slime", "slimes", "small", "smoke", "smoking", "snail", "snow", "snowing", "snowman", "so", "soap", "sofa", "soil", "some", "someone", "something", "song", "songs", "soon", "sorry", "soup", "spin", "splash", "square", "starts", "stick", "sticks", "still", "stone", "stones", "stop", "stops", "story", "strong", "stump", "sun", "sunglasses", "sure", "sweet", "swim", "sword", "table", "take", "taking", "tall", "tap", "teacher", "teamwork", "teddy", "teeth", "tent", "thank", "that", "that_s", "the", "them", "then", "there", "thermometer", "they", "things", "think", "this", "those", "three", "throw", "throws", "thunder", "time", "times", "tiptoe", "titan", "to", "today", "toes", "together", "tomorrow", "too", "took", "toothbrush", "top", "torch", "torches", "touch", "towel", "tower", "toy", "toys", "track", "training", "tree", "triangle", "try", "tulips", "tummy", "turn", "turns", "two", "umbrella", "under", "up", "upon", "us", "use", "very", "village", "volcano", "waah", "wait", "walk", "walking", "wall", "walls", "want", "wants", "warm", "was", "wash", "watch", "water", "we", "welcome", "well", "what", "what_s", "wheee", "wheelbarrow", "when", "where", "which", "white", "who", "whoosh", "why", "will", "win", "wind", "window", "winter", "wish", "with", "wood", "wow", "wrong", "yawn", "yay", "yellow", "yes", "yet", "you", "you_re", "your", "yum", "yummy", "zzz"]);    // word clips that exist
 // hotspot boxes in % of the picture: [left, top, right, bottom]
 const SEARCH=[
  {img:'s05',ans:'hay',  y:'y_hay', spots:{barrel:[9,36,33,76],hay:[41,33,61,74],chest:[69,39,93,74]}},
@@ -1518,6 +1700,203 @@ async function ep10(){
 
 
 
+
+
+/* ================= SCHOOL 21-30 ================= */
+function courage(label,n,target){ return new Promise(res=>{ const c=document.createElement('div'); c.className='charge';
+  c.innerHTML=`<div class="bar"><div class="fill" style="background:linear-gradient(90deg,#ff9ac1,#ff4f8b)"></div></div><div class="big" style="background:#e8507a;border-bottom-color:#a52f53">${label}</div>`; stage.append(c); let k=0;
+  c.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=n)return; k++; c.querySelector('.fill').style.width=(k/n*100)+'%'; thunk(false);
+    const h=document.createElement('div'); h.className='heartfly'; h.textContent='💗'; stage.append(h); const [l,t2,r,b]=target;
+    h.animate([{left:'50%',top:'85%',opacity:1},{left:(l+r)/2+'%',top:(t2+b)/2+'%',opacity:0}],{duration:700,easing:'ease-out'}).finished.then(()=>h.remove());
+    if(k===n){ ding(); confetti(50); setTimeout(()=>{ c.remove(); res(); },500); } }; }); }
+async function pickItems(tr,list,qprefix,noLine,target){ const q=it=>L[qprefix+it]?qprefix+it:qprefix; for(const it of list){ let pend=pickFrom(tr); await say(q(it));
+  while(true){ const im=await pend; if(im===null) return false;
+    if(im.dataset.name===it){ await flyTo(im,target); if(slots[gems]){ slots[gems].classList.add('on'); gems++; } ding(); break; }
+    shakeEl(im); pend=pickFrom(tr); await say(noLine); await say(q(it)); } } return true; }
+async function hideFind(scenes,whereLine,noLines,qpre,ypre,icon,alive){
+  for(const sc of scenes){ if(!alive())return false; await show(sc.img); await say(whereLine); let wrong=0; const left={...sc.spots};
+    while(true){ const el=await waitTap(left,sc.ans,12000); if(!alive())return false; const n=el.dataset.name; await say(qpre+(sc.q&&sc.q[n]||n));
+      if(n===sc.ans){ await flyGem(el,icon(sc)); await say(ypre+n); await yourTurn(sc.say); break; }
+      nope(el,'NO!'); el.remove(); delete left[n]; await say(noLines[wrong++%noLines.length]); } }
+  spotsEl.innerHTML=''; return true; }
+
+const HOP21=[44,36,60,88], HOP21B=[52,35,73,88];
+async function ep21(){
+  const my=++runId; const alive=()=>my===runId; recStart(21);
+  setSlots(['img/it_lunchbox.png','img/it_towel.png','img/it_water.png']);
+  await show('v21_01'); await say('e21_n1'); await say('e21_b1'); await say('e21_i1'); if(!alive())return;
+  const tr=tray([['car','img/it_toycar.png'],['lunch','img/it_lunchbox.png'],['ball','img/it_ball.png'],['towel','img/it_towel.png'],['water','img/it_water.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  if(!await pickItems(tr,['lunch','towel','water'],'e21_q_','e21_no',HOP21)||!alive()) return; tr.remove();
+  await show('v21_02'); await say('e21_n2'); await say('e21_i2'); await say('e21_m1'); await say('e21_h1'); await yourTurn('Good morning!'); await say('e21_b2'); if(!alive())return;
+  await show('v21_03'); await say('e21_i3');
+  const cg=courage('💗 BE BRAVE!',10,HOP21B); await say('e21_n3',{free:true}); await cg; if(!alive())return;
+  await say('e21_m2'); await say('e21_i4'); await say('e21_h2'); await yourTurn('See you later!');
+  await show('v21_end'); confetti(120); await say('e21_n4');
+  await say('n08'); markDone(21); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const CUB22={carrot:[27,15,42,46],star:[43,15,58,46],apple:[58,15,73,46],fish:[27,47,42,80],flower:[43,47,58,80],moon:[58,47,73,80]}, SHOE22=[74,80,86,93], HOP22=[74,50,90,93];
+async function ep22(){
+  const my=++runId; const alive=()=>my===runId; recStart(22);
+  setSlots(['img/it_shoes.png','img/it_slippers.png']);
+  await show('v22_01'); await say('e22_n1'); await say('e22_m1'); await say('e22_i1'); if(!alive())return;
+  let pend=waitTap(CUB22,'carrot'); await say('e22_m2');
+  while(true){ const el=await pend; if(!alive())return; if(el.dataset.name==='carrot'){ spotsEl.innerHTML=''; const s=addSpot('carrot',CUB22.carrot); s.classList.add('glow'); s.style.pointerEvents='none'; ding(); break; }
+    nope(el); pend=waitTap(CUB22,'carrot'); await sayWord(el.dataset.name); await say('e22_no'); }
+  await say('e22_y'); await yourTurn("That's my mark!"); spotsEl.innerHTML=''; if(!alive())return;
+  const sh=waitTap({shoes:SHOE22},'shoes',3000); await say('e22_q_shoes'); await sh; if(!alive())return;
+  const s2=addSpot('shoes',SHOE22); s2.style.pointerEvents='none'; const [l,t2,r,b]=CUB22.carrot; const im=document.createElement('img'); im.src='img/it_shoes.png'; im.className='pop'; im.style.width='7%'; im.style.left=(l+r)/2+'%'; im.style.top=(t2+b)/2+6+'%';
+  await flyGem(s2,'img/it_shoes.png'); spotsEl.innerHTML=''; stage.append(im);
+  const tr=tray([['boots','img/it_rainboots.png'],['slippers','img/it_slippers.png'],['ski','img/cl_boots.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  if(!await pickItems(tr,['slippers'],'e22_q_slip','e22_no2',HOP22)||!alive()) return; tr.remove(); im.remove();
+  await say('e22_i2');
+  await show('v22_02'); await say('e22_m3'); await say('e22_n2'); await yourTurn('Good morning, Miss Lily!'); await say('e22_c1'); await say('e22_e1'); await say('e22_i3');
+  await say('n08'); markDone(22); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+async function ep23(){
+  const my=++runId; const alive=()=>my===runId; recStart(23);
+  setSlots([]);
+  await show('v23_01'); await say('e23_n1'); await say('e23_i1');
+  while(true){ const pend=choose([['💬 ASK','gold'],['✋ GRAB','red'],['🚶 WALK AWAY','']]); await say('e23_q',{free:true}); const i=await pend; if(!alive())return;
+    if(i===0) break; await say(i===1?'e23_grab':'e23_away'); }
+  await say('e23_h1'); await yourTurn('Can I play with you?');
+  await show('v23_02'); await say('e23_c1'); await say('e23_i2'); if(!alive())return;
+  const cols=['red','blue','yellow','green','purple'];
+  const b=document.createElement('div'); b.className='charge'; b.innerHTML='<div class="big">🧱 BUILD!</div>';
+  const built=new Promise(res=>{ let k=0; b.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=5)return; k++;
+      const s=document.createElement('img'); s.src=`img/w_${cols[k-1]}.png`; s.className='stackb'; s.style.left='50%'; s.style.top=(70-(k-1)*11)+'%'; stage.append(s);
+      s.animate([{transform:'translate(-50%,-300%)',opacity:0},{transform:'translate(-50%,-50%)',opacity:1}],{duration:280,easing:'ease-in'}); thunk(k===5); say('k'+k,{free:true}); if(k===5) setTimeout(()=>{ b.remove(); res(); },900); }; });
+  say('e23_q2',{free:true}); stage.append(b); await built; if(!alive())return; stage.querySelectorAll('.stackb').forEach(e=>e.remove());
+  await show('v23_end'); confetti(140); await say('e23_e1'); await say('e23_h2'); await say('e23_c2'); await say('e23_i3'); await yourTurn("You're my friend!");
+  await say('n08'); markDone(23); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const HIDE24=[
+ {img:'v24_s1',ans:'table',say:'The crayons are under the table!',icon:'img/it_crayons.png',spots:{piano:[0,20,21,46],table:[22,45,52,90],curtain:[60,0,78,74],basket:[79,50,100,90]}},
+ {img:'v24_s2',ans:'cushion',say:'The teddy is behind the cushion!',icon:'img/it_teddy.png',spots:{shelf:[0,0,28,90],cushion:[29,12,54,72],kitchen:[55,30,71,70],tent:[72,4,100,82]}},
+ {img:'v24_s3',ans:'box',say:'The car is in the toy box!',icon:'img/it_toycar.png',spots:{slide:[4,24,30,70],box:[31,24,57,66],chair:[59,36,75,74],plant:[76,20,100,98]}}];
+async function ep24(){
+  const my=++runId; const alive=()=>my===runId; recStart(24);
+  setSlots(['img/it_crayons.png','img/it_teddy.png','img/it_toycar.png']);
+  await show('v24_01'); await say('e24_m1'); await say('e24_n1'); if(!alive())return;
+  if(!await hideFind(HIDE24,'e24_where',['e24_no1','e24_no2'],'e24_q_','e24_y_',sc=>sc.icon,alive)) return;
+  await show('v22_02'); confetti(140); await say('e24_m2'); await say('e24_i1');
+  await say('n08'); markDone(24); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const ACTS25=[['hands','🙌 HANDS UP'],['clap','👏 CLAP'],['nose','👃 NOSE'],['jump','🦘 JUMP'],['turn','🔄 TURN']];
+async function ep25(){
+  const my=++runId; const alive=()=>my===runId; recStart(25);
+  setSlots(Array(5).fill('img/k_star.png'));
+  await show('v25_01'); await say('e25_m1'); await say('e25_i1'); if(!alive())return;
+  const bar=()=>new Promise(res=>{ stage.querySelectorAll('.actbar').forEach(e=>e.remove()); const d=document.createElement('div'); d.className='actbar';
+    d.innerHTML=ACTS25.map(([k,l])=>`<div class="big" data-d="${k}">${l}</div>`).join(''); stage.append(d); d.querySelectorAll('.big').forEach(x=>x.onclick=()=>{ d.remove(); res(x.dataset.d); }); });
+  const emo={hands:'🙌',clap:'👏',nose:'👃',jump:'🦘',turn:'🔄'};
+  const rounds=[['hands','clap','nose','jump','turn'],['clap','turn','hands','nose','jump']];
+  for(const [ri,seq] of rounds.entries()){
+    if(ri===1) await say('e25_m3');
+    for(const [i,c] of seq.entries()){
+      while(true){ if(!alive())return; const pend=bar(); await say('e25_c_'+c,{free:true}); const r=await pend; if(!alive())return;
+        if(r===c){ boomAt(50,45,emo[c]); thunk(false); if(ri===0){ slots[i].classList.add('on'); } if(i===seq.length-1||ri===0&&i%2===1) await say('e25_ok',{free:true}); break; }
+        await say('e25_no',{free:true}); }
+    }
+    if(ri===0) await yourTurn("I'm a good listener!");
+  }
+  await show('v25_02'); confetti(140); await say('e25_m2'); await say('e25_i2'); await say('e25_n1');
+  await say('n08'); markDone(25); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+
+const BODY26={head:[40,6,60,43],shoulders:[37,44,63,56],knees:[40,64,60,78],toes:[38,82,62,97]};
+async function ep26(){
+  const my=++runId; const alive=()=>my===runId; recStart(26);
+  setSlots(Array(4).fill('img/k_star.png'));
+  await show('v26_01'); await say('e26_n1'); await say('e26_m1'); await say('e26_i1'); await say('e26_c1'); await say('e26_i2'); if(!alive())return;
+  await show('v26_02'); await say('e26_m0');
+  for(const [ri,seq] of [['head','shoulders','knees','toes'],['head','shoulders','knees','toes']].entries()){
+    if(ri===1) await say('e26_m2');
+    for(const [i,part] of seq.entries()){
+      let pend=waitTap(BODY26,part,ri?5000:4000); await say('e26_s_'+part,{free:ri===1});
+      while(true){ const el=await pend; if(!alive())return;
+        if(el.dataset.name===part){ spotsEl.innerHTML=''; const [l,t2,r,b]=BODY26[part]; boomAt((l+r)/2,(t2+b)/2,'🎵'); thunk(false); if(ri===0) slots[i].classList.add('on'); break; }
+        nope(el); pend=waitTap(BODY26,part); await say('e26_no'); await say('e26_s_'+part); }
+    }
+  }
+  if(!alive())return; spotsEl.innerHTML=''; await say('e26_song');
+  await show('v26_end'); confetti(140); await say('e26_i3'); await yourTurn('Singing is fun!'); await say('e26_m3');
+  await say('n08'); markDone(26); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const WALK27={coco:[55,40,66,80],ben:[69,38,82,80]};
+const HIDE27=[
+ {img:'v27_s1',ans:'leaf',say:"It's under the leaf!",icon:'img/it_ladybug.png',spots:{leaf:[0,20,42,78],tulip:[43,26,57,52],rock:[58,26,75,60],fence:[76,36,100,76]}},
+ {img:'v27_s2',ans:'rock',say:"It's behind the rock!",icon:'img/it_snail.png',spots:{rock:[3,22,37,58],stump:[38,20,54,60],leaves:[57,34,80,60],bench:[82,24,100,56]}},
+ {img:'v27_s3',ans:'grass',say:"It's in the grass!",icon:'img/it_frog.png',spots:{lily:[0,64,22,88],grass:[32,30,55,80],bridge:[56,14,80,72],bush:[81,26,100,88]}}];
+async function ep27(){
+  const my=++runId; const alive=()=>my===runId; recStart(27);
+  setSlots(['img/it_ladybug.png','img/it_snail.png','img/it_frog.png']);
+  await show('v27_01'); await say('e27_m1'); await say('e27_m2');
+  let pend=waitTap(WALK27,'coco'); await say('e27_q');
+  while(true){ const el=await pend; if(!alive())return; if(el.dataset.name==='coco'){ spotsEl.innerHTML=''; ding(); break; } nope(el); pend=waitTap(WALK27,'coco'); await say('e27_no'); }
+  await say('e27_c1'); await yourTurn("Let's hold hands!"); await say('e27_i1'); await say('e27_m3'); if(!alive())return;
+  if(!await hideFind(HIDE27,'e27_where',['e24_no1','e24_no2'],'e27_q_','e27_y_',sc=>sc.icon,alive)) return;
+  await show('v27_end'); confetti(140); await say('e27_n1'); await say('e27_i2'); await say('e27_m4');
+  await say('n08'); markDone(27); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const BENTO={rice:[6,36,28,80],egg:[29,20,44,58],broccoli:[44,12,58,40],carrot:[58,12,73,42],fish:[47,42,74,66]};
+async function ep28(){
+  const my=++runId; const alive=()=>my===runId; recStart(28);
+  setSlots(['img/it_riceball.png','img/it_egg.png','img/f_carrot.png','img/it_fish.png','img/it_broccoli.png']);
+  await show('v28_01'); await say('e28_n1'); await say('e28_m1'); await yourTurn("Let's eat!"); if(!alive())return;
+  await show('v28_02'); await say('e28_i1');
+  const left={...BENTO};
+  for(const f of ['rice','egg','carrot','fish']){
+    let pend=waitTap(left,f); await say('e28_q_'+f);
+    while(true){ const el=await pend; if(!alive())return;
+      if(el.dataset.name===f){ await flyGem(el,`img/${f==='carrot'?'f_carrot':'it_'+(f==='rice'?'riceball':f)}.png`); delete left[f]; spotsEl.innerHTML=''; await say('e28_yum',{free:true}); break; }
+      nope(el); pend=waitTap(left,f); await say('e28_no'); }
+  }
+  if(!alive())return; await say('e28_i2');
+  const cg=courage('💗 ONE BITE!',6,BENTO.broccoli); await say('e28_c1',{free:true}); await cg; if(!alive())return;
+  await say('e28_h1'); const br=addSpot('broccoli',BENTO.broccoli); br.style.pointerEvents='none'; await flyGem(br,'img/it_broccoli.png'); spotsEl.innerHTML='';
+  await show('v28_end'); confetti(140); await say('e28_h2'); await say('e28_e1'); await yourTurn('I can try!'); await say('e28_m2'); await yourTurn('Thank you for the food!');
+  await say('n08'); markDone(28); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const BLANKET29=[60,50,80,85];
+async function ep29(){
+  const my=++runId; const alive=()=>my===runId; recStart(29);
+  setSlots(Array(5).fill('img/a_sheep.png'));
+  await show('v29_01'); await say('e29_n1'); await say('e29_m1'); await say('e29_i1'); await say('e29_n2'); if(!alive())return;
+  const bl=waitTap({blanket:BLANKET29},'blanket',3000); await say('e29_q1'); await bl; if(!alive())return; spotsEl.innerHTML=''; boomAt(70,65,'💗'); ding();
+  const b=document.createElement('div'); b.className='charge'; b.innerHTML='<div class="big">🐑 SHEEP!</div>';
+  const counted=new Promise(res=>{ let k=0; b.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=5)return; k++;
+      const s=document.createElement('img'); s.src='img/a_sheep.png'; s.className='sheepj'; stage.append(s);
+      s.animate([{left:'-8%',transform:'translate(-50%,-50%)'},{left:'50%',transform:'translate(-50%,-170%)'},{left:'108%',transform:'translate(-50%,-50%)'}],{duration:1400,easing:'linear'}).finished.then(()=>s.remove());
+      slots[k-1].classList.add('on'); say('k'+k,{free:true}); if(k===5) setTimeout(()=>{ b.remove(); res(); },1500); }; });
+  say('e29_q2',{free:true}); stage.append(b); await counted; if(!alive())return;
+  await say('e29_m2'); await say('e29_i2');
+  await show('v29_02'); await say('e29_n3'); await yourTurn('Sweet dreams!');
+  await say('n08'); markDone(29); await button('🏠 MORE ADVENTURES'); if(alive()) goHome();
+}
+
+const BEN30=[34,28,57,94];
+async function ep30(){
+  const my=++runId; const alive=()=>my===runId; recStart(30);
+  setSlots([]);
+  await show('v30_01'); stageShake(); await say('e30_n1'); await say('e30_e1'); await say('e30_i1');
+  while(true){ const pend=choose([['💬 ARE YOU OKAY?','gold'],['😂 LAUGH','red'],['🚶 WALK AWAY','']]); await say('e30_q',{free:true}); const i=await pend; if(!alive())return;
+    if(i===0) break; await say('e30_no'); }
+  await say('e30_h1'); await yourTurn('Are you okay?');
+  const tr=tray([['crayons','img/it_crayons.png'],['bandage','img/it_bandage.png'],['ball','img/it_ball.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  if(!await pickItems(tr,['bandage'],'e30_q2','e30_no2',BEN30)||!alive()) return; tr.remove();
+  await show('v30_02'); confetti(80); await say('e30_e2'); await say('e30_i2'); if(!alive())return;
+  await show('v30_03'); await say('e30_n2'); await say('e30_b1'); await say('e30_h2'); await say('e30_b2'); await say('e30_h3'); await yourTurn('I love school!');
+  await show('v30_end'); confetti(160); await say('e30_c1'); await say('e30_m1'); await say('e30_h4'); await yourTurn('See you tomorrow!'); await say('e30_n3');
+  await say('n08'); markDone(30); await button('🏆 HOME'); if(alive()) goHome();
+}
 
 /* ================= VILLAGE 16-20 ================= */
 const V16WHO={pip:[27,28,46,92],hoppy:[55,36,75,92]};
@@ -2274,7 +2653,7 @@ async function epA3(){
 /* ---------------- review book ---------------- */
 let BOOK=null, bkEp=0, bkPage=0, bkRun=0;
 fetch('book.json').then(r=>r.json()).then(j=>{ BOOK=j; document.querySelectorAll('.ep .bk').forEach(e=>{ if(!j[e.dataset.bk]) e.remove(); }); }).catch(()=>{ document.querySelectorAll('.ep .bk').forEach(e=>e.remove()); });
-const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday',11:'Wash Your Hands',12:'The Village Shop',13:'Bedtime',14:'Rainy Day',15:'Plant a Garden',16:"Let's Share",17:'Stop, Look, Listen',18:'Craft a Table',19:'Hoppy Is Sick',20:'A New Neighbor',a1:'The Lava Titan',a2:'Run! Jump!',a3:'Hit It!',L1:'No Snow?',L2:'The Fish Need Help',L3:'The Explorer',L4:'To the Volcano',L5:"Shh! Don't Wake Him",L6:'The Titan Wakes',L7:'The Old Book',L8:'The Crystal Cave',L9:'Run! Jump!',L10:'The Lava Gate',L11:'Round One',L12:'The Final Battle'};
+const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday',11:'Wash Your Hands',12:'The Village Shop',13:'Bedtime',14:'Rainy Day',15:'Plant a Garden',16:"Let's Share",17:'Stop, Look, Listen',18:'Craft a Table',19:'Hoppy Is Sick',20:'A New Neighbor',21:'First Day',22:'Shoes Off!',23:'Can I Play?',24:'Clean Up Time',25:'Teacher Says',26:'Sing Together',27:'Walk to the Park',28:'Lunch Time',29:'Nap Time',30:'See You Tomorrow',a1:'The Lava Titan',a2:'Run! Jump!',a3:'Hit It!',L1:'No Snow?',L2:'The Fish Need Help',L3:'The Explorer',L4:'To the Volcano',L5:"Shh! Don't Wake Him",L6:'The Titan Wakes',L7:'The Old Book',L8:'The Crystal Cave',L9:'Run! Jump!',L10:'The Lava Gate',L11:'Round One',L12:'The Final Battle'};
 function openBook(n){ if(!BOOK||!BOOK[n]) return; bkEp=n; bkPage=0; $('#book').style.display='flex'; $('#bkTitle').textContent=TITLES[n]; renderPage(); }
 function renderPage(){ bkRun++; stopAudio(); const pages=BOOK[bkEp], pg=pages[bkPage];
   $('#bkImg').src=`img/${pg.img}.webp`; $('#bkPg').textContent=`${bkPage+1} / ${pages.length}`;
@@ -2304,12 +2683,12 @@ function tick(){ cx.clearRect(0,0,cv.width,cv.height); parts.forEach(p=>{p.x+=p.
   parts=parts.filter(p=>p.life>0&&p.y<cv.height+40); if(parts.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height); }
 
 /* ---------------- start ---------------- */
-document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); const EPS=({16:ep16,17:ep17,18:ep18,19:ep19,20:ep20,11:ep11,12:ep12,13:ep13,14:ep14,15:ep15,1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10,a1:epA1,a2:epA2,a3:epA3,L1:epL1,L2:epL2,L3:epL3,L4:epL4,L5:epL5,L6:epL6,L7:epL7,L8:epL8,L9:epL9,L10:epL10,L11:epL11,L12:epL12}); preloadFor(EPS[c.dataset.ep]); EPS[c.dataset.ep](); });
+document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); const EPS=({21:ep21,22:ep22,23:ep23,24:ep24,25:ep25,26:ep26,27:ep27,28:ep28,29:ep29,30:ep30,16:ep16,17:ep17,18:ep18,19:ep19,20:ep20,11:ep11,12:ep12,13:ep13,14:ep14,15:ep15,1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10,a1:epA1,a2:epA2,a3:epA3,L1:epL1,L2:epL2,L3:epL3,L4:epL4,L5:epL5,L6:epL6,L7:epL7,L8:epL8,L9:epL9,L10:epL10,L11:epL11,L12:epL12}); preloadFor(EPS[c.dataset.ep]); EPS[c.dataset.ep](); });
 function goHome(){ runId++; stopAudio(); $('#turn').style.display='none'; $('#choice').classList.add('hide'); $('#count').style.display='none';
-  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop,.hero,.rock,.danger,.boom,.dodgebar,.charge,.hp,.slash,.thermo,.fishy,.steam,.bagov,.hopper,.num,.dark,.sneakbar,.sneaker,.zzz,.critter,.wallb,.flame,.slime,.keyhole,.coldhand,.bunny,.whiteflash,.germ,.drip,.coin,.night,.star,.hole,.seed,.rbrow,.dayn,.ballov,.slbar,.mcart,.benchp').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
+  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop,.hero,.rock,.danger,.boom,.dodgebar,.charge,.hp,.slash,.thermo,.fishy,.steam,.bagov,.hopper,.num,.dark,.sneakbar,.sneaker,.zzz,.critter,.wallb,.flame,.slime,.keyhole,.coldhand,.bunny,.whiteflash,.germ,.drip,.coin,.night,.star,.hole,.seed,.rbrow,.dayn,.ballov,.slbar,.mcart,.benchp,.heartfly,.stackb,.actbar,.sheepj').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
 $('#home').onclick=goHome;
 function markDone(n){ try{localStorage.setItem('bv-done-'+n,'1')}catch(e){} }
-function showDone(){ [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,'a2','a3','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11','L12'].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} const el=$('#done'+n); if(el) el.textContent=d?'⭐':''; }); }
+function showDone(){ [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,'a2','a3','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11','L12'].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} const el=$('#done'+n); if(el) el.textContent=d?'⭐':''; }); }
 showDone();
 // load only what an episode needs, when it starts (the menu stays fast however many episodes there are)
 const _pre=new Set();
