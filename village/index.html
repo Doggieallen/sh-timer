@@ -23,7 +23,7 @@ html,body{margin:0;height:100%;background:#2b3a2b;overflow:hidden;font-family:Fr
 .btn-ic{width:56px;justify-content:center;font-size:28px;cursor:pointer}
 #gems{gap:4px}
 .slot{width:40px;height:44px;border-radius:8px;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:transform .3s}
-.slot img{width:34px;opacity:.18;filter:grayscale(1)}
+.slot img{width:34px;max-height:38px;object-fit:contain;opacity:.18;filter:grayscale(1)}
 .slot.on img{opacity:1;filter:none;animation:pop .5s}
 .slot.on{background:rgba(63,191,63,.25)}
 @keyframes pop{0%{transform:scale(.3)}60%{transform:scale(1.4)}100%{transform:scale(1)}}
@@ -273,6 +273,29 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 .actbar{position:absolute;left:0;right:0;bottom:3%;display:flex;justify-content:center;gap:10px;z-index:12;pointer-events:none}
 .actbar .big{pointer-events:auto;font-size:21px;padding:12px 14px}
 .sheepj{position:absolute;width:10%;top:60%;transform:translate(-50%,-50%);z-index:14;pointer-events:none}
+.dr.dk2{position:absolute;inset:0;z-index:11;pointer-events:none}
+.dr.blowy{position:absolute;width:9%;z-index:12;cursor:pointer;touch-action:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.3));animation:blowy 8s linear infinite}
+@keyframes blowy{0%{left:104%;transform:translateY(0) rotate(0)}25%{transform:translateY(-30%) rotate(-180deg)}50%{transform:translateY(10%) rotate(-360deg)}75%{transform:translateY(-20%) rotate(-540deg)}100%{left:-14%;transform:translateY(0) rotate(-720deg)}}
+.dr.balsp{position:absolute;width:13%;z-index:9;pointer-events:none;transform:translate(-50%,-100%);transition:top .4s ease-out;filter:drop-shadow(0 10px 0 rgba(0,0,0,.2))}
+.dr.cloudob{position:absolute;width:17%;z-index:10;pointer-events:none;transform:translate(-50%,-50%)}
+.dr.birdfly{position:absolute;width:5.5%;z-index:9;pointer-events:none}
+.dr.updown{position:absolute;right:3%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:18px;z-index:12}
+.dr.updown .big{font-size:28px;padding:14px 22px;background:#3a3fb0;border-bottom-color:#20237a}
+.dr.craft{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4%;padding:2%;background:#8b6a43;border:6px solid #5a4126;border-radius:12px;z-index:11;box-sizing:border-box}
+.dr.craft i{background:#c6a77a;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.dr.craft i.want{outline:4px dashed #fff;outline-offset:-8px;animation:hint 1.2s infinite}
+.dr.craft i img{width:85%}
+.dr.craft .rodbig{grid-column:1/4;grid-row:1/4;height:100%;width:100%;object-fit:contain;animation:pop .5s}
+.dr.rodp{position:absolute;width:3.2%;z-index:9;pointer-events:none;transform:translate(-50%,-100%)}
+.dr.bcell{position:absolute;aspect-ratio:1;z-index:9;pointer-events:none;border:3px dashed rgba(255,255,255,.75);border-radius:6px;box-sizing:border-box}
+.dr.bcell.on{border:none}.dr.bcell img{width:100%;display:block}
+.dr.bcell.next{border-color:#ffe14d;animation:hint 1.2s infinite;background:rgba(255,225,77,.2)}
+.dr.boltx{position:absolute;font-size:80px;z-index:12;cursor:pointer;touch-action:none;animation:boltp .6s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px #8fd6ff)}
+@keyframes boltp{from{transform:translate(-50%,-50%) scale(1)}to{transform:translate(-50%,-50%) scale(1.25)}}
+.dr.crysoff{position:absolute;z-index:9;pointer-events:none;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(60,64,74,.92) 0,rgba(46,50,58,.85) 45%,rgba(30,32,40,0) 70%);display:flex;align-items:center;justify-content:center;font-size:34px;filter:grayscale(1) brightness(.8)}
+.dr.laundry{position:absolute;width:6%;z-index:9;pointer-events:none;transform:translateX(-50%);transform-origin:50% 0}
+.dr.lampg{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;z-index:9;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,250,200,.95) 0,rgba(255,210,80,.7) 25%,rgba(255,190,60,0) 70%);mix-blend-mode:screen}
+.boss.dragon{border-color:rgba(90,170,255,.6)}
 </style>
 </head>
 <body>
@@ -352,8 +375,26 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
       <div class="ep" data-ep="L11"><img src="img/th/t11_01.webp" alt=""><div><span><b>11</b> Round One</span><span><span class="bk" data-bk="L11">📖</span><span class="done" id="doneL11"></span></span></div></div>
       <div class="ep" data-ep="L12"><img src="img/th/t12_01.webp" alt=""><div><span><b>12</b> Final Battle</span><span><span class="bk" data-bk="L12">📖</span><span class="done" id="doneL12"></span></span></div></div>
     </div></div>
+    <div class="boss dragon hide"><div class="bh">⚡ BOSS 2 · THUNDER DRAGON</div><div class="row">
+      <div class="ep" data-ep="D1"><img src="img/th/d1_02.webp" alt=""><div><span><b>1</b> Dark Clouds</span><span><span class="bk" data-bk="D1">📖</span><span class="done" id="doneD1"></span></span></div></div>
+      <div class="ep" data-ep="D2"><img src="img/th/d2_end.webp" alt=""><div><span><b>2</b> Lights Out</span><span><span class="bk" data-bk="D2">📖</span><span class="done" id="doneD2"></span></span></div></div>
+      <div class="ep" data-ep="D3"><img src="img/th/d3_02.webp" alt=""><div><span><b>3</b> The Blue Egg</span><span><span class="bk" data-bk="D3">📖</span><span class="done" id="doneD3"></span></span></div></div>
+      <div class="ep" data-ep="D4"><img src="img/th/d4_02.webp" alt=""><div><span><b>4</b> Telescope</span><span><span class="bk" data-bk="D4">📖</span><span class="done" id="doneD4"></span></span></div></div>
+    </div><div class="row">
+      <div class="ep" data-ep="D5"><img src="img/th/d5_01.webp" alt=""><div><span><b>5</b> Lightning Rods</span><span><span class="bk" data-bk="D5">📖</span><span class="done" id="doneD5"></span></span></div></div>
+      <div class="ep" data-ep="D6"><img src="img/th/d6_01.webp" alt=""><div><span><b>6</b> Attack!</span><span><span class="bk" data-bk="D6">📖</span><span class="done" id="doneD6"></span></span></div></div>
+      <div class="ep" data-ep="D7"><img src="img/th/d7_03.webp" alt=""><div><span><b>7</b> Balloon</span><span><span class="bk" data-bk="D7">📖</span><span class="done" id="doneD7"></span></span></div></div>
+      <div class="ep" data-ep="D8"><img src="img/th/d8_02.webp" alt=""><div><span><b>8</b> Up in the Sky</span><span><span class="bk" data-bk="D8">📖</span><span class="done" id="doneD8"></span></span></div></div>
+    </div><div class="row">
+      <div class="ep" data-ep="D9"><img src="img/th/d9_02.webp" alt=""><div><span><b>9</b> Cloud Bridge</span><span><span class="bk" data-bk="D9">📖</span><span class="done" id="doneD9"></span></span></div></div>
+      <div class="ep" data-ep="D10"><img src="img/th/d10_end.webp" alt=""><div><span><b>10</b> Dragon's Room</span><span><span class="bk" data-bk="D10">📖</span><span class="done" id="doneD10"></span></span></div></div>
+      <div class="ep" data-ep="D11"><img src="img/th/d11_01.webp" alt=""><div><span><b>11</b> Round One</span><span><span class="bk" data-bk="D11">📖</span><span class="done" id="doneD11"></span></span></div></div>
+      <div class="ep" data-ep="D12"><img src="img/th/d12_03.webp" alt=""><div><span><b>12</b> Final Battle</span><span><span class="bk" data-bk="D12">📖</span><span class="done" id="doneD12"></span></span></div></div>
+    </div><div class="row">
+      <div class="ep" data-ep="D13"><img src="img/th/d13_03.webp" alt=""><div><span><b>13</b> 🌈 Rainbow Day</span><span><span class="bk" data-bk="D13">📖</span><span class="done" id="doneD13"></span></span></div></div>
+    </div></div>
     <div class="locks">
-      <div class="lock"><img src="img/th/adv_dragon.webp" alt=""><span class="pad">🔒</span><div class="t">⚡ BOSS 2 · THUNDER DRAGON</div></div>
+      <div class="lock" id="dragonLock"><img src="img/th/adv_dragon.webp" alt=""><span class="pad">🔒</span><div class="t">⚡ BOSS 2 · THUNDER DRAGON</div></div>
       <div class="lock"><div class="qm">❓</div><span class="pad">🔒</span><div class="t">BOSS 3 · ???</div></div>
       <div class="lock"><div class="qm">❓</div><span class="pad">🔒</span><div class="t">BOSS 4 · ???</div></div>
     </div>
@@ -374,7 +415,7 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 
 <script>
 /* ---------------- data ---------------- */
-const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP',T:'TITAN',L:'LITTLE T',R:'REX',S:'SLIME',G:'GERMS',C:'COCO',I:'💭 HOPPY',M:'MISS LILY',E:'BEN'};
+const NAMES={N:'✨',B:'BOBO',H:'HOPPY',P:'PIP',T:'TITAN',L:'LITTLE T',R:'REX',S:'SLIME',G:'GERMS',C:'COCO',I:'💭 HOPPY',M:'MISS LILY',E:'BEN',D:'THUNDER DRAGON',Y:'SPARKY'};
 const L={ // id: [speaker, text]
 n01:['N',"This is Bobo."],n01b:['N',"Tap Bobo!"],b01:['B',"Hi! I'm Bobo!"],
 b02:['B',"Oh no! My emeralds are gone!"],n02:['N',"Tap the chest."],n03:['N',"The chest is empty."],
@@ -1151,7 +1192,247 @@ e30_h3:["H", "I love school!"],
 e30_c1:["C", "Bye-bye, Hoppy!"],
 e30_m1:["M", "See you tomorrow, Hoppy!"],
 e30_h4:["H", "See you tomorrow!"],
-e30_n3:["N", "Hoppy loves school. See you tomorrow!"]
+e30_n3:["N", "Hoppy loves school. See you tomorrow!"],
+d1_n1:["N", "It's a sunny day in Block Village."],
+d1_p1:["P", "Picnic time! Yay!"],
+d1_h1:["H", "Yummy! I love cake!"],
+d1_c1:["C", "The sun is so warm!"],
+d1_n2:["N", "But look at the mountain. What is that? Tap it!"],
+d1_b1:["B", "Dark clouds! A storm is coming!"],
+d1_n3:["N", "Whoosh! The wind blows the picnic away! Catch the food! Tap, tap!"],
+d1_p2:["P", "It's raining! Where do we go?"],
+d1_q:["N", "Under the tree, or into the house?"],
+d1_tree:["N", "No! Trees are not safe in a storm. Lightning can hit them!"],
+d1_house:["N", "Yes! Go inside! The house is safe."],
+d1_run:["N", "Run to the house! Tap the door!"],
+d1_n4:["N", "Everybody is safe inside."],
+d1_b2:["B", "When you see lightning, count with me! Tap the numbers!"],
+d1_boom:["N", "Boom! Thunder!"],
+d1_n5:["N", "Look at the window! Look at the sky!"],
+d1_h2:["H", "Eek! A big shadow!"],
+d1_p3:["P", "What was that?"],
+d1_n6:["N", "Something big is in the storm."],
+d2_n1:["N", "That night, the storm is still here."],
+d2_p1:["P", "I don't like thunder."],
+d2_b1:["B", "Don't worry. We are safe in the house."],
+d2_n2:["N", "Crash! Oh no! The lights are out!"],
+d2_h1:["H", "It's so dark! I'm scared!"],
+d2_b2:["B", "We need a flashlight. Where is it?"],
+d2_w1:["N", "Wait for the lightning. Then look! Where is the flashlight?"],
+d2_w2:["N", "Move the flashlight. Where are the candles?"],
+d2_w3:["N", "Where is Hoppy? Look carefully!"],
+d2_n4:["N", "Click! The flashlight is on! Touch the picture and look around!"],
+d2_no1:["N", "Not here. Look again!"],
+d2_no2:["N", "Hmm, no. Where is it?"],
+d2_q_bed:["N", "Under the bed?"],
+d2_q_chest:["N", "In the chest?"],
+d2_q_barrel:["N", "In the barrel?"],
+d2_q_window:["N", "By the window?"],
+d2_q_chair:["N", "Under the chair?"],
+d2_q_clock:["N", "By the clock?"],
+d2_q_pot:["N", "Behind the pot?"],
+d2_q_basket:["N", "In the basket?"],
+d2_q_curtain:["N", "Behind the curtain?"],
+d2_q_table:["N", "Under the table?"],
+d2_q_sofa:["N", "Behind the sofa?"],
+d2_q_door:["N", "By the door?"],
+d2_y_bed:["N", "Yes! The flashlight is under the bed!"],
+d2_y_pot:["N", "Yes! The candles are behind the pot!"],
+d2_y_sofa:["N", "Yes! Hoppy is behind the sofa!"],
+d2_h2:["H", "I was hiding. I was so scared!"],
+d2_b3:["B", "It's okay, Hoppy. We are together."],
+d2_d1:["D", "Where is it? Where is my..."],
+d2_p2:["P", "Who said that?"],
+d2_n6:["N", "Two big blue eyes, in the storm!"],
+d3_n1:["N", "The next morning, the sun is back!"],
+d3_b1:["B", "Oh no! The storm made a big mess."],
+d3_p1:["P", "Let's clean up together!"],
+d3_q:["N", "Pick up the sticks! Five sticks!"],
+d3_b2:["B", "Thank you! Good job!"],
+d3_h1:["H", "Look! Big puddles!"],
+d3_n2:["N", "Jump, Hoppy, jump! Splash!"],
+d3_h2:["H", "Splash! Splash! This is fun!"],
+d3_n3:["N", "What is that? Something is glowing in the leaves! Tap it!"],
+d3_h3:["H", "Ouch! It zapped me!"],
+d3_p2:["P", "It's an egg! A big blue egg!"],
+d3_b3:["B", "It's so cold. Let's keep it warm."],
+d3_q_blanket:["N", "What is warm? Give it a blanket!"],
+d3_q_hay:["N", "And some warm hay!"],
+d3_no:["N", "Brr! That's cold! Try again!"],
+d3_n4:["N", "The egg is warm now. It glows!"],
+d3_h4:["H", "It's moving! Wiggle, wiggle!"],
+d3_p3:["P", "Whose egg is this?"],
+d3_n5:["N", "Hmm. Where is the mommy or the daddy?"],
+d4_n1:["N", "Look who is here!"],
+d4_r1:["R", "Hello, friends! I saw the big storm."],
+d4_r2:["R", "Look in my telescope. Let's look at the mountain!"],
+d4_n2:["N", "Touch the picture and move the telescope!"],
+d4_q_castle:["N", "Find the castle!"],
+d4_q_falls:["N", "Find the waterfall!"],
+d4_q_dragon:["N", "Now find something big and blue!"],
+d4_y_castle:["R", "Yes! A castle on the mountain!"],
+d4_y_falls:["R", "Wow! A big waterfall!"],
+d4_y_dragon:["R", "That's the Thunder Dragon!"],
+d4_d1:["D", "Roar!"],
+d4_h1:["H", "He is so big!"],
+d4_r3:["R", "He makes the storms. And he is very angry."],
+d4_p1:["P", "Why is he angry?"],
+d4_r4:["R", "I don't know. But we must keep the village safe."],
+d4_b1:["B", "How?"],
+d4_r5:["R", "We need lightning rods!"],
+d4_n3:["N", "What is a lightning rod? Let's find out!"],
+d5_n1:["N", "Rex takes everyone to the copper cave."],
+d5_r1:["R", "A lightning rod is made of copper. Look! Orange blocks!"],
+d5_q:["N", "Find the copper! Hit it three times!"],
+d5_y:["R", "Copper! Good job!"],
+d5_r2:["R", "Now let's make a lightning rod. Put the copper in a line!"],
+d5_q_cu:["N", "Tap the copper!"],
+d5_p1:["P", "We made a lightning rod!"],
+d5_b1:["B", "Let's put the rods on the roofs! Tap the roofs!"],
+d5_n2:["N", "Here comes the storm!"],
+d5_n3:["N", "Zap! The rods catch the lightning!"],
+d5_h1:["H", "Our houses are safe!"],
+d5_d1:["D", "Grrr! Give it back! Give it back!"],
+d5_p2:["P", "Give what back?"],
+d5_n4:["N", "What does the dragon want?"],
+d6_n1:["N", "The Thunder Dragon is here!"],
+d6_d1:["D", "Where is it? I will find it!"],
+d6_n2:["N", "Whoosh! Big wind! Hold on, Hoppy! Tap fast!"],
+d6_h1:["H", "Help! The wind is so strong!"],
+d6_h2:["H", "Phew! Thank you!"],
+d6_n3:["N", "Shh! The dragon is at the barn."],
+d6_d2:["D", "Sniff, sniff. I can smell it."],
+d6_n4:["N", "Look! The egg is glowing!"],
+d6_n5:["N", "Zap! The lightning rod! The dragon flies away."],
+d6_p1:["P", "The dragon wants the egg!"],
+d6_h3:["H", "It's his baby!"],
+d6_b1:["B", "He is not bad. He is a sad daddy."],
+d6_r1:["R", "Then let's take the egg home!"],
+d6_p2:["P", "To Thunder Mountain!"],
+d6_n6:["N", "But Thunder Mountain is in the sky. How can we go up there?"],
+d7_r1:["R", "I have an idea! A hot air balloon!"],
+d7_p1:["P", "A balloon? Wow!"],
+d7_q_basket:["R", "First, we need a big basket."],
+d7_q_cloth:["R", "Now, a big cloth for the balloon."],
+d7_q_rope:["R", "And a long rope!"],
+d7_n1:["N", "Let's build it! Tap, tap, tap!"],
+d7_b1:["B", "It's ready! But it needs hot air."],
+d7_h1:["H", "Hot air? We need fire!"],
+d7_p2:["P", "I know! Let's call Little T!"],
+d7_l1:["L", "Hi, friends! I can make fire!"],
+d7_n2:["N", "Tap fast! Make hot air!"],
+d7_n3:["N", "The balloon is big now!"],
+d7_l2:["L", "Bye-bye! Be careful!"],
+d7_n4:["N", "Up, up, up they go!"],
+d8_n1:["N", "The balloon flies high in the sky."],
+d8_h1:["H", "Wow! The houses are so small!"],
+d8_p1:["P", "I can touch the clouds!"],
+d8_q_birds:["N", "Look! Birds! How many birds?"],
+d8_y:["N", "Yes! Four birds! Hello, birds!"],
+d8_no:["N", "Count again! Look!"],
+d8_n2:["N", "Oh no! Storm clouds! Go up or down!"],
+d8_ok:["N", "Good! You missed the cloud!"],
+d8_zap:["N", "Zap! Oops! Try again!"],
+d8_r1:["R", "Look! There it is!"],
+d8_n3:["N", "Thunder Mountain! The dragon's home."],
+d8_b1:["B", "Hold the egg tight, everyone."],
+d9_n1:["N", "The balloon lands on Thunder Mountain."],
+d9_r1:["R", "Look! There is no bridge!"],
+d9_h1:["H", "How can we go across?"],
+d9_p1:["P", "Let's make a bridge! Look at the colors!"],
+d9_q:["N", "White, blue, white, blue. What comes next?"],
+d9_no:["N", "Hmm. White, blue, white, blue. Try again!"],
+d9_n2:["N", "The bridge is ready! Let's go!"],
+d9_n4:["N", "Whoosh! The wind! Hold on tight! Tap fast!"],
+d9_r2:["R", "The dragon's castle!"],
+d9_n3:["N", "Knock on the door! Knock, knock, knock!"],
+d9_p2:["P", "It's open! Let's go in, quietly."],
+d10_n1:["N", "Inside the castle, it's very quiet."],
+d10_r1:["R", "Shh! The dragon is not home."],
+d10_h1:["H", "Look! Little things everywhere!"],
+d10_w1:["N", "Where is the little blanket?"],
+d10_w2:["N", "Where is the little ball?"],
+d10_w3:["N", "Where is the toy dragon?"],
+d10_no1:["N", "Not here! Look again!"],
+d10_no2:["N", "Hmm, not there!"],
+d10_q_window:["N", "By the window?"],
+d10_q_chair:["N", "Behind the chair?"],
+d10_q_chest:["N", "In the chest?"],
+d10_q_pillar:["N", "Behind the pillar?"],
+d10_q_barrels:["N", "In the barrels?"],
+d10_q_rug:["N", "Under the rug?"],
+d10_q_pot:["N", "In the pot?"],
+d10_q_shelf:["N", "On the shelf?"],
+d10_q_lamp:["N", "By the lamp?"],
+d10_q_pillow:["N", "Behind the pillow?"],
+d10_q_box:["N", "In the box?"],
+d10_y_chair:["N", "Yes! A little blanket, behind the chair!"],
+d10_y_rug:["N", "Yes! A little ball, under the rug!"],
+d10_y_pillow:["N", "Yes! A toy dragon, behind the pillow!"],
+d10_p1:["P", "A blanket, a ball, a toy dragon..."],
+d10_b1:["B", "These are baby toys!"],
+d10_h2:["H", "The dragon is waiting for his baby!"],
+d10_n2:["N", "Here is the nest. It's empty."],
+d10_p2:["P", "Let's put the egg in the nest!"],
+d10_d1:["D", "Stop! You took my egg!"],
+d10_b2:["B", "No, no! We want to give it back!"],
+d10_d2:["D", "Grrr! I'm so angry!"],
+d10_r2:["R", "Look at his wings! Red crystals!"],
+d10_r3:["R", "The red crystals make him angry. He can't hear us!"],
+d10_n3:["N", "Get ready. It's time for the big battle!"],
+d11_d1:["D", "Give me my egg!"],
+d11_p1:["P", "We want to help you! Get ready!"],
+d11_n1:["N", "Break the red crystals! Then he can hear us!"],
+d11_att:["D", "Thunder bolt!"],
+d11_q:["N", "Hit the red crystal!"],
+d11_hit1:["D", "Ouch! My wing!"],
+d11_hit2:["D", "Grrr! Stop that!"],
+d11_d2:["D", "Thunder power!"],
+d11_n2:["N", "Big lightning! Bobo, use the rod! Tap fast!"],
+d11_b1:["B", "I got it! The rod catches the lightning!"],
+d11_r1:["R", "Two more crystals! We can do it!"],
+d11_n3:["N", "The final battle is next!"],
+d12_d1:["D", "Thunder storm! Maximum power!"],
+d12_n1:["N", "Everyone, work together!"],
+d12_q1:["N", "Bobo, catch the lightning! Tap the bolts!"],
+d12_q2:["N", "Hoppy, jump! Jump around!"],
+d12_d2:["D", "Hey! Stop jumping, little bunny!"],
+d12_q3:["N", "Pip, power up the sword!"],
+d12_q4:["N", "Hit the last red crystals!"],
+d12_p1:["P", "Take that!"],
+d12_n2:["N", "The red crystals are gone. The storm stops."],
+d12_d3:["D", "Oh, my head. What happened?"],
+d12_b1:["B", "Here. This is your egg. We kept it warm."],
+d12_n3:["N", "Look! The egg is cracking! Tap the egg!"],
+d12_y1:["Y", "Papa!"],
+d12_d4:["D", "My baby! My little Sparky!"],
+d12_d5:["D", "Thank you, friends. I'm sorry about the storm."],
+d12_n4:["N", "The storm is over. Look! A rainbow!"],
+d12_p2:["P", "Hello, Sparky!"],
+d12_n5:["N", "Now the Thunder Dragon is our friend!"],
+d13_n1:["N", "A few days later, in Block Village."],
+d13_h1:["H", "Look! Our friends are here!"],
+d13_y1:["Y", "Hi, Hoppy! Let's play!"],
+d13_d1:["D", "We came to help!"],
+d13_b1:["B", "First, let's dry the clothes. They are wet from the rain."],
+d13_q_red:["N", "Hang up the red shirt!"],
+d13_q_blue:["N", "Hang up the blue shirt!"],
+d13_q_yellow:["N", "Hang up the yellow shirt!"],
+d13_no:["N", "Not that color! Try again!"],
+d13_d2:["D", "I can help! I can make wind! Tap fast!"],
+d13_p1:["P", "Wow! The clothes are dry!"],
+d13_n2:["N", "It's evening. The lamps are dark."],
+d13_y2:["Y", "I can help! Zap, zap! Tap the lamps!"],
+d13_h2:["H", "Thank you, Sparky!"],
+d13_n3:["N", "And now, the picnic! The picnic from the stormy day!"],
+d13_p2:["P", "Picnic time again! Yay!"],
+d13_y3:["Y", "Hoppy, what is yummy?"],
+d13_q_cake:["H", "Here, Sparky! Try the cake!"],
+d13_y4:["Y", "Yummy! I love cake!"],
+d13_n4:["N", "The stars come out. Sparky is sleepy."],
+d13_y5:["Y", "Yawn. Good night, Hoppy."],
+d13_h3:["H", "Good night, Sparky. See you tomorrow!"],
+d13_n5:["N", "Block Village is happy again. The end!"]
 };
 const HAVE=new Set(["a1_b1", "a1_b2", "a1_h1", "a1_hit3", "a1_n1", "a1_n3", "a1_n4", "a1_n5", "a1_n6", "a1_no", "a1_p1", "a1_p2", "a1_p3", "a1_q_blue", "a1_q_red", "a1_q_yellow", "a1_t1", "a1_t2", "a1_y_blue", "a1_y_red", "a1_y_yellow", "a2_again", "a2_b1", "a2_blk", "a2_jump", "a2_left", "a2_n1", "a2_n2", "a2_n3", "a2_ok", "a2_ouch", "a2_p1", "a2_p2", "a2_right", "a2_t1", "a3_l1", "a3_n1", "a3_n2", "a3_n3", "a3_n4", "a3_n5", "a3_n6", "a3_n7", "a3_no", "a3_p1", "a3_p2", "a3_q_foot", "a3_q_hand", "a3_q_head", "a3_t1", "a3_t_att", "a3_t_foot", "a3_t_hand", "a3_t_head", "b01", "b02", "b03", "b04", "b05", "b06", "c1", "c2", "c3", "c4", "c5", "c_end", "c_h1", "c_m_dance", "c_m_jump", "c_m_run", "c_m_spin", "c_n1", "c_no_fly", "c_q_fly", "c_wrong", "c_y_dance", "c_y_jump", "c_y_run", "c_y_spin", "c_yes_fly", "c_you1", "c_you2", "d_b1", "d_h1", "d_h_boots", "d_h_coat", "d_h_hat", "d_h_mitt", "d_n1", "d_n2", "d_n3", "d_no", "d_p1", "d_p2", "d_sun", "d_y_boots", "d_y_coat", "d_y_hat", "d_y_mitt", "e11_b1", "e11_b2", "e11_b3", "e11_g1", "e11_g2", "e11_h1", "e11_n1", "e11_n2", "e11_n3", "e11_n4", "e11_n6", "e11_n7", "e11_n8", "e11_no", "e11_p1", "e11_p2", "e11_p3", "e11_p4", "e12_b1", "e12_b2", "e12_h1", "e12_h2", "e12_h_apple", "e12_h_ok", "e12_h_three", "e12_h_two", "e12_h_yw", "e12_n1", "e12_n2", "e12_n3", "e12_n4", "e12_no", "e12_nothx", "e12_p1", "e12_p_bread", "e12_p_milk", "e12_p_ty", "e12_pay", "e12_q_bread", "e12_q_milk", "e12_yes", "e13_b1", "e13_b2", "e13_b3", "e13_n1", "e13_n2", "e13_n3", "e13_n4", "e13_n5", "e13_n6", "e13_n7", "e13_no", "e13_p1", "e13_p2", "e13_p3", "e13_q", "e14_b1", "e14_first", "e14_h1", "e14_n1", "e14_n2", "e14_n3", "e14_next", "e14_no", "e14_no2", "e14_p1", "e14_p2", "e14_p3", "e14_q_boots", "e14_q_coat", "e14_q_umbrella", "e15_b1", "e15_b2", "e15_b3", "e15_b4", "e15_h1", "e15_n1", "e15_n2", "e15_n3", "e15_n4", "e15_n5", "e15_p1", "e16_b1", "e16_b2", "e16_h1", "e16_h2", "e16_h3", "e16_n1", "e16_n2", "e16_no", "e16_p1", "e16_p2", "e16_q_barrow", "e16_q_box", "e16_q_chair", "e16_q_closet", "e16_q_curtain", "e16_q_doghouse", "e16_q_hoppy", "e16_q_pillow", "e16_q_pip", "e16_q_plant", "e16_q_pot", "e16_q_rug", "e16_q_sofa", "e16_q_tree", "e16_where", "e16_y_barrow", "e16_y_curtain", "e16_y_pillow", "e17_b1", "e17_b2", "e17_cart", "e17_clear", "e17_h1", "e17_n1", "e17_n2", "e17_no", "e17_p1", "e17_q_go", "e17_q_left", "e17_q_listen", "e17_q_right", "e17_q_stop", "e17_quiet", "e18_b1", "e18_b2", "e18_b3", "e18_b5", "e18_b6", "e18_b7", "e18_n1", "e18_n2", "e18_p1", "e18_p2", "e19_b1", "e19_b2", "e19_b3", "e19_h1", "e19_h2", "e19_h_head", "e19_h_tummy", "e19_n1", "e19_n2", "e19_n3", "e19_n4", "e19_no", "e19_no2", "e19_p1", "e19_q_head", "e19_q_soup", "e19_q_tummy", "e19_q_water", "e20_b1", "e20_c1", "e20_c2", "e20_c3", "e20_c4", "e20_h1", "e20_n1", "e20_n2", "e20_n3", "e20_p1", "e20_p2", "e20_q", "e20_q1", "e20_q2", "e21_b1", "e21_b2", "e21_h1", "e21_h2", "e21_i1", "e21_i2", "e21_i3", "e21_i4", "e21_m1", "e21_m2", "e21_n1", "e21_n2", "e21_n3", "e21_n4", "e21_no", "e21_q_lunch", "e21_q_towel", "e21_q_water", "e22_c1", "e22_e1", "e22_i1", "e22_i2", "e22_i3", "e22_m1", "e22_m2", "e22_m3", "e22_n1", "e22_n2", "e22_no", "e22_no2", "e22_q_shoes", "e22_q_slip", "e22_y", "e23_away", "e23_c1", "e23_c2", "e23_e1", "e23_grab", "e23_h1", "e23_h2", "e23_i1", "e23_i2", "e23_i3", "e23_n1", "e23_q", "e23_q2", "e24_i1", "e24_m1", "e24_m2", "e24_n1", "e24_no1", "e24_no2", "e24_q_basket", "e24_q_box", "e24_q_chair", "e24_q_curtain", "e24_q_cushion", "e24_q_kitchen", "e24_q_piano", "e24_q_plant", "e24_q_shelf", "e24_q_slide", "e24_q_table", "e24_q_tent", "e24_where", "e24_y_box", "e24_y_cushion", "e24_y_table", "e25_c_clap", "e25_c_hands", "e25_c_jump", "e25_c_nose", "e25_c_turn", "e25_i1", "e25_i2", "e25_m1", "e25_m2", "e25_m3", "e25_n1", "e25_no", "e25_ok", "e26_c1", "e26_i1", "e26_i2", "e26_i3", "e26_m0", "e26_m1", "e26_m2", "e26_m3", "e26_n1", "e26_no", "e26_s_head", "e26_s_knees", "e26_s_shoulders", "e26_s_toes", "e26_song", "e27_c1", "e27_i1", "e27_i2", "e27_m1", "e27_m2", "e27_m3", "e27_m4", "e27_n1", "e27_no", "e27_q", "e27_q_bench", "e27_q_bridge", "e27_q_bush", "e27_q_fence", "e27_q_grass", "e27_q_leaf", "e27_q_leaves", "e27_q_lily", "e27_q_rock", "e27_q_stump", "e27_q_tulip", "e27_where", "e27_y_grass", "e27_y_leaf", "e27_y_rock", "e28_c1", "e28_e1", "e28_h1", "e28_h2", "e28_i1", "e28_i2", "e28_m1", "e28_m2", "e28_n1", "e28_no", "e28_q_carrot", "e28_q_egg", "e28_q_fish", "e28_q_rice", "e28_yum", "e29_i1", "e29_i2", "e29_m1", "e29_m2", "e29_n1", "e29_n2", "e29_n3", "e29_q1", "e29_q2", "e30_b1", "e30_b2", "e30_c1", "e30_e1", "e30_e2", "e30_h1", "e30_h2", "e30_h3", "e30_h4", "e30_i1", "e30_i2", "e30_m1", "e30_n1", "e30_n2", "e30_n3", "e30_no", "e30_no2", "e30_q", "e30_q2", "f_a_chick", "f_a_cow", "f_a_pig", "f_a_sheep", "f_again", "f_b1", "f_b2", "f_b3", "f_hop", "f_n1", "f_n2", "f_q_chick", "f_q_cow", "f_q_pig", "f_q_sheep", "f_s_chick", "f_s_cow", "f_s_pig", "f_s_sheep", "f_y_chick", "f_y_cow", "f_y_pig", "f_y_sheep", "g_coal", "g_gold", "g_iron", "g_stone", "h01", "h02", "h03", "h04", "h_coal", "h_diamond", "h_gold", "h_iron", "h_stone", "hno1", "hno2", "k1", "k2", "k3", "k4", "k5", "k6", "l10_b1", "l10_cool", "l10_n1", "l10_n2", "l10_n3", "l10_no", "l10_open", "l10_p1", "l10_q_big", "l10_q_circle", "l10_q_small", "l10_q_square", "l10_q_triangle", "l10_r1", "l10_r2", "l10_s1", "l11_a_jump", "l11_a_sword", "l11_a_water", "l11_b1", "l11_h1", "l11_n1", "l11_n2", "l11_no", "l11_p1", "l11_q_jump", "l11_q_sword", "l11_q_water", "l11_r1", "l11_r2", "l11_r3", "l11_t1", "l12_h1", "l12_l1", "l12_n1", "l12_n2", "l12_n3", "l12_p1", "l12_p2", "l12_q1", "l12_q2", "l12_q3", "l12_q4", "l12_r1", "l12_t1", "l12_t2", "l12_t3", "l1_b1", "l1_h1", "l1_h_boots", "l1_h_coat", "l1_h_hat", "l1_h_mitt", "l1_hot", "l1_look", "l1_n1", "l1_n2", "l1_n3", "l1_n4", "l1_n5", "l1_n6", "l1_n7", "l1_n8", "l1_no", "l1_ok", "l1_p1", "l1_p2", "l1_p3", "l1_p4", "l1_q", "l2_b1", "l2_b2", "l2_h1", "l2_h2", "l2_h3", "l2_n1", "l2_n2", "l2_n3", "l2_n4", "l2_n5", "l2_no", "l2_p1", "l2_p2", "l2_q_blue", "l2_q_green", "l2_q_orange", "l2_q_pink", "l2_q_yellow", "l2_swim", "l3_b1", "l3_h1", "l3_in", "l3_n1", "l3_n2", "l3_no", "l3_p1", "l3_q_forest", "l3_q_map", "l3_q_river", "l3_q_torch", "l3_q_village", "l3_q_volcano", "l3_q_water", "l3_r1", "l3_r2", "l3_r3", "l3_r4", "l3_r5", "l3_r6", "l3_silly", "l3_y_forest", "l3_y_river", "l3_y_village", "l3_y_volcano", "l4_b1", "l4_h1", "l4_h2", "l4_n1", "l4_n2", "l4_n3", "l4_n4", "l4_n5", "l4_no", "l4_p1", "l4_p2", "l4_p3", "l4_q", "l4_r1", "l4_r2", "l4_r3", "l4_y", "l5_b1", "l5_h1", "l5_h2", "l5_hmm", "l5_n1", "l5_n2", "l5_n3", "l5_n4", "l5_n5", "l5_ok", "l5_oops", "l5_p1", "l5_p2", "l5_p3", "l5_pshh", "l5_r1", "l5_r2", "l5_snore", "l5_stop", "l5_t1", "l5_tip", "l6_b1", "l6_h1", "l6_hide", "l6_n1", "l6_n2", "l6_n3", "l6_n4", "l6_n5", "l6_r1", "l6_t1", "l6_t2", "l7_b1", "l7_b2", "l7_barn", "l7_n1", "l7_n2", "l7_n3", "l7_n4", "l7_n5", "l7_n6", "l7_p1", "l7_p2", "l7_q_chick", "l7_q_cow", "l7_q_pig", "l7_q_sheep", "l7_q_sword", "l7_r1", "l7_r2", "l7_r3", "l8_n1", "l8_n2", "l8_p1", "l8_r1", "l8_r2", "l8_r3", "l9_n0", "l9_n2", "l9_r1", "m_again", "m_b1", "m_b2", "m_fix", "m_look", "m_n1", "m_n2", "m_ndoor", "m_nroof", "m_nwin", "m_open", "m_p1", "m_ycoal", "m_ydoor", "m_yemerald", "m_ypick", "m_yroof", "m_ywin", "n01", "n01b", "n02", "n03", "n04", "n05", "n06", "n07", "n08", "nwhere", "p_b1", "p_b2", "p_b3", "p_n1", "p_n2", "p_n3", "p_n4", "p_n5", "p_p1", "p_p2", "p_p3", "p_p4", "p_p5", "p_p6", "p_p8", "p_pick", "p_rod", "p_shovel", "q_barrel", "q_bed", "q_box", "q_bucket", "q_bush", "q_cart", "q_chest", "q_hay", "q_hole", "q_pot", "q_pumpkin", "q_rocks", "s_b1", "s_cake", "s_drag", "s_end", "s_h1", "s_h2", "s_laugh", "s_n1", "s_n2", "s_no", "s_nobrush", "s_p1", "s_thankb", "s_thankp", "s_thanks", "s_yapple", "s_ycake", "s_ycarrot", "s_ycookie", "s_yesbrush", "s_yesno", "t_b1", "t_b2", "t_b3", "t_go", "t_grass", "t_h1", "t_h2", "t_n1", "t_n2", "t_ng", "t_nr", "t_nw", "t_p1", "t_qboat", "t_qcart", "t_qhorse", "t_rails", "t_water", "t_yboat", "t_ycart", "t_yhorse", "turn", "v_apple", "v_boat", "v_boots", "v_bread", "v_cake", "v_carrot", "v_chicken", "v_coal", "v_coat", "v_cookie", "v_cow", "v_dance", "v_diamond", "v_gold", "v_hammer", "v_hat", "v_horse", "v_iron", "v_jump", "v_log", "v_milk", "v_minecart", "v_mittens", "v_pig", "v_plank", "v_run", "v_sheep", "v_spin", "v_stick", "w_c1", "w_c2", "w_c3", "w_c4", "w_c5", "w_c6", "w_h1", "w_n1", "w_n2", "w_no", "w_p1", "w_p2", "w_q_blue", "w_q_green", "w_q_orange", "w_q_red", "w_q_white", "w_q_yellow", "y_all", "y_b1", "y_blow", "y_bush", "y_cart", "y_for", "y_h1", "y_hay", "y_hole", "y_like_ap", "y_like_di", "y_like_em", "y_n1", "y_n3", "y_no", "y_p1", "y_pot", "y_thx", "yes"]);      // line clips that exist
 const SAYS=new Set(["s_are_you_okay", "s_can_i_have_bread_please", "s_can_i_play_with_you", "s_four_big_footprints", "s_good_morning", "s_good_morning_miss_lily", "s_good_night", "s_happy_birthday", "s_he_is_sleeping", "s_he_is_so_big", "s_here_is_the_volcano", "s_hit_his_hand", "s_hit_the_coal", "s_hit_the_diamond", "s_hit_the_gold", "s_hit_the_iron", "s_i_am_brave", "s_i_can_dance", "s_i_can_help", "s_i_can_jump", "s_i_can_run", "s_i_can_spin", "s_i_can_try", "s_i_don_t_share_my_toothbrush", "s_i_feel_better", "s_i_found_the_red_crystal", "s_i_like_the_rain", "s_i_love_school", "s_i_m_a_good_listener", "s_i_m_ready", "s_i_m_sleepy", "s_i_put_on_my_boots", "s_i_put_on_my_coat", "s_i_put_on_my_hat", "s_i_put_on_my_mittens", "s_i_see_a_chicken", "s_i_see_a_cow", "s_i_see_a_pig", "s_i_see_a_rainbow", "s_i_see_a_sheep", "s_i_share_my_apple", "s_i_share_my_cake", "s_i_share_my_carrot", "s_i_share_my_cookie", "s_i_want_a_blue_block", "s_i_want_a_red_block", "s_i_want_a_yellow_block", "s_i_will_take_my_boat", "s_i_will_take_my_horse", "s_i_will_take_my_minecart", "s_it_s_behind_the_curtain", "s_it_s_behind_the_pillow", "s_it_s_behind_the_rock", "s_it_s_in_the_bush", "s_it_s_in_the_cart", "s_it_s_in_the_grass", "s_it_s_in_the_hay", "s_it_s_in_the_hole", "s_it_s_in_the_pot", "s_it_s_okay", "s_it_s_raining", "s_it_s_snowing", "s_it_s_so_hot", "s_it_s_under_the_leaf", "s_it_s_under_the_wheelbarrow", "s_let_s_be_friends", "s_let_s_eat", "s_let_s_find_the_crystals", "s_let_s_hold_hands", "s_let_s_play_together", "s_let_s_take_turns", "s_look_left_look_right", "s_my_hands_are_clean", "s_my_hands_are_dirty", "s_my_head_hurts", "s_nice_to_meet_you", "s_now_i_can_see", "s_one_two_three_four_five", "s_plants_need_water_and_sun", "s_run_left", "s_run_run_run", "s_save_the_cow", "s_see_you_later", "s_see_you_tomorrow", "s_shh_be_quiet", "s_singing_is_fun", "s_stop_look_listen", "s_sweet_dreams", "s_swim_little_fish", "s_take_off_my_coat", "s_thank_you", "s_thank_you_for_the_food", "s_that_s_my_mark", "s_the_car_is_in_the_toy_box", "s_the_carrots_are_big", "s_the_coal_is_missing", "s_the_crayons_are_under_the_table", "s_the_door_is_missing", "s_the_emerald_is_missing", "s_the_fish_are_happy", "s_the_gate_is_open", "s_the_pickaxe_is_missing", "s_the_roof_is_missing", "s_the_teddy_is_behind_the_cushion", "s_the_water_is_hot", "s_the_window_is_missing", "s_this_is_a_pickaxe", "s_this_is_for_you", "s_throw_the_water", "s_wash_your_hands", "s_we_are_friends", "s_we_can_win_together", "s_we_did_it", "s_we_made_a_table", "s_we_made_a_wall", "s_we_need_a_torch", "s_welcome", "s_what_is_that", "s_what_s_your_name", "s_where_is_the_snow", "s_you_re_my_friend", "s_you_re_welcome"]);
@@ -1181,14 +1462,19 @@ function setSlots(icons){ $('#gems').innerHTML=''; slots=icons.map(ic=>{const d=
 setSlots(Array(5).fill('img/emerald.png'));
 
 let cur=null;
-function stopAudio(){ if(cur){ cur.pause(); cur.onended=null; cur=null} try{speechSynthesis.cancel()}catch(e){} }
+let curRes=null;
+function stopAudio(){ if(cur){ cur.pause(); cur.onended=null; cur.onerror=null; cur=null} const r=curRes; curRes=null; if(r) r(); try{speechSynthesis.cancel()}catch(e){} }  // an interrupted line still counts as finished, so the story never waits forever
 // Plays from the offline pack when it was downloaded, otherwise from the network.
 const OFF='bv-offline'; let playTok=0;
 async function offlineURL(src){ try{ if(!window.caches) return null; const r=await caches.match(new URL(src,location.href).href,{cacheName:OFF}); return r?URL.createObjectURL(await r.blob()):null; }catch(e){ return null; } }
 function playSrc(src){ return new Promise(async res=>{ stopAudio(); if(!soundOn) return setTimeout(res,900);
-  const tok=++playTok; const blob=await offlineURL(src); if(tok!==playTok){ if(blob) URL.revokeObjectURL(blob); return; }
-  const fin=()=>{ if(blob) URL.revokeObjectURL(blob); res(); };
-  const a=new Audio(blob||src); cur=a; a.onended=fin; a.onerror=fin; a.play().catch(fin); }); }
+  const tok=++playTok; curRes=res; const blob=await offlineURL(src); if(tok!==playTok){ if(blob) URL.revokeObjectURL(blob); res(); return; }
+  let done=false, wd=null; const fin=()=>{ if(done) return; done=true; clearInterval(wd); if(curRes===res) curRes=null; if(blob) URL.revokeObjectURL(blob); res(); };
+  const a=new Audio(blob||src); cur=a; a.onended=fin; a.onerror=fin; a.play().catch(fin);
+  // watchdog: if the clip stalls (paused by the system or stuck loading), nudge it; if it stays stuck, move on silently
+  let last=-1, still=0; wd=setInterval(()=>{ if(cur!==a){ clearInterval(wd); return; }
+    if(a.duration && a.currentTime>=a.duration-0.05) return fin();
+    if(a.currentTime===last){ still++; if(a.paused) a.play().catch(()=>{}); if(still>=5) fin(); } else { still=0; last=a.currentTime; } },1000); }); }
 function speakTTS(text,rate=.85){ return new Promise(res=>{ stopAudio(); if(!soundOn||!window.speechSynthesis) return setTimeout(res,900);
   const u=new SpeechSynthesisUtterance(text); u.lang='en-US'; u.rate=rate; u.pitch=1.1;
   const v=speechSynthesis.getVoices().find(v=>/en-US/.test(v.lang)&&/Samantha|Google US|Female/i.test(v.name)); if(v) u.voice=v;
@@ -1213,7 +1499,7 @@ async function say(id,opt={}){
   const [sp,text]=L[id]; lastLine=id; recLine(id); hist.push({id,img:curImg});
   whoEl.className=sp; whoEl.textContent=NAMES[sp]; renderLine(text); $('#replay').classList.remove('hide');
   const ws=[...lineEl.children]; ws.forEach(w=>w.classList.add('lit'));
-  await playLine(id);
+  const r0=runId; await playLine(id); if(runId!==r0) return new Promise(()=>{});  // the episode was left: stop here quietly
   ws.forEach(w=>w.classList.remove('lit')); await sleep(250);
   if(stepMode && !opt.free){
     hpos=hist.length-1; updPrev();
@@ -2535,6 +2821,364 @@ async function epL12(){
   markDone('L12'); await button('🏆 HOME'); if(alive()) goHome();
 }
 
+/* ================= THUNDER DRAGON ARC (D1-D13) ================= */
+function flashSky(){ scene.animate([{filter:'none'},{filter:'brightness(2.3) saturate(.5)'},{filter:'none'}],{duration:420}); }
+function lightning(){ flashSky(); thunk(true); stageShake(); }
+function drEl(tag,cls,css){ const e=document.createElement(tag); e.className='dr '+cls; Object.assign(e.style,css||{}); stage.append(e); return e; }
+function drImg(src,cls,css){ const e=drEl('img',cls,css); e.src=src; return e; }
+// darkness over the picture: 'dark' (all dark), 'flash' (lightning lights it up now and then), 'torch' / 'scope' (a circle of light follows the finger)
+function darkness(mode){ const d=drEl('div','dk2'); let x=50,y=55;
+  const paint=()=>{ const W=stage.getBoundingClientRect().width, r=W*(mode==='scope'?.17:.13);
+    d.style.background=(mode==='torch'||mode==='scope')?`radial-gradient(circle at ${x}% ${y}%, rgba(0,0,0,0) ${r}px, rgba(4,6,18,${mode==='scope'?.97:.93}) ${r+(mode==='scope'?6:40)}px)`:'rgba(4,6,18,.94)'; };
+  const mv=e=>{ const r=stage.getBoundingClientRect(); x=(e.clientX-r.left)/r.width*100; y=(e.clientY-r.top)/r.height*100; paint(); };
+  paint(); let t=null;
+  if(mode==='torch'||mode==='scope'){ stage.style.touchAction='none'; stage.addEventListener('pointermove',mv); stage.addEventListener('pointerdown',mv); }
+  if(mode==='flash'){ const fl=()=>{ d.animate([{opacity:1},{opacity:0,offset:.06},{opacity:0,offset:.7},{opacity:1}],{duration:2000}); flashSky(); thunk(false); }; setTimeout(fl,500); t=setInterval(fl,3300); }
+  return { stop(){ clearInterval(t); stage.removeEventListener('pointermove',mv); stage.removeEventListener('pointerdown',mv); stage.style.touchAction=''; d.remove(); } }; }
+// hide-and-find, optionally in the dark
+async function darkFind(scenes,alive){
+  for(const sc of scenes){ if(!alive())return false; await show(sc.img); if(sc.pre) await say(sc.pre);
+    const dk=sc.mode?darkness(sc.mode):null; await say(sc.where); let wrong=0; const left={...sc.spots};
+    while(true){ const el=await waitTap(left,sc.ans,15000); if(!alive()){ dk&&dk.stop(); return false; } const n=el.dataset.name; await say(sc.q+n);
+      if(n===sc.ans){ dk&&dk.stop(); await flyGem(el,sc.icon); await say(sc.y+n); await yourTurn(sc.say); break; }
+      nope(el,'NO!'); el.remove(); delete left[n]; await say(sc.no[wrong++%sc.no.length]); }
+    spotsEl.innerHTML=''; }
+  return true; }
+// a big tap-fast button with a meter
+function meter(label,n,bg,onTap){ return new Promise(res=>{ const c=drEl('div','charge');
+  c.innerHTML=`<div class="bar"><div class="fill"></div></div><div class="big" style="background:${bg||'#3a7bd5'};border-bottom-color:rgba(0,0,0,.35)">${label}</div>`; let k=0;
+  c.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=n)return; k++; c.querySelector('.fill').style.width=(k/n*100)+'%'; thunk(false); onTap&&onTap(k);
+    if(k===n){ ding(); confetti(40); setTimeout(()=>{ c.remove(); res(); },450); } }; }); }
+// tap 1, 2, 3 ... in order
+function countTaps(n){ return new Promise(res=>{ const d=drEl('div','dodgebar'); d.style.justifyContent='center'; d.style.gap='5%';
+  d.innerHTML=Array.from({length:n},(_,i)=>`<div class="big" data-k="${i+1}">${i+1}</div>`).join(''); let k=0;
+  d.querySelectorAll('.big').forEach(b=>b.onclick=()=>{ if(+b.dataset.k!==k+1){ shakeEl(b); return; } k++; b.style.opacity=.35; say('k'+k,{free:true}); if(k===n) setTimeout(()=>{ d.remove(); res(); },800); }); }); }
+// hit a glowing spot n times
+function hitN(name,box,n){ return new Promise(res=>{ const s=addSpot(name,box); s.classList.add('glow'); let k=0;
+  s.onpointerdown=()=>{ if(k>=n)return; k++; thunk(k===n); stageShake(); s.classList.add('tapped'); setTimeout(()=>s.classList.remove('tapped'),300); say('k'+k,{free:true}); if(k===n){ s.classList.remove('glow'); res(s); } }; }); }
+function hpBar(n,label='⚡ DRAGON'){ const h=drEl('div','hp'); h.innerHTML=label+' '+'<i></i>'.repeat(n); h.style.color='#9fd8ff'; return h; }
+function slashAt([l,t,r,b]){ const s=drEl('div','slash'); s.textContent='⚔️'; s.style.left=(l+r)/2+'%'; s.style.top=(t+b)/2+'%'; setTimeout(()=>s.remove(),600); boomAt((l+r)/2,(t+b)/2,'💥'); thunk(true); stageShake(); }
+function crysOff([l,t,r,b]){ const e=drEl('div','crysoff',{left:(l+r)/2+'%',top:(t+b)/2+'%',width:(r-l)*.8+'%',aspectRatio:'1'}); e.textContent='💥'; }
+
+/* ---- 1. Dark Clouds ---- */
+const D1CLOUD=[56,0,92,30], D1HOUSE=[62,28,98,80], D1WIN=[32,4,78,70];
+const PICNIC=[['cake','img/f_cake.png'],['apple','img/f_apple.png'],['bread','img/f_bread.png'],['milk','img/f_milk.png']];
+async function epD1(){
+  const my=++runId; const alive=()=>my===runId; recStart('D1');
+  setSlots(PICNIC.map(p=>p[1]));
+  await show('d1_01'); await say('d1_n1'); await say('d1_p1'); await say('d1_h1'); await say('d1_c1'); if(!alive())return;
+  const cl=waitTap({cloud:D1CLOUD},'cloud',3000); await say('d1_n2'); await cl; if(!alive())return; spotsEl.innerHTML=''; flashSky(); thunk(true); await say('d1_b1');
+  await show('d1_02'); lightning(); if(!alive())return;
+  const caught=new Promise(res=>{ let c=0; PICNIC.forEach(([n,src],i)=>{ const im=drImg(src,'blowy',{top:(14+i*15)+'%',animationDelay:(-i*1.8)+'s'});
+      im.onpointerdown=async()=>{ if(im.dataset.done)return; im.dataset.done=1; im.style.animationPlayState='paused'; c++; say('k'+c,{free:true}); await flyGem(im,src); im.remove(); if(c===PICNIC.length) res(); }; }); });
+  say('d1_n3',{free:true}); await caught; if(!alive())return;
+  await say('d1_p2');
+  while(true){ const pend=choose([['🌳 TREE','red'],['🏠 HOUSE','gold']]); await say('d1_q',{free:true}); const i=await pend; if(!alive())return;
+    if(i===1) break; boomAt(11,30,'⚡'); lightning(); await say('d1_tree'); }
+  await say('d1_house'); await yourTurn('Go inside!'); if(!alive())return;
+  const hs=waitTap({house:D1HOUSE},'house',2500); await say('d1_run'); await hs; if(!alive())return; spotsEl.innerHTML=''; ding();
+  await show('d1_03'); await say('d1_n4'); await say('d1_b2');
+  for(let r=0;r<2;r++){ if(!alive())return; lightning(); await sleep(250); await countTaps(3); if(!alive())return; thunk(true); stageShake(); await say('d1_boom'); }
+  const dw=waitTap({window:D1WIN},'window',2500); await say('d1_n5'); await dw; if(!alive())return; spotsEl.innerHTML='';
+  lightning(); const g=addSpot('win',D1WIN); g.classList.add('glow'); g.style.pointerEvents='none';
+  await say('d1_h2'); await say('d1_p3'); await yourTurn('What was that?'); spotsEl.innerHTML=''; await say('d1_n6');
+  markDone('D1'); await button('🔦 NEXT: LIGHTS OUT'); if(alive()) goHome();
+}
+
+/* ---- 2. Lights Out (find) ---- */
+const D2FIND=[
+ {img:'d2_s1',mode:'flash',where:'d2_w1',ans:'bed',say:'The flashlight is under the bed!',icon:'img/it_flashlight.png',spots:{chest:[0,38,33,92],bed:[33,36,62,84],window:[55,6,71,36],barrel:[76,36,99,78]}},
+ {img:'d2_s2',mode:'torch',pre:'d2_n4',where:'d2_w2',ans:'pot',say:'The candles are behind the pot!',icon:'img/it_candle.png',spots:{chair:[1,48,28,86],clock:[28,22,41,49],pot:[50,14,74,58],basket:[77,64,100,95]}},
+ {img:'d2_s3',mode:'torch',where:'d2_w3',ans:'sofa',say:'Hoppy is behind the sofa!',icon:'img/hoppy_s.png',spots:{curtain:[0,2,17,95],table:[23,60,43,92],sofa:[43,32,91,96],door:[79,8,99,40]}}];
+const D2EYES=[55,26,79,50];
+async function epD2(){
+  const my=++runId; const alive=()=>my===runId; recStart('D2');
+  setSlots(['img/it_flashlight.png','img/it_candle.png','img/hoppy_s.png']);
+  await show('d2_01'); await say('d2_n1'); await say('d2_p1'); await say('d2_b1'); if(!alive())return;
+  lightning(); const dk=darkness('dark'); await say('d2_n2'); await say('d2_h1'); await say('d2_b2'); dk.stop(); if(!alive())return;
+  for(const sc of D2FIND){ sc.q='d2_q_'; sc.y='d2_y_'; sc.no=['d2_no1','d2_no2']; }
+  if(!await darkFind(D2FIND,alive)||!alive()) return;
+  await show('d2_end'); await say('d2_h2'); await say('d2_b3'); await yourTurn('We are together!'); if(!alive())return;
+  lightning(); const e=addSpot('eyes',D2EYES); e.classList.add('glow'); e.style.pointerEvents='none';
+  await say('d2_d1'); await say('d2_p2'); await yourTurn("I'm not scared!"); spotsEl.innerHTML=''; await say('d2_n6');
+  markDone('D2'); await button('🥚 NEXT: THE BLUE EGG'); if(alive()) goHome();
+}
+
+/* ---- 3. The Blue Egg ---- */
+const D3STICK={s1:[5,66,22,79],s2:[28,65,44,76],s3:[45,64,56,75],s4:[60,63,77,74],s5:[79,66,98,79]};
+const D3EGG=[58,26,77,62], D3PUD=[[33,96],[62,92],[45,100]];
+async function epD3(){
+  const my=++runId; const alive=()=>my===runId; recStart('D3');
+  setSlots(Array(5).fill('img/it_stick.png'));
+  await show('d3_01'); await say('d3_n1'); await say('d3_b1'); await say('d3_p1'); if(!alive())return;
+  const got=new Promise(res=>{ let c=0; spotsEl.innerHTML=''; Object.entries(D3STICK).forEach(([n,b])=>{ const s=addSpot(n,b); s.classList.add('glow'); s.onpointerdown=async()=>{ if(s.dataset.done)return; s.dataset.done=1; s.classList.remove('glow'); s.style.pointerEvents='none'; c++; say('k'+c,{free:true}); await flyGem(s,'img/it_stick.png'); if(c===5) res(); }; }); });
+  say('d3_q',{free:true}); await got; if(!alive())return; spotsEl.innerHTML='';
+  await say('d3_b2'); await yourTurn("Let's clean up!"); await say('d3_h1'); if(!alive())return;
+  const bun=drImg('img/hoppy_s.png','bunny',{left:'20%',top:'98%'});
+  const btn=drEl('div','charge'); btn.innerHTML='<div class="big">🐰 JUMP!</div>';
+  const jumps=new Promise(res=>{ let k=0; btn.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=3)return; const [x,y]=D3PUD[k]; k++;
+      bun.style.left=x+'%'; bun.style.top=y+'%'; bun.animate([{transform:'translate(-50%,-100%)'},{transform:'translate(-50%,-190%)'},{transform:'translate(-50%,-100%)'}],{duration:450,easing:'ease-out'});
+      setTimeout(()=>{ boomAt(x,y-4,'💦'); thunk(false); },400); sayWord('splash'); if(k===3) setTimeout(res,800); }; });
+  say('d3_n2',{free:true}); btn.querySelector('.big').style.left='0'; await jumps; btn.remove(); if(!alive())return;
+  await say('d3_h2'); await yourTurn('Jump in the puddles!'); bun.remove(); if(!alive())return;
+  await show('d3_02'); const eg=waitTap({egg:D3EGG},'egg',3000); await say('d3_n3'); await eg; if(!alive())return; spotsEl.innerHTML='';
+  boomAt(67,44,'⚡'); thunk(true); stageShake(); await say('d3_h3'); await say('d3_p2'); await yourTurn('A big blue egg!'); await say('d3_b3'); if(!alive())return;
+  setSlots(['img/it_blanket.png','img/it_hay.png']);
+  const tr=tray([['ice','img/it_ice.png'],['blanket','img/it_blanket.png'],['fan','img/it_fan.png'],['hay','img/it_hay.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  if(!await pickItems(tr,['blanket','hay'],'d3_q_','d3_no',D3EGG)||!alive()) return; tr.remove();
+  await show('d3_03'); confetti(60); await say('d3_n4'); await say('d3_h4'); await yourTurn('Keep it warm!'); await say('d3_p3'); await say('d3_n5');
+  markDone('D3'); await button('🔭 NEXT: REX IS BACK'); if(alive()) goHome();
+}
+
+/* ---- 4. Rex's Telescope ---- */
+const D4MAP={castle:[7,30,40,72],falls:[54,50,63,97],dragon:[69,33,92,55]};
+async function epD4(){
+  const my=++runId; const alive=()=>my===runId; recStart('D4');
+  setSlots([]);
+  await show('d4_01'); await say('d4_n1'); await say('d4_r1'); await yourTurn('Hello, Rex!'); await say('d4_r2'); if(!alive())return;
+  await show('d4_02'); const sc=darkness('scope'); await say('d4_n2');
+  for(const t of ['castle','falls','dragon']){
+    let pend=waitTap(D4MAP,t,15000); await say('d4_q_'+t);
+    while(true){ const el=await pend; if(!alive()){ sc.stop(); return; }
+      if(el.dataset.name===t){ ding(); if(t==='dragon') sc.stop(); spotsEl.innerHTML=''; const s=addSpot(t,D4MAP[t]); s.classList.add('glow'); s.style.pointerEvents='none';
+        await say('d4_y_'+t); break; }
+      nope(el); pend=waitTap(D4MAP,t,15000); await say('a1_no'); await say('d4_q_'+t); }
+  }
+  if(!alive())return; lightning(); await say('d4_d1'); spotsEl.innerHTML='';
+  await say('d4_h1'); await yourTurn('He is so big!'); await say('d4_r3'); await say('d4_p1'); await say('d4_r4');
+  await show('d4_01'); await say('d4_b1'); await say('d4_r5'); await yourTurn('Lightning rods!'); await say('d4_n3');
+  markDone('D4'); await button('⚡ NEXT: LIGHTNING RODS'); if(alive()) goHome();
+}
+
+/* ---- 5. Lightning Rods ---- */
+const D5ORE=[[17,34,31,54],[43,34,57,54],[68,34,82,54]];
+const D5ROOF={r1:[4,36,30,54],r2:[38,36,62,54],r3:[70,36,96,54]}, D5TOP={r1:[17,46],r2:[50,46],r3:[83,46]};
+async function epD5(){
+  const my=++runId; const alive=()=>my===runId; recStart('D5');
+  setSlots(Array(3).fill('img/it_copper.png'));
+  await show('d5_01'); await say('d5_n1'); await say('d5_r1'); if(!alive())return;
+  for(const [i,b] of D5ORE.entries()){
+    if(i===0) say('d5_q',{free:true}); const s=await hitN('ore'+i,b,3); if(!alive())return; await flyGem(s,'img/it_copper.png'); spotsEl.innerHTML='';
+    await say('d5_y'); if(i===0) await yourTurn('I found copper!'); }
+  if(!alive())return;
+  // craft: put the copper in a line
+  const cr=drEl('div','craft'); cr.innerHTML=Array.from({length:9},(_,i)=>`<i class="${i%3===1?'want':''}"></i>`).join('');
+  const cells=[...cr.querySelectorAll('i.want')];
+  await say('d5_r2');
+  const tr=tray([['stick','img/it_stick.png'],['copper','img/it_copper.png'],['apple','img/f_apple.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='11%');
+  for(let k=0;k<3;k++){ let pend=pickFrom(tr); await say('d5_q_cu');
+    while(true){ const im=await pend; if(!alive())return;
+      if(im.dataset.name==='copper'){ cells[k].innerHTML='<img src="img/it_copper.png">'; cells[k].classList.remove('want'); thunk(false); say('k'+(k+1),{free:true}); slots[k].classList.remove('on'); break; }
+      shakeEl(im); pend=pickFrom(tr); await say('l3_silly'); }
+  }
+  tr.remove(); await sleep(600); if(!alive())return;
+  cr.innerHTML='<img class="rodbig" src="img/it_rod.png">'; thunk(true); confetti(80);
+  await say('d5_p1'); await yourTurn('We made it!'); cr.remove(); if(!alive())return;
+  setSlots(Array(3).fill('img/it_rod.png'));
+  await show('d5_02'); await say('d5_b1');
+  const placed=new Promise(res=>{ let c=0; spotsEl.innerHTML=''; Object.entries(D5ROOF).forEach(([n,b])=>{ const s=addSpot(n,b); s.classList.add('glow'); s.onpointerdown=()=>{ if(s.dataset.done)return; s.dataset.done=1; s.classList.remove('glow'); s.style.pointerEvents='none'; c++;
+      const [x,y]=D5TOP[n]; const r=drImg('img/it_rod.png','rodp',{left:x+'%',top:y+'%'}); r.animate([{transform:'translate(-50%,-300%)',opacity:0},{transform:'translate(-50%,-100%)',opacity:1}],{duration:350,easing:'ease-in'});
+      slots[c-1].classList.add('on'); gems=c; thunk(false); say('k'+c,{free:true}); if(c===3) setTimeout(res,700); }; }); });
+  await placed; spotsEl.innerHTML=''; if(!alive())return;
+  const dk=drEl('div','dk2',{background:'rgba(4,6,18,.45)'}); await say('d5_n2');
+  for(const n of ['r1','r2','r3']){ const [x,y]=D5TOP[n]; flashSky(); boomAt(x,y-22,'⚡'); thunk(true); await sleep(650); if(!alive())return; }
+  await say('d5_n3'); dk.remove(); await say('d5_h1'); await yourTurn('We are safe!'); if(!alive())return;
+  stageShake(); thunk(true); await say('d5_d1'); await say('d5_p2'); await say('d5_n4');
+  markDone('D5'); await button('🐉 NEXT: THE DRAGON ATTACKS'); if(alive()) goHome();
+}
+
+/* ---- 6. The Dragon Attacks ---- */
+const D6EGG=[14,32,33,70], D6ROD=[45,22,55,88];
+async function epD6(){
+  const my=++runId; const alive=()=>my===runId; recStart('D6');
+  setSlots([]);
+  await show('d6_01'); lightning(); await say('d6_n1'); await say('d6_d1'); await yourTurn('Run, run, run!'); if(!alive())return;
+  for(const c of ['left','jump','right','left']){ await dodge(c,alive); if(!alive())return; boomAt(50,40,'⚡'); await say('a2_ok',{free:true}); }
+  stage.querySelectorAll('.hero').forEach(e=>e.remove());
+  const bun=drImg('img/hoppy_s.png','bunny',{left:'22%',top:'97%',width:'11%'}); const wob=bun.animate([{transform:'translate(-50%,-100%) rotate(-14deg)'},{transform:'translate(-38%,-100%) rotate(12deg)'}],{duration:260,iterations:Infinity,direction:'alternate'});
+  say('d6_n2',{free:true}); const hold=meter('💪 HOLD ON!',10,'#e8507a'); await sleep(1800); say('d6_h1',{free:true}); await hold; wob.cancel(); if(!alive())return;
+  await say('d6_h2'); bun.remove();
+  await show('d6_02'); await say('d6_n3'); await yourTurn('Shh! Be quiet!'); await say('d6_d2'); if(!alive())return;
+  const eg=addSpot('egg',D6EGG); eg.classList.add('glow'); eg.style.pointerEvents='none'; await say('d6_n4');
+  const rd=addSpot('rod',D6ROD); rd.classList.add('glow'); rd.style.pointerEvents='none'; boomAt(50,24,'⚡'); lightning(); await sleep(300); lightning(); await say('d6_n5'); spotsEl.innerHTML=''; if(!alive())return;
+  await say('d6_p1'); await say('d6_h3'); await yourTurn("It's his baby!"); await say('d6_b1'); await say('d6_r1'); await say('d6_p2'); await yourTurn('To Thunder Mountain!'); await say('d6_n6');
+  markDone('D6'); await button('🎈 NEXT: BUILD A BALLOON'); if(alive()) goHome();
+}
+
+/* ---- 7. Build a Balloon ---- */
+const D7PILE=[66,48,96,88];
+async function epD7(){
+  const my=++runId; const alive=()=>my===runId; recStart('D7');
+  setSlots(['img/it_basket.png','img/it_cloth.png','img/it_rope.png']);
+  await show('d7_01'); await say('d7_r1'); await say('d7_p1'); await yourTurn('A hot air balloon!'); if(!alive())return;
+  const tr=tray([['cake','img/f_cake.png'],['basket','img/it_basket.png'],['shovel','img/it_shovel.png'],['cloth','img/it_cloth.png'],['rope','img/it_rope.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='11%');
+  if(!await pickItems(tr,['basket','cloth','rope'],'d7_q_','l3_silly',D7PILE)||!alive()) return; tr.remove();
+  say('d7_n1',{free:true}); await meter('🔨 BUILD!',6,'#c98b3a',k=>boomAt(70+Math.random()*20,60+Math.random()*20,'🔨')); if(!alive())return;
+  await show('d7_02'); await say('d7_b1'); await say('d7_h1'); await say('d7_p2'); await yourTurn('Little T, help us!'); if(!alive())return;
+  await show('d7_03'); await say('d7_l1');
+  say('d7_n2',{free:true}); await meter('🔥 TAP TAP!',10,'#e8742a',k=>boomAt(78,54,'🔥')); if(!alive())return;
+  await say('d7_n3'); await say('d7_l2'); await yourTurn('Up, up, and away!'); if(!alive())return;
+  await show('d8_01'); const b=drImg('img/it_balloon.png','balsp',{left:'50%',top:'110%'});
+  await b.animate([{top:'115%'},{top:'55%'}],{duration:2600,easing:'ease-out',fill:'forwards'}).finished; confetti(80);
+  await say('d7_n4'); b.remove();
+  markDone('D7'); await button('☁️ NEXT: UP IN THE SKY'); if(alive()) goHome();
+}
+
+/* ---- 8. Up in the Sky ---- */
+function flock(n){ return new Promise(res=>{ for(let i=0;i<n;i++){ const b=drImg('img/it_bird.png','birdfly',{top:(14+(i%2)*12+i*3)+'%'});
+    b.animate([{left:'105%'},{left:'-12%'}],{duration:5200,delay:i*700,easing:'linear',fill:'both'}).finished.then(()=>{ b.remove(); if(i===n-1) res(); }); } }); }
+async function skyDodge(seq,bal,alive){
+  for(const want of seq){
+    while(true){ if(!alive())return; const c=drImg('img/it_cloud.png','cloudob',{top:(want==='up'?76:28)+'%',left:'112%'}); boomAt(90,want==='up'?76:28,'⚡');
+      await c.animate([{left:'112%'},{left:'64%'}],{duration:1500,easing:'ease-out',fill:'forwards'}).finished; if(!alive()){ c.remove(); return; }
+      const r=await new Promise(res=>{ const d=drEl('div','updown'); d.innerHTML='<div class="big" data-d="up">⬆ UP</div><div class="big" data-d="down">⬇ DOWN</div>'; d.querySelectorAll('.big').forEach(x=>x.onclick=()=>{ d.remove(); res(x.dataset.d); }); });
+      if(!alive()){ c.remove(); return; } bal.style.top=(r==='up'?44:96)+'%'; await sleep(420);
+      await c.animate([{left:'64%'},{left:'-25%'}],{duration:1100,easing:'ease-in',fill:'forwards'}).finished; c.remove();
+      if(r===want){ ding(); await say('d8_ok',{free:true}); bal.style.top='64%'; await sleep(300); break; }
+      boomAt(27,50,'⚡'); thunk(true); stageShake(); await say('d8_zap',{free:true}); bal.style.top='64%'; await sleep(300); } } }
+async function epD8(){
+  const my=++runId; const alive=()=>my===runId; recStart('D8');
+  setSlots([]);
+  await show('d8_01'); const bal=drImg('img/it_balloon.png','balsp',{left:'27%',top:'64%'});
+  await say('d8_n1'); await say('d8_h1'); await say('d8_p1'); await yourTurn('We are so high!'); if(!alive())return;
+  while(true){ const f=flock(4); await say('d8_q_birds'); await f; if(!alive())return;
+    const i=await choose([['3',''],['4',''],['5','']]); if(!alive())return; if(i===1) break; await say('d8_no'); }
+  ding(); await say('d8_y'); await yourTurn('Four birds!'); if(!alive())return;
+  await say('d8_n2'); await skyDodge(['down','up','down','up','down'],bal,alive); if(!alive())return; bal.remove();
+  await say('d8_r1'); await show('d8_02'); lightning(); await say('d8_n3'); await yourTurn('Thunder Mountain!'); await say('d8_b1');
+  markDone('D8'); await button('🌉 NEXT: THE CLOUD BRIDGE'); if(alive()) goHome();
+}
+
+/* ---- 9. The Cloud Bridge ---- */
+const D9X=35.5, D9W=5.4, D9Y=62.5, D9PAT=['white','blue','white','blue','white','blue'];
+const D9DOOR=[39,30,64,90];
+async function epD9(){
+  const my=++runId; const alive=()=>my===runId; recStart('D9');
+  setSlots(Array(3).fill('img/w_blue.png'));
+  await show('d9_01'); await say('d9_n1'); await say('d9_r1'); await say('d9_h1'); await say('d9_p1'); if(!alive())return;
+  const cells=D9PAT.map((c,i)=>{ const e=drEl('div','bcell',{left:(D9X+i*D9W)+'%',top:D9Y+'%',width:D9W+'%'}); if(i<3){ e.innerHTML=`<img src="img/w_${c}.png">`; e.classList.add('on'); } return e; });
+  const tr=tray([['white','img/w_white.png'],['blue','img/w_blue.png'],['yellow','img/w_yellow.png'],['red','img/w_red.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='10%');
+  for(let k=3;k<6;k++){ cells[k].classList.add('next'); let pend=pickFrom(tr); await say('d9_q');
+    while(true){ const im=await pend; if(!alive())return;
+      if(im.dataset.name===D9PAT[k]){ cells[k].classList.remove('next'); cells[k].classList.add('on'); cells[k].innerHTML=`<img src="img/w_${D9PAT[k]}.png">`;
+        cells[k].animate([{transform:'translateY(-200%)'},{transform:'translateY(0)'}],{duration:300,easing:'ease-in'}); thunk(false); slots[k-3].classList.add('on'); gems=k-2; await sayWord(D9PAT[k]); break; }
+      shakeEl(im); pend=pickFrom(tr); await say('d9_no'); }
+  }
+  tr.remove(); confetti(60); await yourTurn('White, blue, white, blue!'); await say('d9_n2'); if(!alive())return;
+  const hp=drEl('div','hopper'); hp.innerHTML='<img src="img/pip_back.png">'; hp.style.left='30%'; hp.style.top=D9Y+'%'; hp.style.width='6%';
+  for(let i=0;i<=6;i++){ if(!alive())return; const x=i<6?D9X+i*D9W+D9W/2:70; hp.style.left=x+'%'; await hp.animate([{transform:'translate(-50%,-92%)'},{transform:'translate(-50%,-150%)'},{transform:'translate(-50%,-92%)'}],{duration:420,easing:'ease-out'}).finished; }
+  await sleep(300); if(!alive())return;
+  say('d9_n4',{free:true}); stageShake(); await meter('💪 HOLD ON!',8,'#e8507a'); if(!alive())return;
+  hp.remove(); cells.forEach(c=>c.remove());
+  await show('d9_02'); await say('d9_r2'); await say('d9_n3'); await yourTurn('Knock, knock!'); if(!alive())return;
+  const s=await hitN('door',D9DOOR,3); if(!alive())return; spotsEl.innerHTML=''; lightning(); await sleep(400); stageShake();
+  await say('d9_p2');
+  markDone('D9'); await button('🏰 NEXT: THE DRAGON\'S ROOM'); if(alive()) goHome();
+}
+
+/* ---- 10. The Dragon's Room (find) ---- */
+const D10FIND=[
+ {img:'d10_s1',where:'d10_w1',ans:'chair',say:"It's behind the chair!",icon:'img/it_blanket.png',spots:{window:[5,4,22,60],chair:[22,30,51,96],chest:[51,56,74,94],pillar:[74,20,100,96]}},
+ {img:'d10_s2',where:'d10_w2',ans:'rug',say:"It's under the rug!",icon:'img/it_ball.png',spots:{barrels:[0,24,29,96],rug:[29,73,71,99],pot:[57,45,72,70],shelf:[73,24,99,96]}},
+ {img:'d10_s3',where:'d10_w3',ans:'pillow',say:"It's behind the pillow!",icon:'img/sparky_s.png',spots:{lamp:[2,40,16,98],window:[16,4,37,56],pillow:[40,40,73,92],box:[76,46,100,90]}}];
+const D10WING=[55,0,99,42];
+async function epD10(){
+  const my=++runId; const alive=()=>my===runId; recStart('D10');
+  setSlots(['img/it_blanket.png','img/it_ball.png','img/sparky_s.png']);
+  await show('d9_02'); await say('d10_n1'); await say('d10_r1'); await say('d10_h1'); if(!alive())return;
+  for(const sc of D10FIND){ sc.q='d10_q_'; sc.y='d10_y_'; sc.no=['d10_no1','d10_no2']; }
+  if(!await darkFind(D10FIND,alive)||!alive()) return;
+  await say('d10_p1'); await say('d10_b1'); await say('d10_h2'); await yourTurn('Baby toys!'); if(!alive())return;
+  await show('d10_end'); await say('d10_n2'); await say('d10_p2'); lightning(); stageShake(); await say('d10_d1'); await say('d10_b2'); await say('d10_d2'); if(!alive())return;
+  const w=addSpot('wings',D10WING); w.classList.add('glow'); w.style.pointerEvents='none'; await say('d10_r2'); await say('d10_r3'); spotsEl.innerHTML=''; await say('d10_n3');
+  markDone('D10'); await button('⚔️ NEXT: ROUND ONE'); if(alive()) goHome();
+}
+
+/* ---- 11. Round One ---- */
+const D11CRY={c1:[11,12,24,29],c2:[75,12,89,29]};
+async function epD11(){
+  const my=++runId; const alive=()=>my===runId; recStart('D11');
+  setSlots([]);
+  await show('d11_01'); lightning(); const hp=hpBar(4);
+  await say('d11_d1'); await say('d11_p1'); await say('d11_n1'); if(!alive())return;
+  const left={...D11CRY};
+  for(let i=0;i<2;i++){
+    if(i>0){ await say('d11_att'); boomAt(50,60,'⚡'); stageShake(); await dodge('jump',alive); if(!alive())return; stage.querySelectorAll('.hero').forEach(e=>e.remove()); await say('a2_ok',{free:true}); }
+    await say('a3_n2'); await meter('⚡ TAP TAP!',8,'#e8742a'); if(!alive())return;
+    const pend=waitTap(left,null,6000); spotsEl.querySelectorAll('.spot').forEach(s=>s.classList.add('glow')); await say('d11_q');
+    const el=await pend; if(!alive())return; spotsEl.innerHTML=''; const n=el.dataset.name; slashAt(D11CRY[n]); crysOff(D11CRY[n]); delete left[n];
+    scene.classList.add('flashred'); setTimeout(()=>scene.classList.remove('flashred'),500); hp.querySelectorAll('i')[3-i].classList.add('off');
+    await say(i===0?'d11_hit1':'d11_hit2'); if(i===0) await yourTurn('Hit the crystal!');
+  }
+  if(!alive())return; await say('d11_d2'); stage.querySelectorAll('.crysoff').forEach(e=>e.remove()); hp.remove();
+  await show('d11_02'); lightning(); say('d11_n2',{free:true}); await meter('⚡ CATCH!',10,'#3a7bd5',k=>{ if(k%3===0){ flashSky(); boomAt(55,20,'⚡'); } }); if(!alive())return;
+  await say('d11_b1'); await say('d11_r1'); await yourTurn('We can do it!'); await say('d11_n3');
+  markDone('D11'); await button('🔥 NEXT: THE FINAL BATTLE'); if(alive()) goHome();
+}
+
+/* ---- 12. The Final Battle ---- */
+const D12OFF=[[12,16,23,29],[75,16,87,29]], D12CRY={c3:[24,36,34,51],c4:[59,37,70,52]}, D12EGG=[43,45,58,70];
+async function epD12(){
+  const my=++runId; const alive=()=>my===runId; recStart('D12');
+  setSlots(Array(5).fill('img/it_rod.png'));
+  await show('d12_01'); D12OFF.forEach(crysOff); for(let k=0;k<3;k++){ lightning(); await sleep(230); }
+  const hp=hpBar(4); hp.querySelectorAll('i')[3].classList.add('off'); hp.querySelectorAll('i')[2].classList.add('off');
+  await say('d12_d1'); await say('d12_n1'); if(!alive())return;
+  // 1. catch the lightning bolts
+  const bolts=new Promise(res=>{ let c=0; const one=()=>{ if(!alive())return; const b=drEl('div','boltx',{left:(18+Math.random()*64)+'%',top:(22+Math.random()*40)+'%'}); b.textContent='⚡';
+      b.onpointerdown=async()=>{ if(b.dataset.done)return; b.dataset.done=1; c++; say('k'+c,{free:true}); flashSky(); const p=flyGem(b,'img/it_rod.png'); b.remove(); if(c<5) setTimeout(one,350); else { await p; res(); } }; }; one(); });
+  say('d12_q1',{free:true}); await bolts; if(!alive())return;
+  // 2. Hoppy jumps around
+  const bun=drImg('img/hoppy_s.png','bunny',{left:'15%',top:'97%'});
+  const btn=drEl('div','charge'); btn.innerHTML='<div class="big">🐰 JUMP!</div>';
+  const jumps=new Promise(res=>{ let k=0; btn.querySelector('.big').onpointerdown=e=>{ e.preventDefault(); if(k>=3)return; k++;
+      bun.style.left=[15,45,80,30][k]+'%'; bun.animate([{transform:'translate(-50%,-100%)'},{transform:'translate(-50%,-190%)'},{transform:'translate(-50%,-100%)'}],{duration:450,easing:'ease-out'}); sayWord('jump'); if(k===3) setTimeout(res,600); }; });
+  say('d12_q2',{free:true}); await jumps; btn.remove(); if(!alive())return; await say('d12_d2'); bun.remove();
+  // 3. Pip and the sword
+  await say('d12_q3'); await meter('⚡ TAP TAP!',10,'#e8742a'); if(!alive())return;
+  const left={...D12CRY};
+  for(let i=0;i<2;i++){ const pend=waitTap(left,null,6000); spotsEl.querySelectorAll('.spot').forEach(s=>s.classList.add('glow')); if(i===0) await say('d12_q4');
+    const el=await pend; if(!alive())return; spotsEl.innerHTML=''; const n=el.dataset.name; slashAt(D12CRY[n]); crysOff(D12CRY[n]); delete left[n];
+    hp.querySelectorAll('i')[1-i].classList.add('off'); scene.classList.add('flashred'); setTimeout(()=>scene.classList.remove('flashred'),500); await say('d12_p1'); }
+  if(!alive())return; for(let k=0;k<4;k++){ lightning(); await sleep(200); }
+  stage.querySelectorAll('.crysoff').forEach(e=>e.remove()); hp.remove();
+  await show('d12_02'); await say('d12_n2'); await say('d12_d3'); await say('d12_b1'); if(!alive())return;
+  say('d12_n3',{free:true}); await hitN('egg',D12EGG,3); if(!alive())return; spotsEl.innerHTML='';
+  await show('d12_03'); confetti(200); await say('d12_y1'); await say('d12_d4'); await say('d12_d5'); await yourTurn("It's okay!"); if(!alive())return;
+  await say('d12_n4'); await say('d12_p2'); await yourTurn('Hello, Sparky!'); await say('d12_n5');
+  markDone('D12'); await button('🌈 NEXT: RAINBOW DAY'); if(alive()) goHome();
+}
+
+/* ---- 13. Rainbow Day (epilogue) ---- */
+const D13PEG={red:[12,46],blue:[20,46],yellow:[28,46]}, D13LAMP={l1:[5,5,13,23],l2:[19,17,28,33],l3:[30,27,37,41]}, D13SPARKY=[56,56,74,88];
+async function epD13(){
+  const my=++runId; const alive=()=>my===runId; recStart('D13');
+  setSlots(['img/sh_red.png','img/sh_blue.png','img/sh_yellow.png']);
+  await show('d13_01'); await say('d13_n1'); await say('d13_h1'); await say('d13_y1'); await say('d13_d1'); await yourTurn('Welcome to Block Village!'); if(!alive())return;
+  await say('d13_b1');
+  const tr=tray([['yellow','img/sh_yellow.png'],['red','img/sh_red.png'],['blue','img/sh_blue.png']]); tr.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  const hung=[];
+  for(const c of ['red','blue','yellow']){ let pend=pickFrom(tr); await say('d13_q_'+c);
+    while(true){ const im=await pend; if(!alive())return;
+      if(im.dataset.name===c){ const [x,y]=D13PEG[c]; await flyTo(im,[x-3,y,x+3,y+12]); hung.push(drImg(`img/sh_${c}.png`,'laundry',{left:x+'%',top:y+'%'})); slots[gems].classList.add('on'); gems++; ding(); break; }
+      shakeEl(im); pend=pickFrom(tr); await say('d13_no'); }
+  }
+  tr.remove(); if(!alive())return;
+  say('d13_d2',{free:true}); await meter('🌬️ BLOW!',8,'#3a9bd5',()=>hung.forEach(h=>h.animate([{transform:'translateX(-50%) rotate(0)'},{transform:'translateX(-50%) rotate(-22deg)'},{transform:'translateX(-50%) rotate(0)'}],{duration:500}))); if(!alive())return;
+  await say('d13_p1'); await yourTurn('The clothes are dry!'); if(!alive())return;
+  await show('d13_02'); await say('d13_n2');
+  const lit=new Promise(res=>{ let c=0; spotsEl.innerHTML=''; Object.entries(D13LAMP).forEach(([n,b])=>{ const s=addSpot(n,b); s.classList.add('glow'); s.onpointerdown=()=>{ if(s.dataset.done)return; s.dataset.done=1; s.classList.remove('glow'); s.style.pointerEvents='none'; c++;
+      const [l,t2,r,bb]=b; boomAt((l+r)/2,(t2+bb)/2,'⚡'); drEl('div','lampg',{left:(l+r)/2+'%',top:(t2+bb)/2+'%'}); ding(); say('k'+c,{free:true}); if(c===3) setTimeout(res,700); }; }); });
+  say('d13_y2',{free:true}); await lit; spotsEl.innerHTML=''; if(!alive())return;
+  await say('d13_h2'); await yourTurn('Thank you, Sparky!'); stage.querySelectorAll('.laundry,.lampg').forEach(e=>e.remove()); if(!alive())return;
+  setSlots(['img/f_cake.png']);
+  await show('d13_03'); await say('d13_n3'); await say('d13_p2'); await say('d13_y3');
+  const t2=tray([['apple','img/f_apple.png'],['cake','img/f_cake.png'],['bread','img/f_bread.png']]); t2.querySelectorAll('img').forEach(i=>i.style.width='12%');
+  if(!await pickItems(t2,['cake'],'d13_q_','l3_silly',D13SPARKY)||!alive()) return; t2.remove();
+  confetti(80); await say('d13_y4'); await say('d13_n4'); await say('d13_y5'); await say('d13_h3'); await yourTurn('Good night, Sparky!'); await say('d13_n5'); confetti(220);
+  markDone('D13'); await button('🏆 HOME'); if(alive()) goHome();
+}
+
 /* ================= ADVENTURE LINE ================= */
 function setTab(v){ const a=v==='a'; $('#menu').classList.toggle('hide',a); $('#amenu').classList.toggle('hide',!a); $('#start').classList.toggle('adv',a);
   document.querySelectorAll('#tabs span').forEach(s=>s.classList.toggle('on',s.dataset.t===v)); try{localStorage.setItem('bv-tab',v)}catch(e){} }
@@ -2653,7 +3297,7 @@ async function epA3(){
 /* ---------------- review book ---------------- */
 let BOOK=null, bkEp=0, bkPage=0, bkRun=0;
 fetch('book.json').then(r=>r.json()).then(j=>{ BOOK=j; document.querySelectorAll('.ep .bk').forEach(e=>{ if(!j[e.dataset.bk]) e.remove(); }); }).catch(()=>{ document.querySelectorAll('.ep .bk').forEach(e=>e.remove()); });
-const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday',11:'Wash Your Hands',12:'The Village Shop',13:'Bedtime',14:'Rainy Day',15:'Plant a Garden',16:"Let's Share",17:'Stop, Look, Listen',18:'Craft a Table',19:'Hoppy Is Sick',20:'A New Neighbor',21:'First Day',22:'Shoes Off!',23:'Can I Play?',24:'Clean Up Time',25:'Teacher Says',26:'Sing Together',27:'Walk to the Park',28:'Lunch Time',29:'Nap Time',30:'See You Tomorrow',a1:'The Lava Titan',a2:'Run! Jump!',a3:'Hit It!',L1:'No Snow?',L2:'The Fish Need Help',L3:'The Explorer',L4:'To the Volcano',L5:"Shh! Don't Wake Him",L6:'The Titan Wakes',L7:'The Old Book',L8:'The Crystal Cave',L9:'Run! Jump!',L10:'The Lava Gate',L11:'Round One',L12:'The Final Battle'};
+const TITLES={1:"Bobo's Emeralds",2:"Pip's Pickaxe",3:'Find Hoppy!',4:'Fix the House',5:'Picnic Time',6:'Snow Day',7:'Who Is Hiding?',8:'Hoppy Can Jump',9:'Build a Tower',10:'Happy Birthday',11:'Wash Your Hands',12:'The Village Shop',13:'Bedtime',14:'Rainy Day',15:'Plant a Garden',16:"Let's Share",17:'Stop, Look, Listen',18:'Craft a Table',19:'Hoppy Is Sick',20:'A New Neighbor',21:'First Day',22:'Shoes Off!',23:'Can I Play?',24:'Clean Up Time',25:'Teacher Says',26:'Sing Together',27:'Walk to the Park',28:'Lunch Time',29:'Nap Time',30:'See You Tomorrow',a1:'The Lava Titan',a2:'Run! Jump!',a3:'Hit It!',L1:'No Snow?',L2:'The Fish Need Help',L3:'The Explorer',L4:'To the Volcano',L5:"Shh! Don't Wake Him",L6:'The Titan Wakes',L7:'The Old Book',L8:'The Crystal Cave',L9:'Run! Jump!',L10:'The Lava Gate',L11:'Round One',L12:'The Final Battle',D1:"Dark Clouds",D2:"Lights Out",D3:"The Blue Egg",D4:"Rex's Telescope",D5:"Lightning Rods",D6:"The Dragon Attacks",D7:"Build a Balloon",D8:"Up in the Sky",D9:"The Cloud Bridge",D10:"The Dragon's Room",D11:"Round One",D12:"The Final Battle",D13:"Rainbow Day"};
 function openBook(n){ if(!BOOK||!BOOK[n]) return; bkEp=n; bkPage=0; $('#book').style.display='flex'; $('#bkTitle').textContent=TITLES[n]; renderPage(); }
 function renderPage(){ bkRun++; stopAudio(); const pages=BOOK[bkEp], pg=pages[bkPage];
   $('#bkImg').src=`img/${pg.img}.webp`; $('#bkPg').textContent=`${bkPage+1} / ${pages.length}`;
@@ -2683,12 +3327,12 @@ function tick(){ cx.clearRect(0,0,cv.width,cv.height); parts.forEach(p=>{p.x+=p.
   parts=parts.filter(p=>p.life>0&&p.y<cv.height+40); if(parts.length) requestAnimationFrame(tick); else cx.clearRect(0,0,cv.width,cv.height); }
 
 /* ---------------- start ---------------- */
-document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); const EPS=({21:ep21,22:ep22,23:ep23,24:ep24,25:ep25,26:ep26,27:ep27,28:ep28,29:ep29,30:ep30,16:ep16,17:ep17,18:ep18,19:ep19,20:ep20,11:ep11,12:ep12,13:ep13,14:ep14,15:ep15,1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10,a1:epA1,a2:epA2,a3:epA3,L1:epL1,L2:epL2,L3:epL3,L4:epL4,L5:epL5,L6:epL6,L7:epL7,L8:epL8,L9:epL9,L10:epL10,L11:epL11,L12:epL12}); preloadFor(EPS[c.dataset.ep]); EPS[c.dataset.ep](); });
+document.querySelectorAll('.ep').forEach(c=>c.onclick=()=>{ $('#start').classList.add('hide'); try{speechSynthesis.getVoices()}catch(e){} ding(); const EPS=({21:ep21,22:ep22,23:ep23,24:ep24,25:ep25,26:ep26,27:ep27,28:ep28,29:ep29,30:ep30,16:ep16,17:ep17,18:ep18,19:ep19,20:ep20,11:ep11,12:ep12,13:ep13,14:ep14,15:ep15,1:ep1,2:ep2,3:ep3,4:ep4,5:ep5,6:ep6,7:ep7,8:ep8,9:ep9,10:ep10,a1:epA1,a2:epA2,a3:epA3,L1:epL1,L2:epL2,L3:epL3,L4:epL4,L5:epL5,L6:epL6,L7:epL7,L8:epL8,L9:epL9,L10:epL10,L11:epL11,L12:epL12,D1:epD1,D2:epD2,D3:epD3,D4:epD4,D5:epD5,D6:epD6,D7:epD7,D8:epD8,D9:epD9,D10:epD10,D11:epD11,D12:epD12,D13:epD13}); preloadFor(EPS[c.dataset.ep]); EPS[c.dataset.ep](); });
 function goHome(){ runId++; stopAudio(); $('#turn').style.display='none'; $('#choice').classList.add('hide'); $('#count').style.display='none';
-  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop,.hero,.rock,.danger,.boom,.dodgebar,.charge,.hp,.slash,.thermo,.fishy,.steam,.bagov,.hopper,.num,.dark,.sneakbar,.sneaker,.zzz,.critter,.wallb,.flame,.slime,.keyhole,.coldhand,.bunny,.whiteflash,.germ,.drip,.coin,.night,.star,.hole,.seed,.rbrow,.dayn,.ballov,.slbar,.mcart,.benchp,.heartfly,.stackb,.actbar,.sheepj').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
+  stage.querySelectorAll('.block,.pick,.tray,.rider,.acts,.hop,.tower,.cakebox,.pop,.hero,.rock,.danger,.boom,.dodgebar,.charge,.hp,.slash,.thermo,.fishy,.steam,.bagov,.hopper,.num,.dark,.sneakbar,.sneaker,.zzz,.critter,.wallb,.flame,.slime,.keyhole,.coldhand,.bunny,.whiteflash,.germ,.drip,.coin,.night,.star,.hole,.seed,.rbrow,.dayn,.ballov,.slbar,.mcart,.benchp,.heartfly,.stackb,.actbar,.sheepj,.dr').forEach(e=>e.remove()); $('#choice2').classList.add('hide'); $('#eyes').style.display='none'; $('#step').classList.add('hide'); stepRes=null; stopMic(); spotsEl.innerHTML=''; showDone(); $('#start').classList.remove('hide'); }
 $('#home').onclick=goHome;
 function markDone(n){ try{localStorage.setItem('bv-done-'+n,'1')}catch(e){} }
-function showDone(){ [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,'a2','a3','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11','L12'].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} const el=$('#done'+n); if(el) el.textContent=d?'⭐':''; }); }
+function showDone(){ [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,'a2','a3','L1','L2','L3','L4','L5','L6','L7','L8','L9','L10','L11','L12','D1','D2','D3','D4','D5','D6','D7','D8','D9','D10','D11','D12','D13'].forEach(n=>{ let d=false; try{d=localStorage.getItem('bv-done-'+n)}catch(e){} const el=$('#done'+n); if(el) el.textContent=d?'⭐':''; }); }
 showDone();
 // load only what an episode needs, when it starts (the menu stays fast however many episodes there are)
 const _pre=new Set();
