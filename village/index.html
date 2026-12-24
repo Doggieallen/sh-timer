@@ -296,6 +296,8 @@ h1 small{display:block;font-size:.42em;color:#c8ffb0;margin-top:10px}
 .dr.laundry{position:absolute;width:6%;z-index:9;pointer-events:none;transform:translateX(-50%);transform-origin:50% 0}
 .dr.lampg{position:absolute;width:9%;aspect-ratio:1;border-radius:50%;z-index:9;pointer-events:none;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,250,200,.95) 0,rgba(255,210,80,.7) 25%,rgba(255,190,60,0) 70%);mix-blend-mode:screen}
 .boss.dragon{border-color:rgba(90,170,255,.6)}
+#line.long{font-size:34px;gap:2px 9px;padding:6px 16px}
+@media (orientation:portrait){#line.long{font-size:32px}}
 .dr.pgs{position:absolute;z-index:9;pointer-events:none;transform:translateX(-50%);filter:drop-shadow(0 8px 6px rgba(0,0,0,.35))}
 .dr.ring{position:absolute;width:12%;aspect-ratio:1.6;border:6px solid rgba(160,255,170,.85);border-radius:50%;transform:translate(-50%,-50%);z-index:8;pointer-events:none;animation:ringq .8s ease-out forwards}
 @keyframes ringq{to{width:70%;opacity:0;border-width:2px}}
@@ -1676,7 +1678,7 @@ q12_n2:["N", "Now everyone, pull the rope! Tap fast!"],
 q12_n3:["N", "The tower falls! Crash!"],
 q12_n4:["N", "Oh no! The star falls into the mud. The light goes out."],
 q12_i1:["I", "I can't see anything."],
-q12_z2:["Z", "Waah! Waah!"],
+q12_z2:["Z", "Waah! Waah! Waah!"],
 q12_n5:["N", "Shh! Somebody is crying in the dark."],
 q13_n1:["N", "Use the flashlight. Who is crying? Find them!"],
 q13_n2:["N", "It's the three brothers!"],
@@ -1758,6 +1760,7 @@ function speakTTS(text,rate=.85){ return new Promise(res=>{ stopAudio(); if(!sou
 function wordKey(w){return w.toLowerCase().replace(/[^a-z']/g,'').replace("'",'_')}
 function sayWord(w){ const k=wordKey(w), clean=w.replace(/[^A-Za-z']/g,''); return HAVEW.has(k)?playSrc(`audio/w/${k}.mp3`,clean):speakTTS(clean,.75); }
 function renderLine(text, el=lineEl){
+  if(el===lineEl) el.classList.toggle('long',text.length>36);
   el.innerHTML='';
   text.split(' ').forEach(t=>{const s=document.createElement('span');s.className='w';s.textContent=t;
     s.onpointerdown=e=>{e.stopPropagation();s.classList.add('lit');sayWord(t).then(()=>s.classList.remove('lit'))}; el.append(s)});
@@ -3227,7 +3230,7 @@ async function epD4(){
 }
 
 /* ---- 5. Lightning Rods ---- */
-const D5ORE=[[17,34,31,54],[43,34,57,54],[68,34,82,54]];
+const D5ORE=[[17,38,33,63],[43,38,57,63],[68,38,83,63]];
 const D5ROOF={r1:[4,36,30,54],r2:[38,36,62,54],r3:[70,36,96,54]}, D5TOP={r1:[17,46],r2:[50,46],r3:[83,46]};
 async function epD5(){
   const my=++runId; const alive=()=>my===runId; recStart('D5');
@@ -3293,7 +3296,7 @@ async function epD7(){
   await show('d7_02'); await say('d7_b1'); await say('d7_h1'); await say('d7_p2'); await yourTurn('Little T, help us!'); if(!alive())return;
   await show('d7_03'); await say('d7_l1');
   say('d7_n2',{free:true}); await meter('🔥 TAP TAP!',10,'#e8742a',k=>boomAt(78,54,'🔥')); if(!alive())return;
-  await say('d7_n3'); await say('d7_l2'); await yourTurn('Up, up, and away!'); if(!alive())return;
+  await say('d7_n3'); await show('d7_04'); confetti(60); await say('d7_l2'); await yourTurn('Up, up, and away!'); if(!alive())return;
   await show('d8_01'); const b=drImg('img/it_balloon.png','balsp',{left:'50%',top:'110%'});
   await b.animate([{top:'115%'},{top:'55%'}],{duration:2600,easing:'ease-out',fill:'forwards'}).finished; confetti(80);
   await say('d7_n4'); b.remove();
@@ -3354,10 +3357,10 @@ async function epD9(){
 
 /* ---- 10. The Dragon's Room (find) ---- */
 const D10FIND=[
- {img:'d10_s1',where:'d10_w1',ans:'chair',say:"It's behind the chair!",icon:'img/it_blanket.png',spots:{window:[5,4,22,60],chair:[22,30,51,96],chest:[51,56,74,94],pillar:[74,20,100,96]}},
+ {img:'d10_s1',where:'d10_w1',ans:'chair',say:"It's behind the chair!",icon:'img/it_blanket.png',spots:{window:[13,2,33,30],chair:[13,31,50,96],chest:[51,56,74,94],pillar:[74,20,100,96]}},
  {img:'d10_s2',where:'d10_w2',ans:'rug',say:"It's under the rug!",icon:'img/it_ball.png',spots:{barrels:[0,24,29,96],rug:[29,73,71,99],pot:[57,45,72,70],shelf:[73,24,99,96]}},
  {img:'d10_s3',where:'d10_w3',ans:'pillow',say:"It's behind the pillow!",icon:'img/sparky_s.png',spots:{lamp:[2,40,16,98],window:[16,4,37,56],pillow:[40,40,73,92],box:[76,46,100,90]}}];
-const D10WING=[55,0,99,42];
+const D10WING=[39,2,93,42];
 async function epD10(){
   const my=++runId; const alive=()=>my===runId; recStart('D10');
   setSlots(['img/it_blanket.png','img/it_ball.png','img/sparky_s.png']);
@@ -3393,11 +3396,11 @@ async function epD11(){
 }
 
 /* ---- 12. The Final Battle ---- */
-const D12OFF=[[12,16,23,29],[75,16,87,29]], D12CRY={c3:[24,36,34,51],c4:[59,37,70,52]}, D12EGG=[43,45,58,70];
+const D12OFF=[[12,16,23,29],[75,16,87,29]], D12CRY={c3:[24,36,34,51],c4:[59,37,70,52]}, D12EGG=[32,50,46,74];
 async function epD12(){
   const my=++runId; const alive=()=>my===runId; recStart('D12');
   setSlots(Array(5).fill('img/it_rod.png'));
-  await show('d12_01'); D12OFF.forEach(crysOff); for(let k=0;k<3;k++){ lightning(); await sleep(230); }
+  await show('d12_01'); for(let k=0;k<3;k++){ lightning(); await sleep(230); }
   const hp=hpBar(4); hp.querySelectorAll('i')[3].classList.add('off'); hp.querySelectorAll('i')[2].classList.add('off');
   await say('d12_d1'); await say('d12_n1'); if(!alive())return;
   // 1. catch the lightning bolts
@@ -3426,7 +3429,7 @@ async function epD12(){
 }
 
 /* ---- 13. Rainbow Day (epilogue) ---- */
-const D13PEG={red:[12,46],blue:[20,46],yellow:[28,46]}, D13LAMP={l1:[5,5,13,23],l2:[19,17,28,33],l3:[30,27,37,41]}, D13SPARKY=[56,56,74,88];
+const D13PEG={red:[12,46],blue:[20,46],yellow:[28,46]}, D13LAMP={l1:[5,5,13,23],l2:[19,17,28,33],l3:[30,27,37,41]}, D13SPARKY=[68,52,86,84];
 async function epD13(){
   const my=++runId; const alive=()=>my===runId; recStart('D13');
   setSlots(['img/sh_red.png','img/sh_blue.png','img/sh_yellow.png']);

@@ -1,4 +1,4 @@
-const C='bv-v24', OFF='bv-offline';
+const C='bv-v25', OFF='bv-offline';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==OFF).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 const put=(req,r)=>{ if(r&&r.ok&&r.status===200){ const c=r.clone(); caches.open(C).then(x=>x.put(req,c)).catch(()=>{}); } return r; };
