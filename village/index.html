@@ -1760,7 +1760,7 @@ function speakTTS(text,rate=.85){ return new Promise(res=>{ stopAudio(); if(!sou
 function wordKey(w){return w.toLowerCase().replace(/[^a-z']/g,'').replace("'",'_')}
 function sayWord(w){ const k=wordKey(w), clean=w.replace(/[^A-Za-z']/g,''); return HAVEW.has(k)?playSrc(`audio/w/${k}.mp3`,clean):speakTTS(clean,.75); }
 function renderLine(text, el=lineEl){
-  if(el===lineEl) el.classList.toggle('long',text.length>36);
+  if(el===lineEl) el.classList.toggle('long',text.length>(innerWidth<1120&&innerWidth>innerHeight?27:36));
   el.innerHTML='';
   text.split(' ').forEach(t=>{const s=document.createElement('span');s.className='w';s.textContent=t;
     s.onpointerdown=e=>{e.stopPropagation();s.classList.add('lit');sayWord(t).then(()=>s.classList.remove('lit'))}; el.append(s)});
